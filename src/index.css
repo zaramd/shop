@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-md: 1366px;
+  --breakpoint-lg: 1920px;
+  --color-white: #fff;
+  ---color-gray-80: #c4c7c7;
+  ---color-primary-dark: #003e43;
+  --color-primary-light: #4fb3bf;
+  --color-primary-primary: #00838f;
+}
