@@ -1,10 +1,10 @@
-import './App.css'
+import { RouterProvider } from "react-router/dom";
+import Routes from "./router/Routes.tsx"
 
-function App() {
-
+const App = () => {
   return (
-   <></>
+   <RouterProvider router={Routes} />
   )
 }
 
-export default App
+export default App;
