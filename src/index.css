@@ -1,11 +1,34 @@
 @import "tailwindcss";
 
+@utility container {
+  margin: auto;
+  padding: 10px;
+  max-width: 1366px;
+}
 @theme {
-  --breakpoint-md: 1366px;
+  --container: 1366px;
   --breakpoint-lg: 1920px;
   --color-white: #fff;
-  ---color-gray-80: #c4c7c7;
-  ---color-primary-dark: #003e43;
+  --color-gray-80: #c4c7c7;
+  --color-primary-dark: #003e43;
   --color-primary-light: #4fb3bf;
   --color-primary-primary: #00838f;
+  --color-surface: #bbdee1;
+}
+body {
+  position: relative;
+  * {
+    transition: background-color 0.3s;
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+}
+input:focus,
+select:focus {
+  outline: none;
+}
+
+.numbers {
+  list-style-type: decimal !important;
 }
