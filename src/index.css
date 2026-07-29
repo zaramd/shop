@@ -2,7 +2,8 @@
 
 @utility container {
   margin: auto;
-  padding: 10px;
+  padding-left: 10px;
+  padding-right: 10px;
   max-width: 1366px;
 }
 @theme {
@@ -18,7 +19,7 @@
 body {
   position: relative;
   * {
-    transition: background-color 0.3s;
+    transition: all 0.3s;
     &::first-letter {
       text-transform: uppercase;
     }
