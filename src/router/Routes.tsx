@@ -26,6 +26,15 @@ const Routes: RouteObject[] = [
             Component: module.default,
           })),
       },
+          {
+        path: "/store",
+        // middleware: [authMiddleware],
+        // loader: dashboardLoader,
+        lazy: () =>
+          import("../pages/store/Store").then((module) => ({
+            Component: module.default,
+          })),
+      },
       // {
       //   path: "login",
       //   Component: Login,

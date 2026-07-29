@@ -1,0 +1,46 @@
+import DashboardIcon from "../../icons/DashboardIcon";
+import StoreIcone from "../../icons/StoreIcone";
+import type { navListInterface } from "../../../helper/Interfaces";
+import SidebarItem from "./SidebarItem";
+
+const Navbar = () => {
+  const navLists: navListInterface[] = [
+    {
+      name: "dashboard",
+      to: "/dashboard",
+      icon: <DashboardIcon />,
+      hasChildren: false,
+      children: [],
+    },
+    {
+      name: "store",
+      to: "/store",
+      icon: <StoreIcone />,
+      hasChildren: true,
+      children: [
+        {
+          name: "Overview",
+          to: "/Overview",
+        },
+        {
+          name: "Sales",
+          to: "/sales",
+        },
+        {
+          name: "Price Updates",
+          to: "/price-updates",
+        },
+      ],
+    },
+  ];
+
+  return (
+    <div className="w-50 min-h-[calc(100vh-71px)] bg-primary-dark pl-2.5 pt-8">
+      {navLists.map((navList) => (
+        <SidebarItem key={navList.name} navList={navList} />
+      ))}
+    </div>
+  );
+};
+
+export default Navbar;
