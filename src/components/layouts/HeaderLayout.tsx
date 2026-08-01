@@ -4,7 +4,7 @@ import LogoutIcon from "../icons/LogoutIcon";
 const HeaderLayout = () => {
   return (
     // Header section
-    <div className="w-full bg-primary-dark">
+    <div className="w-full bg-primary-dark sticky top-0">
       <div className="container flex items-center justify-between px-10 py-2.5">
         {/* User Part  */}
         <div className="flex gap-2 items-center w-62.5 bg-white rounded-sm py-2 px-5">
