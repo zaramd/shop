@@ -7,6 +7,7 @@
   max-width: 1366px;
 }
 @theme {
+  --default-font-family: "Jost";
   --container: 1366px;
   --breakpoint-lg: 1920px;
   --color-white: #fff;
@@ -14,7 +15,11 @@
   --color-primary-dark: #003e43;
   --color-primary-light: #4fb3bf;
   --color-primary-primary: #00838f;
+  --color-main-secondary: #2f6165;
   --color-surface: #bbdee1;
+  --color-black: #545456;
+  --color-border-gray: #e8ecec;
+  --text-md: "16px";
 }
 body {
   position: relative;
@@ -32,4 +37,42 @@ select:focus {
 
 .numbers {
   list-style-type: decimal !important;
+}
+
+@font-face {
+  font-family: "Audiowide-Regular";
+  src: url("./assets/fonts/Audiowide-Regular.ttf");
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/Jost-regular.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: bold;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/jost-medium.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE و Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
 }
