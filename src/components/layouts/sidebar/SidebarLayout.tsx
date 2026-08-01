@@ -36,9 +36,11 @@ const Navbar = () => {
 
   return (
     <div className="w-50 min-h-[calc(100vh-71px)] bg-primary-dark pl-2.5 pt-8">
-      {navLists.map((navList) => (
-        <SidebarItem key={navList.name} navList={navList} />
-      ))}
+      <div className="sticky top-26.25 ">
+        {navLists.map((navList) => (
+          <SidebarItem key={navList.name} navList={navList} />
+        ))}
+      </div>
     </div>
   );
 };
