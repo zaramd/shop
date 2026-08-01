@@ -1,0 +1,24 @@
+import LastSalesIcon from "../icons/LastSalesIcon";
+import RedirectBtn from "../btn/RedirectBtn";
+import LastSalesCard from "../card/LastSalesCard";
+
+const LastSales = () => {
+  return (
+    <div className="grid">
+      <div className="flex justify-between items-center py-1.5">
+        <div className="flex gap-1 items-center text-primary-light">
+          <LastSalesIcon />
+          <span className="font-medium text-lg leading-6">last sales:</span>
+        </div>
+        <RedirectBtn to="/sales" />
+      </div>
+      <div className="grid gap-4">
+        <LastSalesCard />
+        <LastSalesCard />
+        <LastSalesCard />
+      </div>
+    </div>
+  );
+};
+
+export default LastSales;
