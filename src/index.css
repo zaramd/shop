@@ -7,7 +7,7 @@
   max-width: 1366px;
 }
 @theme {
-  --default-font-family: "Jost";
+  --default-font-family: Jost;
   --container: 1366px;
   --breakpoint-lg: 1920px;
   --color-white: #fff;
@@ -17,9 +17,12 @@
   --color-primary-primary: #00838f;
   --color-main-secondary: #2f6165;
   --color-surface: #bbdee1;
-  --color-black: #545456;
+  --color-surface-inside: #dbeef6;
+  --color-black-80: #545456;
+  --color-text-black: #222427;
   --color-border-gray: #e8ecec;
   --text-md: "16px";
+  --shadow-btn: -1px -1px 2px 0px #10161726, 1px 1px 1px 0px #ffffffab;
 }
 body {
   position: relative;
@@ -76,3 +79,20 @@ select:focus {
 .hide-scrollbar::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Edge */
 }
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+button {
+  cursor: pointer;
+}
+
+

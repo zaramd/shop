@@ -9,3 +9,11 @@ export interface navListchildrenInterface {
     to: string;
     name: string;
 }
+export interface InputPropsInterface {
+  type: InputType;
+  placeHolder: string;
+}
+
+type InputType = "text" | "number" | "password" | "email";
+
+
