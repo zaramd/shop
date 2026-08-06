@@ -1,6 +1,6 @@
-import LastSalesIcon from "../icons/LastSalesIcon";
-import RedirectBtn from "../btn/RedirectBtn";
-import StatisticCard from "../card/StatisticCard";
+import LastSalesIcon from "../../icons/LastSalesIcon";
+import RedirectBtn from "../../btn/RedirectBtn";
+import StatisticCard from "../../card/StatisticCard";
 
 const Statistics = () => {
   return (
@@ -12,7 +12,7 @@ const Statistics = () => {
         </div>
         <RedirectBtn to="/sales" />
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-5 bg-surface py-5 px-2.5 rounded-lg">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-5 bg-surface-inside py-5 px-2.5 rounded-lg">
         <StatisticCard titel="Today's Visits" value="1300" />
         <StatisticCard titel="Monthly Visits" value="1300" />
         <StatisticCard titel="Total Visits" value="1300" />

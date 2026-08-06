@@ -4,7 +4,7 @@ import ProfileIcon from "../icons/ProfileIcon";
 
 const LastSalesCard = () => {
   return (
-    <div className="grid grid-cols-2 gap-4 bg-surface rounded-lg p-4">
+    <div className="grid grid-cols-2 gap-4 bg-surface-inside rounded-lg p-4">
       {/* Title Part  */}
       <div className="grid gap-2">
         <span className="font-light text-sm leading-4.5 text-primary-primary ">

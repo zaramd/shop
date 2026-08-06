@@ -1,6 +1,6 @@
-import LastSalesIcon from "../icons/LastSalesIcon";
-import RedirectBtn from "../btn/RedirectBtn";
-import LastSalesCard from "../card/LastSalesCard";
+import LastSalesIcon from "../../icons/LastSalesIcon";
+import RedirectBtn from "../../btn/RedirectBtn";
+import LastSalesCard from "../../card/LastSalesCard";
 
 const LastSales = () => {
   return (
@@ -12,10 +12,8 @@ const LastSales = () => {
         </div>
         <RedirectBtn to="/sales" />
       </div>
-      <div className="grid gap-4">
-        <LastSalesCard />
-        <LastSalesCard />
-        <LastSalesCard />
+      <div className="grid gap-4 max-h-105.5 overflow-y-scroll hide-scrollbar">
+        {[...Array(6)].map((_, index) => <LastSalesCard key={index} />)}
       </div>
     </div>
   );

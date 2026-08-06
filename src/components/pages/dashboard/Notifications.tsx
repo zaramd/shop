@@ -1,6 +1,6 @@
-import RedirectBtn from "../btn/RedirectBtn";
-import NotificationsCard from "../card/NotificationsCard";
-import RssIcon from "../icons/RssIcon";
+import RedirectBtn from "../../btn/RedirectBtn";
+import NotificationsCard from "../../card/NotificationsCard";
+import RssIcon from "../../icons/RssIcon";
 
 const Notifications = () => {
   return (
@@ -14,8 +14,8 @@ const Notifications = () => {
         </div>
         <RedirectBtn to="/sales" />
       </div>
-      <div className="grid gap-3.75 p-3.75 rounded-lg bg-surface">
-        {[...Array(6)].map((_, index) => (
+      <div className="grid gap-3.75 p-3.75 rounded-lg bg-surface-inside max-h-106.5 overflow-y-scroll hide-scrollbar">
+        {[...Array(10)].map((_, index) => (
           <NotificationsCard key={index} />
         ))}
       </div>
