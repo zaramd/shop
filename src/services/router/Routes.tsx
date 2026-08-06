@@ -1,6 +1,6 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
 // import { userContext } from "~/context";
-import MainLayout from "../components/layouts/MainLayout";
+import MainLayout from "../../components/layouts/MainLayout";
 
 const Routes: RouteObject[] = [
   {
@@ -13,7 +13,7 @@ const Routes: RouteObject[] = [
         // middleware: [authMiddleware],
         // loader: dashboardLoader,
         lazy: () =>
-          import("../pages/Home").then((module) => ({
+          import("../../pages/Home").then((module) => ({
             Component: module.default,
           })),
       },
@@ -22,24 +22,28 @@ const Routes: RouteObject[] = [
         // middleware: [authMiddleware],
         // loader: dashboardLoader,
         lazy: () =>
-          import("../pages/dashboard/Dashboard").then((module) => ({
+          import("../../pages/dashboard/Dashboard").then((module) => ({
             Component: module.default,
           })),
       },
-          {
+      {
         path: "/store",
         // middleware: [authMiddleware],
         // loader: dashboardLoader,
         lazy: () =>
-          import("../pages/store/Store").then((module) => ({
+          import("../../pages/store/Store").then((module) => ({
             Component: module.default,
           })),
       },
-      // {
-      //   path: "login",
-      //   Component: Login,
-      // },
     ],
+  },
+  {
+    path: "login",
+    // middleware: [loginMiddleware],
+    lazy: () =>
+      import("../../pages/auth/Login").then((module) => ({
+        Component: module.default,
+      })),
   },
 ];
 

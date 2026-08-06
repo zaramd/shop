@@ -1,5 +1,5 @@
 import { RouterProvider } from "react-router/dom";
-import Routes from "./router/Routes.tsx"
+import Routes from "./services/router/Routes.tsx"
 
 const App = () => {
   return (
