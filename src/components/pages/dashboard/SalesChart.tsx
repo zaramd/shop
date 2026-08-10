@@ -1,3 +1,4 @@
+import MainCard from "../../card/MainCard";
 import ChartIcon from "../../icons/ChartIcon";
 
 const SalesChart = () => {
@@ -7,7 +8,7 @@ const SalesChart = () => {
         <ChartIcon />
         <span className="font-medium text-lg leading-6">sales chart:</span>
       </div>
-      <div className="w-full h-105.5 bg-surface-inside rounded-lg"></div>
+      <MainCard customClass="w-full h-105.5"></MainCard>
     </div>
   );
 };

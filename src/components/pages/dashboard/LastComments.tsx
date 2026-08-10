@@ -1,6 +1,6 @@
 import React from "react";
 import MessageTextIcon from "../../icons/MessageTextIcon";
-import RedirectBtn from "../../btn/RedirectBtn";
+import RedirectBtn from "../../formComponent/btn/RedirectBtn";
 import LastCommentsCard from "../../card/LastCommentsCard";
 
 const LastComments = () => {

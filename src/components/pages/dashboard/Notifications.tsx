@@ -1,4 +1,5 @@
-import RedirectBtn from "../../btn/RedirectBtn";
+import RedirectBtn from "../../formComponent/btn/RedirectBtn";
+import MainCard from "../../card/MainCard";
 import NotificationsCard from "../../card/NotificationsCard";
 import RssIcon from "../../icons/RssIcon";
 
@@ -14,11 +15,11 @@ const Notifications = () => {
         </div>
         <RedirectBtn to="/sales" />
       </div>
-      <div className="grid gap-3.75 p-3.75 rounded-lg bg-surface-inside max-h-106.5 overflow-y-scroll hide-scrollbar">
+      <MainCard customClass="grid gap-3.75 max-h-106.5 overflow-y-scroll hide-scrollbar">
         {[...Array(10)].map((_, index) => (
           <NotificationsCard key={index} />
         ))}
-      </div>
+      </MainCard>
     </div>
   );
 };

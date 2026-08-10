@@ -1,5 +1,5 @@
 import LastSalesIcon from "../../icons/LastSalesIcon";
-import RedirectBtn from "../../btn/RedirectBtn";
+import RedirectBtn from "../../formComponent/btn/RedirectBtn";
 import LastSalesCard from "../../card/LastSalesCard";
 
 const LastSales = () => {
