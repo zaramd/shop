@@ -12,6 +12,7 @@
   --breakpoint-lg: 1920px;
   --color-white: #fff;
   --color-gray-80: #c4c7c7;
+  --color-gray-95: #eff1f1;
   --color-primary-dark: #003e43;
   --color-primary-light: #4fb3bf;
   --color-primary-primary: #00838f;
@@ -21,8 +22,11 @@
   --color-black-80: #545456;
   --color-text-black: #222427;
   --color-border-gray: #e8ecec;
+  --color-linear-gradient: #dbeef600;
+  --color-red: #ca3636;
   --text-md: "16px";
   --shadow-btn: -1px -1px 2px 0px #10161726, 1px 1px 1px 0px #ffffffab;
+  /* --inset-shadow-bottom: inset 0 -18px 18px -14px red; */
 }
 body {
   position: relative;
@@ -95,4 +99,21 @@ button {
   cursor: pointer;
 }
 
+tr {
+  @apply [&>td]:bg-surface-inside [&>td:first-child]:bg-transparent [&>td]:p-5  [&>td:nth-child(2)]:rounded-l-lg
+      [&>td:last-child]:rounded-r-lg [&>td:first-child]:mt-5;
+}
 
+.inner-shadow-bottom {
+  @apply relative
+    after:absolute
+    after:bottom-0
+    after:left-0
+    after:right-0
+    after:h-8
+    after:content-['']
+    after:pointer-events-none
+    after:bg-gradient-to-t
+    after:from-white
+    after:to-transparent;
+}

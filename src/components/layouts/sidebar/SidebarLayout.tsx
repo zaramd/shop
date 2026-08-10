@@ -2,6 +2,7 @@ import DashboardIcon from "../../icons/DashboardIcon";
 import StoreIcone from "../../icons/StoreIcone";
 import type { navListInterface } from "../../../helper/Interfaces";
 import SidebarItem from "./SidebarItem";
+import ShopingCartIcon from "../../icons/ShopingCartIcon";
 
 const Navbar = () => {
   const navLists: navListInterface[] = [
@@ -30,6 +31,18 @@ const Navbar = () => {
           name: "Price Updates",
           to: "/price-updates",
         },
+      ],
+    },
+    {
+      name: "Products",
+      to: "/products",
+      icon: <ShopingCartIcon />,
+      hasChildren: true,
+      children: [
+        { name: "All products", to: "/products" },
+        { name: "Add new product", to: "/products/create" },
+        { name: "categories", to: "/products/categories" },
+        { name: "colors", to: "/products/colors" },
       ],
     },
   ];

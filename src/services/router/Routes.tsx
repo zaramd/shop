@@ -35,6 +35,41 @@ const Routes: RouteObject[] = [
             Component: module.default,
           })),
       },
+      {
+        path: "products",
+        children: [
+          {
+            index: true,
+            lazy: () =>
+              import("../../pages/product/Products").then((module) => ({
+                Component: module.default,
+              })),
+          },
+          {
+            path: "create",
+            lazy: () =>
+              import("../../pages/product/CreateProduct").then((module) => ({
+                Component: module.default,
+              })),
+          },
+          {
+            path: "categories",
+            lazy: () =>
+              import("../../pages/product/categories/Categories").then(
+                (module) => ({
+                  Component: module.default,
+                }),
+              ),
+          },
+          {
+            path: "colors",
+            lazy: () =>
+              import("../../pages/product/colors/Colors").then((module) => ({
+                Component: module.default,
+              })),
+          },
+        ],
+      },
     ],
   },
   {
