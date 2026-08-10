@@ -1,19 +1,12 @@
 import { NavLink, useLocation } from "react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { navListInterface } from "../../../helper/Interfaces";
 import SidebarChildrenItem from "./SidebarChildrenItem";
 
 const SidebarItem = ({ navList }: { navList: navListInterface }) => {
   const location = useLocation();
-  const [isActive, setIsActive] = useState<boolean>(
-    location.pathname === navList.to,
-  );
   const [isShowChildrenItem, setIsShowChildrenItem] = useState<boolean>(false);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsActive(location.pathname.startsWith(navList.to));
-  }, [location.pathname]);
+  const isActive = location.pathname.startsWith(navList.to);
 
   const handleActive = () => {
     if (navList.hasChildren) {
@@ -22,8 +15,10 @@ const SidebarItem = ({ navList }: { navList: navListInterface }) => {
   };
 
   return (
-    <NavLink to={navList.to} onClick={handleActive} className="grid">
-      <div
+    <div className="grid">
+      <NavLink
+        to={navList.to}
+        onClick={handleActive}
         className={
           isActive
             ? `flex gap-1 justify-start items-center py-1 px-1.5 bg-white rounded-bl-lg rounded-tl-lg`
@@ -42,7 +37,7 @@ const SidebarItem = ({ navList }: { navList: navListInterface }) => {
         >
           {navList.name}
         </span>
-      </div>
+      </NavLink>
       {navList.hasChildren && (
         // children part
         <div
@@ -57,7 +52,7 @@ const SidebarItem = ({ navList }: { navList: navListInterface }) => {
           </div>
         </div>
       )}
-    </NavLink>
+    </div>
   );
 };
 
