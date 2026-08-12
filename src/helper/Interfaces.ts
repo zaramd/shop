@@ -10,10 +10,15 @@ export interface navListchildrenInterface {
     name: string;
 }
 export interface InputPropsInterface {
-  type: InputType;
-  placeHolder: string;
+    type: InputType;
+    placeHolder: string;
 }
 
 type InputType = "text" | "number" | "password" | "email";
+
+
+export interface UserInterface {
+    id: number;
+}
 
 
