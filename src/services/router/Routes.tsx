@@ -1,17 +1,15 @@
-import { createBrowserRouter, type RouteObject } from "react-router";
-// import { userContext } from "~/context";
+import { createBrowserRouter, redirect, type RouteObject } from "react-router";
+import { Store } from "../store/index";
 import MainLayout from "../../components/layouts/MainLayout";
 
 const Routes: RouteObject[] = [
   {
     path: "/",
-    // middleware: [timingMiddleware],
     Component: MainLayout,
+    loader: authMiddleware,
     children: [
       {
         index: true,
-        // middleware: [authMiddleware],
-        // loader: dashboardLoader,
         lazy: () =>
           import("../../pages/Home").then((module) => ({
             Component: module.default,
@@ -19,8 +17,7 @@ const Routes: RouteObject[] = [
       },
       {
         path: "/dashboard",
-        // middleware: [authMiddleware],
-        // loader: dashboardLoader,
+        loader: authMiddleware,
         lazy: () =>
           import("../../pages/dashboard/Dashboard").then((module) => ({
             Component: module.default,
@@ -28,8 +25,6 @@ const Routes: RouteObject[] = [
       },
       {
         path: "/store",
-        // middleware: [authMiddleware],
-        // loader: dashboardLoader,
         lazy: () =>
           import("../../pages/store/Store").then((module) => ({
             Component: module.default,
@@ -74,7 +69,7 @@ const Routes: RouteObject[] = [
   },
   {
     path: "login",
-    // middleware: [loginMiddleware],
+    loader: authMiddleware,
     lazy: () =>
       import("../../pages/auth/Login").then((module) => ({
         Component: module.default,
@@ -84,40 +79,18 @@ const Routes: RouteObject[] = [
 
 export default createBrowserRouter(Routes);
 
-// async function timingMiddleware({ context }, next) {
-//   const start = performance.now();
-//   await next();
-//   const duration = performance.now() - start;
-//   console.log(`Navigation took ${duration}ms`);
-// }
+function authMiddleware({ request }: { request: Request }) {
+  const state = Store.getState();
+  const url = new URL(request.url);
 
-// async function authMiddleware({ context }) {
-//   const user = await getUser();
-//   if (!user) {
-//     throw redirect("/login");
-//   }
-//   context.set(userContext, user);
-// }
+  const isAuthenticated = state.user.isAuthenticated;
+  const currentPath = url.pathname;
 
-// export async function dashboardLoader({ context }) {
-//   const user = context.get(userContext);
-//   const profile = await getProfile(user);
-//   return { profile };
-// }
-
-// export default function Dashboard() {
-//   let loaderData = useLoaderData();
-//   return (
-//     <div>
-//       <h1>Welcome {loaderData.profile.fullName}!</h1>
-//       <Profile profile={loaderData.profile} />
-//     </div>
-//   );
-// }
-
-// //Team COmponent
-
-// function Team() {
-//   let data = useLoaderData();
-//   return <h1>{data.name}</h1>;
-// }
+  if (!isAuthenticated && currentPath !== "/login") {
+    throw redirect("/login");
+  }
+  if (isAuthenticated && currentPath == "/login") {
+    throw redirect("/");
+  }
+  return null;
+}
