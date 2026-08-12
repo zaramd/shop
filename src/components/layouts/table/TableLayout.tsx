@@ -23,15 +23,18 @@ const TableLayout = ({
           }}
           className={`w-full grid py-2.5 px-3.5 gap-5 items-center justify-around`}
         >
-          {headerItems.map((item) => (
-            <span className="font-medium text-sm leading-5.25 justify-items-start">
+          {headerItems.map((item, index) => (
+            <span
+              key={index}
+              className="font-medium text-sm leading-5.25 justify-items-start"
+            >
               {item}
             </span>
           ))}
         </div>
       </div>
       <div className="inner-shadow-bottom">
-        <div className="grid gap-2.5 h-[calc(100vh-230px)] overflow-y-scroll hide-scrollbar">
+        <div className="flex flex-col items-start gap-2.5 h-[calc(100vh-230px)] overflow-y-scroll hide-scrollbar">
           {nodDataExist ? (
             <div className="flex items-center justify-center bg-surface-inside rounded-lg w-full">
               <span className="font-medium text-sm leading-5.25 text-gray-80">

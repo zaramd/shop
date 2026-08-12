@@ -13,7 +13,7 @@ const TableRowLayout = ({
 
   return (
     <div
-      className={`flex items-center justify-between p-px transition-all  ${isSelected && "bg-primary-dark rounded-lg "}`}
+      className={`w-full flex items-center justify-between p-px transition-all  ${isSelected && "bg-primary-dark rounded-lg "}`}
     >
       <label className="relative cursor-pointer">
         <input
