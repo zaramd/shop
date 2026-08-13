@@ -9,16 +9,22 @@ export interface navListchildrenInterface {
     to: string;
     name: string;
 }
-export interface InputPropsInterface {
-    type: InputType;
-    placeHolder: string;
+
+export interface MediaInterface {
+    id: number;
+    file: string;
 }
-
-type InputType = "text" | "number" | "password" | "email";
-
-
 export interface UserInterface {
     id: number;
+    first_name: string;
+    last_name: string;
+    full_name: string;
+    status: string;
+    access_token: string;
+    media: MediaInterface[];
+    is_super_admin: boolean;
 }
+
+
 
 

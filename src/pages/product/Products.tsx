@@ -1,4 +1,3 @@
-import React from "react";
 import PageTitle from "../../components/pages/PageTitle";
 import BagTwoIcon from "../../components/icons/BagTwoIcon";
 import AddSquareIcon from "../../components/icons/AddSquareIcon";
@@ -8,8 +7,6 @@ import MainCard from "../../components/card/MainCard";
 import DeleteBtn from "../../components/formComponent/btn/DeleteBtn";
 import SearchInput from "../../components/formComponent/SearchInput";
 import TableLayout from "../../components/layouts/table/TableLayout";
-import type { ColumnTable } from "../../helper/Interfaces";
-import MoreSquareIcon from "../../components/icons/MoreSquareIcon";
 import TableRowLayout from "../../components/layouts/table/TableRowLayout";
 import FilterIcon from "../../components/icons/FilterIcon";
 import Filter from "../../components/pages/products/Filter";
@@ -172,8 +169,8 @@ const Products = () => {
             nodDataExist={!products.length}
             notExistBodyTitle="No products found."
           >
-            {products.map((product) => (
-              <TableRowLayout gridColsCount={7}>
+            {products.map((product, index) => (
+              <TableRowLayout key={index} gridColsCount={7}>
                 <div>{product.code}</div>
                 <div>{product.name}</div>
                 <div>{product.price}</div>

@@ -1,12 +1,32 @@
 import LoginIcon from "../../components/icons/LoginIcon";
 import LoginInput from "../../components/formComponent/LoginInput";
-import Btn from "../../components/formComponent/Btn";
+import Btn from "../../components/formComponent/btn/Btn";
 import ArrowRightIcon from "../../components/icons/ArrowRightIcon";
 import { useState } from "react";
 import ModalLayout from "../../components/layouts/modal/ModalLayout";
+import { useLogin } from "../../services/query/auth/Auth";
+import { useNavigate } from "react-router";
+import { Formik, Form } from "formik";
+import { loginValidationSchema } from "../../services/schemas/AuthValidation";
 
 const Login = () => {
+  const { mutate, isPending } = useLogin();
+  const navigate = useNavigate();
   const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
+
+  const handleSubmit = (data: { mobile: string; password: string }) => {
+    mutate(
+      {
+        mobile_number: Number(data.mobile),
+        password: data.password,
+      },
+      {
+        onSuccess: () => {
+          navigate("/");
+        },
+      },
+    );
+  };
 
   return (
     <>
@@ -16,9 +36,42 @@ const Login = () => {
             <span className="font-medium text-lg leading-1 text-text-black">
               Login to the user panel:
             </span>
-            <LoginInput type="number" placeHolder="Mobile number" />
-            <LoginInput type="password" placeHolder="password" />
-            <Btn titel="login" />
+            <Formik
+              initialValues={{
+                mobile: "",
+                password: "",
+              }}
+              validationSchema={loginValidationSchema}
+              onSubmit={(values) => handleSubmit(values)}
+            >
+              {({ errors, touched }) => (
+                <Form className="grid ">
+                  <LoginInput
+                    name="mobile"
+                    error={
+                      errors.mobile && touched.mobile
+                        ? errors.mobile
+                        : undefined
+                    }
+                    type="number"
+                    placeHolder="Mobile number"
+                  />
+                  <LoginInput
+                    name="password"
+                    error={
+                      errors.password && touched.password
+                        ? errors.password
+                        : undefined
+                    }
+                    type="password"
+                    placeHolder="password"
+                  />
+
+                  <Btn titel="login" isLoading={isPending} />
+                </Form>
+              )}
+            </Formik>
+
             <button
               onClick={() => setModalIsOpen(true)}
               className="flex items-center gap-1.5 text-primary-dark hover:text-primary-light"
