@@ -73,7 +73,7 @@ const getAuthToken = () => {
     const token = state.user?.token;
 
     return {
-        token: token ?? "",
+        token: token ? `bearer ${token}` : "",
     };
 };
 

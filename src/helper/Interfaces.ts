@@ -10,9 +10,11 @@ export interface navListchildrenInterface {
     name: string;
 }
 
-export interface MediaInterface {
-    id: number;
-    file: string;
+export interface UserMediaInterface {
+    avatar: {
+        id: number;
+        file: string;
+    }
 }
 export interface UserInterface {
     id: number;
@@ -21,10 +23,16 @@ export interface UserInterface {
     full_name: string;
     status: string;
     access_token: string;
-    media: MediaInterface[];
+    media: UserMediaInterface;
     is_super_admin: boolean;
 }
 
+
+export interface ColorInterface {
+    id: number;
+    name: string;
+    media: [];
+}
 
 
 

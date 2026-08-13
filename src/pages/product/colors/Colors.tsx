@@ -7,46 +7,18 @@ import DeleteBtn from "../../../components/formComponent/btn/DeleteBtn";
 import SearchInput from "../../../components/formComponent/SearchInput";
 import TableLayout from "../../../components/layouts/table/TableLayout";
 import TableRowLayout from "../../../components/layouts/table/TableRowLayout";
-
-type Colors = {
-  id: number;
-  icon: string;
-  name: string;
-  namee: string;
-  count: number;
-};
+import { useGetColors } from "../../../services/query/colors/ColorsQuery";
 
 const Colors = () => {
-  const headerItems = ["icon", "name", "name", "product counts", ""];
-  const colors: Colors[] = [
-    {
-      id: 1,
-      icon: "black",
-      name: "Redmi Note 10",
-      namee: "Redmi Note 10",
-      count: 42,
-    },
-    {
-      id: 1,
-      icon: "black",
-      name: "Redmi Note 10",
-      namee: "Redmi Note 10",
-      count: 42,
-    },
-    {
-      id: 1,
-      icon: "black",
-      name: "Redmi Note 10",
-      namee: "Redmi Note 10",
-      count: 42,
-    },
-  ];
+  const headerItems = ["icon", "name", "product counts", ""];
+  const { data, isLoading } = useGetColors();
+
   return (
     <section className="grid gap-5">
       <PageTitle
         icon={<ColorsSquaresIcon />}
         title="All colors"
-        to="/products/colors"
+        to="/products/colors/create"
         btnIcon={<AddSquareIcon />}
         btnTitle="Add new color"
       />
@@ -59,13 +31,15 @@ const Colors = () => {
               type="checkbox"
               className="w-4.75 h-4.75 rounded-xs border  border-text-black"
             />
-            <span className="font-medium text-sm leading-5.25">Select all</span>
+            <span className="font-medium text-sm leading-5.25 whitespace-nowrap">
+              Select all
+            </span>
           </div>
           {/* Move to draft button  */}
           <DeleteBtn />
-          <div className="flex gap-2">
+          <div className="w-full flex gap-2">
             <SearchInput
-              customClass="w-[640px]"
+              customClass="w-full"
               placeholderTitle="search in products"
             />
             <ActionBtn isDark={true} title="search" />
@@ -73,7 +47,7 @@ const Colors = () => {
         </div>
       </MainCard>
       <div className="grid gap-4">
-        <TableLayout
+        {/* <TableLayout
           headerItems={headerItems}
           nodDataExist={!colors.length}
           notExistBodyTitle="No products found."
@@ -88,7 +62,7 @@ const Colors = () => {
               <div>{color.count}</div>
             </TableRowLayout>
           ))}
-        </TableLayout>
+        </TableLayout> */}
       </div>
     </section>
   );

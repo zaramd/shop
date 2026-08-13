@@ -144,7 +144,7 @@ const Products = () => {
               type="checkbox"
               className="w-4.75 h-4.75 rounded-xs border  border-text-black"
             />
-            <span className="font-medium text-sm leading-5.25">Select all</span>
+            <span className="font-medium text-sm leading-5.25 whitespace-nowrap">Select all</span>
           </div>
           {/* Move to draft button  */}
           <ActionBtn

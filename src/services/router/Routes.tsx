@@ -58,11 +58,16 @@ const Routes: RouteObject[] = [
           },
           {
             path: "colors",
-            lazy: () =>
-              import("../../pages/product/colors/Colors").then((module) => ({
-                Component: module.default,
-              })),
             children: [
+              {
+                index: true,
+                lazy: () =>
+                  import("../../pages/product/colors/Colors").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
               {
                 path: "create",
                 lazy: () =>

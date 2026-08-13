@@ -22,7 +22,7 @@ const userSlice = createSlice({
     setLoginData: (state, action: PayloadAction<UserInterface>) => {
       state.token = action.payload.access_token;
       state.isAuthenticated = !!action.payload.access_token;
-      state.img = action.payload.media[0]?.file;
+      state.img = action.payload.media?.avatar.file;
       state.user = action.payload;
     },
     logout: () => initialState,
