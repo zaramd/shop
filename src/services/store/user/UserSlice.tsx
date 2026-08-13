@@ -25,9 +25,10 @@ const userSlice = createSlice({
       state.img = action.payload.media[0]?.file;
       state.user = action.payload;
     },
+    logout: () => initialState,
   },
 });
 
-export const { setLoginData } = userSlice.actions;
+export const { setLoginData, logout } = userSlice.actions;
 
 export default userSlice.reducer;

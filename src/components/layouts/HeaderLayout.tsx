@@ -1,7 +1,19 @@
 import Profile from "../../assets/images/profile.png";
 import LogoutIcon from "../icons/LogoutIcon";
+import { useDispatch } from "react-redux";
+import { logout } from "../../services/store/user/UserSlice";
+import { useNavigate } from "react-router";
+import type { AppDispatch } from "../../services/store";
 
 const HeaderLayout = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const navigate = useNavigate();
+
+  const handelLogout = () => {
+    dispatch(logout());
+    navigate("/login");
+  };
+
   return (
     // Header section
     <div className="w-full bg-primary-dark sticky top-0">
@@ -18,11 +30,12 @@ const HeaderLayout = () => {
           </span>
         </div>
         {/* Logout btn  */}
-        <button className="flex gap-1 justify-center items-center bg-white rounded-sm  py-2 px-5">
-          <span className="text-primary-light font-medium text-lg ">
-            logout
-          </span>
-          <LogoutIcon />
+        <button
+          onClick={() => handelLogout()}
+          className="flex gap-1 justify-center items-center bg-white text-primary-light  rounded-sm py-2 px-5 hover:bg-primary-light hover:text-white"
+        >
+          <span className="font-medium text-lg ">logout</span>
+          <LogoutIcon  />
         </button>
       </div>
     </div>

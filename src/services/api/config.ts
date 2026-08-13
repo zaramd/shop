@@ -1,5 +1,6 @@
 import axios, { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from "axios";
 import { Store } from "../store/index";
+import { logout } from "../store/user/UserSlice";
 import toast from "react-hot-toast";
 
 interface ErrorResponse {
@@ -129,7 +130,7 @@ uploadApi.interceptors.response.use(
     },
     (error) => {
         if (error.response?.status === 401) {
-            //   tore.dispatch("logout");
+            Store.dispatch(logout());
         }
         showError(error);
         return error;
@@ -141,7 +142,7 @@ const showResponse = (response: AxiosResponse) => {
 
     switch (response?.status) {
         case 401:
-            //   store.dispatch("logout");
+            Store.dispatch(logout());
             break;
         case 200:
             if (response.data?.message) {
@@ -217,7 +218,7 @@ const showError = ({ response }: AxiosError<ErrorResponse>) => {
                 messages.push(response?.data?.message ?? `Error ${response.status}`);
                 break;
             case 401:
-                // store.dispatch("logout");
+                Store.dispatch(logout());
 
                 break;
             case 402:
