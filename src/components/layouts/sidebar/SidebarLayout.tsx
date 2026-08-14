@@ -2,6 +2,7 @@ import DashboardIcon from "../../icons/DashboardIcon";
 import StoreIcone from "../../icons/StoreIcone";
 import type { navListInterface } from "../../../helper/Interfaces";
 import SidebarItem from "./SidebarItem";
+import ShopingCartIcon from "../../icons/ShopingCartIcon";
 
 const Navbar = () => {
   const navLists: navListInterface[] = [
@@ -32,13 +33,27 @@ const Navbar = () => {
         },
       ],
     },
+    {
+      name: "Products",
+      to: "/products",
+      icon: <ShopingCartIcon />,
+      hasChildren: true,
+      children: [
+        { name: "All products", to: "/products" },
+        { name: "Add new product", to: "/products/create" },
+        { name: "categories", to: "/products/categories" },
+        { name: "colors", to: "/products/colors" },
+      ],
+    },
   ];
 
   return (
     <div className="w-50 min-h-[calc(100vh-71px)] bg-primary-dark pl-2.5 pt-8">
-      {navLists.map((navList) => (
-        <SidebarItem key={navList.name} navList={navList} />
-      ))}
+      <div className="sticky top-26.25 ">
+        {navLists.map((navList) => (
+          <SidebarItem key={navList.name} navList={navList} />
+        ))}
+      </div>
     </div>
   );
 };

@@ -1,27 +1,20 @@
-import { useLocation } from "react-router";
+import { NavLink, useLocation } from "react-router";
 import type { navListchildrenInterface } from "../../../helper/Interfaces";
-import { useEffect, useState } from "react";
 
 const SidebarChildrenItem = ({
   navList,
 }: {
   navList: navListchildrenInterface;
 }) => {
-
   const location = useLocation();
-  const [isActive, setIsActive] = useState<boolean>(
-    location.pathname === navList.to,
-  );
+  const isActive = location.pathname.endsWith(navList.to);
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsActive(location.pathname.startsWith(navList.to));
-  }, [location.pathname]);
 
   return (
     <>
       {/*children item  */}
-      <div
+      <NavLink
+        to={navList.to}
         className={`flex gap-1 justify-start items-center py-1 px-1.5 ml-2.5 ${isActive ? "bg-primary-light rounded-bl-lg rounded-tl-lg" : ""}`}
       >
         <span
@@ -29,7 +22,7 @@ const SidebarChildrenItem = ({
         >
           {navList.name}
         </span>
-      </div>
+      </NavLink>
     </>
   );
 };

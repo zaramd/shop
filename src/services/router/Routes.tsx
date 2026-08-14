@@ -1,0 +1,112 @@
+import { createBrowserRouter, redirect, type RouteObject } from "react-router";
+import { Store } from "../store/index";
+import MainLayout from "../../components/layouts/MainLayout";
+
+const Routes: RouteObject[] = [
+  {
+    path: "/",
+    Component: MainLayout,
+    loader: authMiddleware,
+    children: [
+      {
+        index: true,
+        lazy: () =>
+          import("../../pages/Home").then((module) => ({
+            Component: module.default,
+          })),
+      },
+      {
+        path: "/dashboard",
+        loader: authMiddleware,
+        lazy: () =>
+          import("../../pages/dashboard/Dashboard").then((module) => ({
+            Component: module.default,
+          })),
+      },
+      {
+        path: "/store",
+        lazy: () =>
+          import("../../pages/store/Store").then((module) => ({
+            Component: module.default,
+          })),
+      },
+      {
+        path: "products",
+        children: [
+          {
+            index: true,
+            lazy: () =>
+              import("../../pages/product/Products").then((module) => ({
+                Component: module.default,
+              })),
+          },
+          {
+            path: "create",
+            lazy: () =>
+              import("../../pages/product/CreateProduct").then((module) => ({
+                Component: module.default,
+              })),
+          },
+          {
+            path: "categories",
+            lazy: () =>
+              import("../../pages/product/categories/Categories").then(
+                (module) => ({
+                  Component: module.default,
+                }),
+              ),
+          },
+          {
+            path: "colors",
+            children: [
+              {
+                index: true,
+                lazy: () =>
+                  import("../../pages/product/colors/Colors").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: "create",
+                lazy: () =>
+                  import("../../pages/product/colors/CreateColors").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: "login",
+    loader: authMiddleware,
+    lazy: () =>
+      import("../../pages/auth/Login").then((module) => ({
+        Component: module.default,
+      })),
+  },
+];
+
+export default createBrowserRouter(Routes);
+
+function authMiddleware({ request }: { request: Request }) {
+  const state = Store.getState();
+  const url = new URL(request.url);
+
+  const isAuthenticated = state.user.isAuthenticated;
+  const currentPath = url.pathname;
+
+  if (!isAuthenticated && currentPath !== "/login") {
+    throw redirect("/login");
+  }
+  if (isAuthenticated && currentPath == "/login") {
+    throw redirect("/");
+  }
+  return null;
+}

@@ -7,14 +7,26 @@
   max-width: 1366px;
 }
 @theme {
+  --default-font-family: Jost;
   --container: 1366px;
   --breakpoint-lg: 1920px;
   --color-white: #fff;
   --color-gray-80: #c4c7c7;
+  --color-gray-95: #eff1f1;
   --color-primary-dark: #003e43;
   --color-primary-light: #4fb3bf;
   --color-primary-primary: #00838f;
+  --color-main-secondary: #2f6165;
   --color-surface: #bbdee1;
+  --color-surface-inside: #dbeef6;
+  --color-black-80: #545456;
+  --color-text-black: #222427;
+  --color-border-gray: #e8ecec;
+  --color-linear-gradient: #dbeef600;
+  --color-red: #ca3636;
+  --text-md: "16px";
+  --shadow-btn: -1px -1px 2px 0px #10161726, 1px 1px 1px 0px #ffffffab;
+  /* --inset-shadow-bottom: inset 0 -18px 18px -14px red; */
 }
 body {
   position: relative;
@@ -32,4 +44,76 @@ select:focus {
 
 .numbers {
   list-style-type: decimal !important;
+}
+
+@font-face {
+  font-family: "Audiowide-Regular";
+  src: url("./assets/fonts/Audiowide-Regular.ttf");
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/Jost-regular.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+@font-face {
+  font-family: "Jost";
+  font-style: bold;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/jost-medium.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE و Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+button {
+  cursor: pointer;
+}
+
+tr {
+  @apply [&>td]:bg-surface-inside [&>td:first-child]:bg-transparent [&>td]:p-5  [&>td:nth-child(2)]:rounded-l-lg
+      [&>td:last-child]:rounded-r-lg [&>td:first-child]:mt-5;
+}
+
+.inner-shadow-bottom {
+  @apply relative
+    after:absolute
+    after:bottom-0
+    after:left-0
+    after:right-0
+    after:h-8
+    after:content-['']
+    after:pointer-events-none
+    after:bg-gradient-to-t
+    after:from-white
+    after:to-transparent;
 }
