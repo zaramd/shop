@@ -17,7 +17,7 @@ const RedirectBtn = ({
   return (
     <Link
       to={to}
-      className={`flex gap-1 item-center justify-center text-white py-2.5 px-4 rounded-sm  ${bg}`}
+      className={`flex gap-1 item-center justify-center  py-2.5 px-4 rounded-sm transition-all ${bg}`}
     >
       {icon}
       <span className="font-medium text-sm leading-5.25">{btnTitle}</span>

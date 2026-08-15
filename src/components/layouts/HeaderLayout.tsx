@@ -23,7 +23,7 @@ const HeaderLayout = () => {
         <div className="flex gap-2 items-center w-62.5 bg-white rounded-sm py-2 px-5">
           <img
             src={user?.img ? user.img : Profile}
-            className="rounded-[50%] w-8.75 h-8.75 border border-primary-dark"
+            className="rounded-[50%] w-8.75 h-8.75 border-2 border-primary-dark"
             alt=""
           />
           <span className="text-primary-light font-medium text-lg ">

@@ -1,16 +1,18 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { UserInterface } from "../../../helper/Interfaces";
 
+type AuthStatus = "loading" | "authenticated" | "unauthenticated";
+
 interface UserState {
   token: string | null;
-  isAuthenticated: boolean;
+  authStatus: AuthStatus;
   img: string | null;
   user: UserInterface | null;
 }
 
 const initialState: UserState = {
   token: null,
-  isAuthenticated: false,
+  authStatus: "loading",
   img: null,
   user: null,
 };
@@ -21,11 +23,16 @@ const userSlice = createSlice({
   reducers: {
     setLoginData: (state, action: PayloadAction<UserInterface>) => {
       state.token = action.payload.access_token;
-      state.isAuthenticated = !!action.payload.access_token;
+      state.authStatus = "authenticated";
       state.img = action.payload.media?.avatar.file;
       state.user = action.payload;
     },
-    logout: () => initialState,
+    logout: (state) => {
+      state.token = initialState.token;
+      state.authStatus = "unauthenticated";
+      state.img = initialState.img;
+      state.user = initialState.user;
+    },
   },
 });
 

@@ -95,18 +95,20 @@ const Routes: RouteObject[] = [
 
 export default createBrowserRouter(Routes);
 
-function authMiddleware({ request }: { request: Request }) {
+async function authMiddleware({ request }: { request: Request }) {
   const state = Store.getState();
   const url = new URL(request.url);
 
-  const isAuthenticated = state.user.isAuthenticated;
+  const isLoading = state.user.authStatus == "loading";
+  const isAuthenticated = state.user.authStatus == "authenticated";
   const currentPath = url.pathname;
 
-  if (!isAuthenticated && currentPath !== "/login") {
+  if (!isLoading && !isAuthenticated && currentPath !== "/login") {
     throw redirect("/login");
   }
   if (isAuthenticated && currentPath == "/login") {
     throw redirect("/");
   }
+
   return null;
 }
