@@ -84,7 +84,7 @@ export default function Pagination({
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="px-3 py-1.5 rounded-sm disabled:opacity-40 hover:bg-gray-95 transition-all"
+          className="px-3 py-1.5 rounded-sm disabled:cursor-not-allowed disabled:opacity-40 hover:bg-gray-95 transition-all"
         >
           Next
         </button>

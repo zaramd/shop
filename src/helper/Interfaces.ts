@@ -24,12 +24,6 @@ export interface UserInterface {
   is_super_admin: boolean;
 }
 
-export interface ColorInterface {
-  id: number;
-  name: string;
-  media: [];
-}
-
 export interface FileInterface {
   id: number;
   name: string;
@@ -42,4 +36,32 @@ export interface FileInterface {
 
 export interface FolderListsPropsInterface {
   path: string;
+}
+
+export interface GetColorsPropsInterface {
+  page: number;
+  search?: string;
+  per_page?: number;
+}
+
+export interface ResponseColorDataInterface {
+  meta: PaginationResponseInterface;
+  data: ColorInterface[];
+}
+
+export interface PaginationResponseInterface {
+  current_page: number;
+  per_page: number;
+  total: number;
+  from: number;
+  last_page: number;
+}
+
+export interface ColorInterface {
+  id: number;
+  name_en: string;
+  products_count: number;
+  media: {
+    icon: FileInterface;
+  };
 }

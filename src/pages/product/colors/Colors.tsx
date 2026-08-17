@@ -2,19 +2,63 @@ import PageTitle from "../../../components/pages/PageTitle";
 import ColorsSquaresIcon from "../../../components/icons/ColorsSquaresIcon";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
 import MainCard from "../../../components/card/MainCard";
-import ActionBtn from "../../../components/formComponent/btn/ActionBtn";
 import DeleteBtn from "../../../components/formComponent/btn/DeleteBtn";
 import SearchInput from "../../../components/formComponent/SearchInput";
 import TableLayout from "../../../components/layouts/table/TableLayout";
 import TableRowLayout from "../../../components/layouts/table/TableRowLayout";
-import { useGetColors } from "../../../services/query/colors/ColorsQuery";
+import {
+  useDeleteColor,
+  useGetColors,
+} from "../../../services/query/colors/ColorsQuery";
+import { useState } from "react";
+import Pagination from "../../../components/pages/Pagination";
+import { EditIcon } from "../../../components/icons/EditIcon";
+import TrashIcon from "../../../components/icons/TrashIcon";
+import type { ColorInterface } from "../../../helper/Interfaces";
+import { DeleteConfirmModal } from "../../../components/modal/DeleteConfirmModal";
+import { useQueryClient } from "@tanstack/react-query";
 
 const Colors = () => {
+  const queryClient = useQueryClient();
   const headerItems = ["icon", "name", "product counts", ""];
-  const { data, isLoading } = useGetColors();
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const { mutate, isPending } = useDeleteColor();
+  const [search, setSearch] = useState<string>("");
+  const [selectedColor, setSelectedColor] = useState<ColorInterface>();
+  const [selectedColors, setSelectedColors] = useState<ColorInterface[]>([]);
+  const [deleteModal, setDeleteModal] = useState<boolean>(false);
+  const { data, isLoading } = useGetColors({ page: currentPage, search });
+  const paginationDetail = data?.meta;
+  const colors = data?.data ?? [];
+  const totalPages = !!paginationDetail?.total
+    ? Math.round(paginationDetail?.total / paginationDetail.per_page) + 1
+    : 0;
+
+  const handleSerch = (value: string) => {
+    setSearch(value);
+    setCurrentPage(1);
+  };
+
+  const openDeleteModal = (color: ColorInterface) => {
+    setSelectedColor((prev) => color);
+    setDeleteModal(true);
+  };
+
+  const handleDelete = () => {
+    if (selectedColor) {
+      mutate(selectedColor.id, {
+        onSuccess() {
+          queryClient.invalidateQueries({
+            queryKey: ["colors"],
+          });
+          setDeleteModal(false);
+        },
+      });
+    }
+  };
 
   return (
-    <section className="grid gap-5">
+    <section className="grid gap-2.5">
       <PageTitle
         icon={<ColorsSquaresIcon />}
         title="All colors"
@@ -37,33 +81,59 @@ const Colors = () => {
           </div>
           {/* Move to draft button  */}
           <DeleteBtn />
-          <div className="w-full flex gap-2">
-            <SearchInput
-              customClass="w-full"
-              placeholderTitle="search in products"
-            />
-            <ActionBtn isDark={true} title="search" />
-          </div>
+          <SearchInput
+            customClass="w-full"
+            placeholderTitle="search in products"
+            setSearchValue={(value) => handleSerch(value)}
+          />
         </div>
       </MainCard>
       <div className="grid gap-4">
-        {/* <TableLayout
+        <TableLayout
           headerItems={headerItems}
-          nodDataExist={!colors.length}
+          isLoading={isLoading}
+          noDataExist={!colors.length}
           notExistBodyTitle="No products found."
         >
           {colors.map((color, index) => (
-            <TableRowLayout key={index} gridColsCount={5}>
-              <div className="w-8.5 h-8.5 rounded-lg border-2 border-main-secondary">
-                <img src={color.icon} />
+            <TableRowLayout key={index} gridColsCount={4}>
+              <div className="w-8.5 h-8.5">
+                <img
+                  className=" w-8.5 h-8.5 rounded-lg border-2 border-main-secondary"
+                  src={color.media.icon.file}
+                />
               </div>
-              <div>{color.name}</div>
-              <div>{color.namee}</div>
-              <div>{color.count}</div>
+              <div>{color.name_en}</div>
+              <div>{color.products_count}</div>
+              <div className="flex gap-2 items-center justify-center">
+                <button className="text-primary-dark tarnsition-all hover:text-primary-light">
+                  <EditIcon />
+                </button>
+                <button
+                  onClick={() => openDeleteModal(color)}
+                  className="text-red transotion-all hover:text-red-hover"
+                >
+                  <TrashIcon />
+                </button>
+              </div>
             </TableRowLayout>
           ))}
-        </TableLayout> */}
+        </TableLayout>
+        {!!colors.length && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+          />
+        )}
       </div>
+      <DeleteConfirmModal
+        title={selectedColors.map((item) => item.name_en).join(", ")}
+        modalIsOpen={deleteModal}
+        setModalIsOpen={setDeleteModal}
+        onDelete={handleDelete}
+        isLoading={isPending}
+      />
     </section>
   );
 };
