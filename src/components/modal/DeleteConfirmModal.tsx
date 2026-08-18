@@ -1,11 +1,10 @@
-import type { Dispatch, SetStateAction } from "react";
 import ModalLayout from "../layouts/modal/ModalLayout";
 import TrashIcon from "../icons/TrashIcon";
 import SpinIcon from "../icons/SpinIcon";
 
 interface PropsInterface {
   modalIsOpen: boolean;
-  setModalIsOpen: Dispatch<SetStateAction<boolean>>;
+  onCloseDeleteModal: () => void;
   title: string;
   onDelete: () => void;
   isLoading: boolean;
@@ -13,24 +12,20 @@ interface PropsInterface {
 
 export const DeleteConfirmModal = ({
   modalIsOpen,
-  setModalIsOpen,
+  onCloseDeleteModal,
   title,
   onDelete,
   isLoading,
 }: PropsInterface) => {
   return (
-    <ModalLayout
-      isOpen={modalIsOpen}
-      onClose={() => setModalIsOpen(false)}
-      titel={null}
-    >
+    <ModalLayout isOpen={modalIsOpen} onClose={onCloseDeleteModal} titel={null}>
       <div className="grid gap-5">
-        <div className="grid gap-15 bg-white rounded-lg p-7 text-left">
+        <div className="grid gap-15 w-125 bg-white rounded-lg p-7 text-left">
           <div>
             Are you sure you want to delete
             <span className="font-semibold"> {title}</span>?
           </div>
-          <div className="flex gap-5 items-center justify-around">
+          <div className="flex gap-5 items-center justify-end">
             <button
               onClick={onDelete}
               disabled={isLoading}
@@ -47,8 +42,8 @@ export const DeleteConfirmModal = ({
               </div>
             </button>
             <button
-              onClick={() => setModalIsOpen(false)}
-              className="flex justify-center items-center gap-1.25 p-2.5 text-text-black bg-gray-95 rounded-sm hover:bg-gray-80"
+              onClick={onCloseDeleteModal}
+              className="w-21.75 flex justify-center items-center gap-1.25 p-2.5 text-text-black bg-gray-95 rounded-sm hover:bg-gray-80"
             >
               cancel
             </button>
