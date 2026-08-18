@@ -77,6 +77,16 @@ const Routes: RouteObject[] = [
                     }),
                   ),
               },
+          
+              {
+                path: "edit/:id",
+                lazy: () =>
+                  import("../../pages/product/colors/EditColor").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
             ],
           },
         ],

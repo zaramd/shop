@@ -27,7 +27,6 @@ const CreateColors = () => {
       },
       {
         onSuccess: () => {
-          //TODO check the invalidate key wenn du colors Teil implement
           queryClient.invalidateQueries({
             queryKey: ["colors"],
           });

@@ -17,9 +17,11 @@ import TrashIcon from "../../../components/icons/TrashIcon";
 import type { ColorInterface } from "../../../helper/Interfaces";
 import { DeleteConfirmModal } from "../../../components/modal/DeleteConfirmModal";
 import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router";
 
 const Colors = () => {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const headerItems = ["icon", "name", "product counts", ""];
   const [currentPage, setCurrentPage] = useState<number>(1);
   const { mutate, isPending } = useDeleteColor();
@@ -79,7 +81,6 @@ const Colors = () => {
               Select all
             </span>
           </div>
-          {/* Move to draft button  */}
           <DeleteBtn />
           <SearchInput
             customClass="w-full"
@@ -106,9 +107,14 @@ const Colors = () => {
               <div>{color.name_en}</div>
               <div>{color.products_count}</div>
               <div className="flex gap-2 items-center justify-center">
-                <button className="text-primary-dark tarnsition-all hover:text-primary-light">
+                {/* Edit Btn  */}
+                <button
+                  onClick={() => navigate(`edit/${color.id}`)}
+                  className="text-primary-dark tarnsition-all hover:text-primary-light"
+                >
                   <EditIcon />
                 </button>
+                {/* Delete Btn  */}
                 <button
                   onClick={() => openDeleteModal(color)}
                   className="text-red transotion-all hover:text-red-hover"
