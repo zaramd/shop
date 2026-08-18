@@ -28,22 +28,10 @@ const SidebarItem = ({ navList }: { navList: navListInterface }) => {
         <>
           <div
             onClick={handleActive}
-            className={
-              isActive
-                ? `flex gap-1 justify-start items-center py-1 px-1.5 bg-white rounded-bl-lg rounded-tl-lg cursor-pointer`
-                : "flex gap-1 justify-start items-center py-1 px-1.5 cursor-pointer"
-            }
+            className={`flex gap-1 justify-start items-center py-1 px-1.5 rounded-l-lg transition-all cursor-pointer ${isActive ? "bg-white  text-primary-dark" : "text-white hover:bg-white hover:text-primary-dark"}`}
           >
-            <span className={isActive ? "text-primary-dark" : "text-white"}>
-              {navList.icon}
-            </span>
-            <span
-              className={
-                isActive
-                  ? "font-semibold text-[16px] tracking-[0.5%] leading-10.75 text-primary-dark"
-                  : "font-medium text-[16px] tracking-[0.5%] leading-10.75 text-white"
-              }
-            >
+            {navList.icon}
+            <span className="font-semibold text-[16px] tracking-[0.5%] leading-10.75">
               {navList.name}
             </span>
           </div>
@@ -64,22 +52,11 @@ const SidebarItem = ({ navList }: { navList: navListInterface }) => {
         <NavLink
           to={navList.to}
           onClick={handleActive}
-          className={
-            isActive
-              ? `flex gap-1 justify-start items-center py-1 px-1.5 bg-white rounded-bl-lg rounded-tl-lg`
-              : "flex gap-1 justify-start items-center py-1 px-1.5"
-          }
+          className={`flex gap-1 justify-start items-center py-1 px-1.5 rounded-l-lg transition-all cursor-pointer ${isActive ? "bg-white  text-primary-dark" : "text-white hover:bg-white hover:text-primary-dark"}`}
         >
-          <span className={isActive ? "text-primary-dark" : "text-white"}>
-            {navList.icon}
-          </span>
-          <span
-            className={
-              isActive
-                ? "font-semibold text-[16px] tracking-[0.5%] leading-10.75 text-primary-dark"
-                : "font-medium text-[16px] tracking-[0.5%] leading-10.75 text-white"
-            }
-          >
+          {navList.icon}
+
+          <span className="font-semibold text-[16px] tracking-[0.5%] leading-10.75">
             {navList.name}
           </span>
         </NavLink>
