@@ -2,15 +2,17 @@ import React, { type ReactNode } from "react";
 
 interface PropsInterface {
   headerItems: string[];
+  isLoading: boolean;
   children: ReactNode;
   notExistBodyTitle: string;
-  nodDataExist: boolean;
+  noDataExist: boolean;
 }
 const TableLayout = ({
   headerItems = [],
+  isLoading,
   children,
   notExistBodyTitle,
-  nodDataExist,
+  noDataExist,
 }: PropsInterface) => {
   const gridColsCount = headerItems.length;
   return (
@@ -34,10 +36,18 @@ const TableLayout = ({
         </div>
       </div>
       <div className="inner-shadow-bottom">
-        <div className="flex flex-col items-start gap-2.5 h-[calc(100vh-230px)] overflow-y-scroll hide-scrollbar">
-          {nodDataExist ? (
-            <div className="flex items-center justify-center bg-surface-inside rounded-lg w-full">
-              <span className="font-medium text-sm leading-5.25 text-gray-80">
+        <div className="flex flex-col items-start gap-2.5 h-[calc(86vh-230px)] overflow-y-scroll hide-scrollbar">
+          {isLoading && (
+            <div className="grid items-center justify-center w-full h-full">
+              <span className="font-medium text-sm leading-5.25 p-10 bg-surface-inside rounded-lg text-gray-80">
+                Loading.....
+              </span>
+            </div>
+          )}
+
+          {noDataExist && !isLoading ? (
+            <div className="grid items-center justify-center w-full h-full">
+              <span className="font-medium text-sm leading-5.25 p-10 bg-surface-inside rounded-lg text-gray-80">
                 {notExistBodyTitle}!
               </span>
             </div>

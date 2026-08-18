@@ -1,12 +1,51 @@
-import { useQuery } from "@tanstack/react-query";
-import { GetColorsApi } from "../../api/colors/colorsApi";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  CreateColorApi,
+  DeleteColorApi,
+  EditColorApi,
+  getColorApi,
+  GetColorsApi,
+} from "../../api/colors/colorsApi";
+import type {
+  ColorInterface,
+  GetColorsPropsInterface,
+  ResponseColorDataInterface,
+} from "../../../helper/Interfaces";
 
+export const useGetColors = ({
+  page,
+  search,
+  per_page = 15,
+}: GetColorsPropsInterface) => {
+  return useQuery<ResponseColorDataInterface>({
+    queryKey: ["colors", page, search, per_page],
+    queryFn: () => {
+      return GetColorsApi({ page, search, per_page });
+    },
+  });
+};
 
-export const useGetColors = () => {
-    return useQuery({
-        queryKey: ['colors'],
-        queryFn: () => {
-            return GetColorsApi()
-        },
-    })
-}
+export const useCreateColor = () => {
+  return useMutation({
+    mutationFn: CreateColorApi,
+  });
+};
+
+export const useGetColor = (colorId: number) => {
+  return useQuery<ColorInterface>({
+    queryKey: ["color", colorId],
+    queryFn: () => getColorApi(colorId),
+  });
+};
+
+export const useEditColor = () => {
+  return useMutation({
+    mutationFn: EditColorApi,
+  });
+};
+
+export const useDeleteColor = () => {
+  return useMutation({
+    mutationFn: DeleteColorApi,
+  });
+};

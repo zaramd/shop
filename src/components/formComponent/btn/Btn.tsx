@@ -1,14 +1,24 @@
+import type { ReactNode } from "react";
 import SpinIcon from "../../icons/SpinIcon";
 
-const Btn = ({ titel, isLoading }: { titel: string; isLoading: boolean }) => {
+const Btn = ({
+  titel,
+  isLoading,
+  icon,
+}: {
+  titel: string;
+  isLoading: boolean;
+  icon?: ReactNode;
+}) => {
   return (
     <button
       type="submit"
-      className="rounded-sm p-2.5 bg-primary-primary hover:bg-primary-dark disabled:bg-primary-light disabled:cursor-not-allowed flex justify-center items-center gap-2.5"
+      className="rounded-sm p-2.5 bg-primary-primary text-white hover:bg-primary-dark disabled:bg-primary-light disabled:cursor-not-allowed flex justify-center items-center gap-2.5"
       disabled={isLoading}
     >
       {isLoading && <SpinIcon />}
-      <span className="font-medium text-md leading-6 text-white">{titel}</span>
+      <span className="font-medium text-md leading-6 ">{titel}</span>
+      {!!icon && icon}
     </button>
   );
 };

@@ -35,10 +35,11 @@ const TableRowLayout = ({
         style={{
           gridTemplateColumns: `repeat(${gridColsCount}, minmax(0, 1fr))`,
         }}
-        className={`bg-surface-inside rounded-lg w-full grid py-5 px-3.5 gap-5 items-center`}
+        className={`bg-surface-inside rounded-lg w-full grid py-5 px-3.5 gap-5 items-center hover:bg-gray-95`}
       >
         {children}
-        <ActionBtn title="details" isDark={true} icon={<MoreSquareIcon />} />
+        {/* TODO */}
+        {/* <ActionBtn title="details" isDark={true} icon={<MoreSquareIcon />} /> */}
       </div>
     </div>
   );
