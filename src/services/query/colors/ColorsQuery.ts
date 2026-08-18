@@ -5,7 +5,7 @@ import {
   EditColorApi,
   getColorApi,
   GetColorsApi,
-} from "../../api/colors/colorsApi";
+} from "../../api/colors/ColorsApi";
 import type {
   ColorInterface,
   GetColorsPropsInterface,

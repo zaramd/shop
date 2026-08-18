@@ -65,3 +65,14 @@ export interface ColorInterface {
     icon: FileInterface;
   };
 }
+
+export interface StatisticsInterface {
+  this_month_visits: number;
+  today_orders: number;
+  today_visits: number;
+  total_blogs: number;
+  total_orders: number;
+  total_products: number;
+  total_users: number;
+  total_visits: number;
+}
