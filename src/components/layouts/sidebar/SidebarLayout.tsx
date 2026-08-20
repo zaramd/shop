@@ -42,6 +42,7 @@ const Navbar = () => {
         { name: "All products", to: "/products" },
         { name: "Add new product", to: "/products/create" },
         { name: "categories", to: "/products/categories" },
+        { name: "attibutes", to: "/products/attributes" },
         { name: "colors", to: "/products/colors" },
       ],
     },

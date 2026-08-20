@@ -3,7 +3,7 @@ import ColorsSquaresIcon from "../../../components/icons/ColorsSquaresIcon";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
 import MainCard from "../../../components/card/MainCard";
 import DeleteBtn from "../../../components/formComponent/btn/DeleteBtn";
-import SearchInput from "../../../components/formComponent/SearchInput";
+import SearchInputWithBtn from "../../../components/formComponent/SearchInputWithBtn";
 import TableLayout from "../../../components/layouts/table/TableLayout";
 import TableRowLayout from "../../../components/layouts/table/TableRowLayout";
 import {
@@ -36,7 +36,7 @@ const Colors = () => {
   const paginationDetail = data?.meta;
   const colors = data?.data ?? [];
   const totalPages = !!paginationDetail?.total
-    ? Math.round(paginationDetail?.total / paginationDetail.per_page) + 1
+    ? Math.ceil(paginationDetail?.total / paginationDetail.per_page) 
     : 0;
 
   const handleSerch = (value: string) => {
@@ -108,7 +108,7 @@ const Colors = () => {
             isDisabled={!selectedColors.length}
             handleClick={() => setDeleteModal(true)}
           />
-          <SearchInput
+          <SearchInputWithBtn
             customClass="w-full"
             placeholderTitle="search in products"
             setSearchValue={(value) => handleSerch(value)}

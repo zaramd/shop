@@ -5,6 +5,7 @@ export interface navListInterface {
   hasChildren: boolean;
   children: navListchildrenInterface[] | null;
 }
+
 export interface navListchildrenInterface {
   to: string;
   name: string;
@@ -13,6 +14,7 @@ export interface navListchildrenInterface {
 export interface UserMediaInterface {
   avatar: FileInterface;
 }
+
 export interface AdminInterface {
   id: number;
   first_name: string;
@@ -44,9 +46,21 @@ export interface GetColorsPropsInterface {
   per_page?: number;
 }
 
+export interface GetAttributedPropsInterface {
+  page: number;
+  search?: string;
+  per_page?: number;
+  category_ids?:number[]
+}
+
 export interface ResponseColorDataInterface {
   meta: PaginationResponseInterface;
   data: ColorInterface[];
+}
+
+export interface ResponseAtributesDataInterface {
+  meta: PaginationResponseInterface;
+  data: AttributeInterface[];
 }
 
 export interface PaginationResponseInterface {
@@ -128,4 +142,42 @@ export interface UserInterface {
   email: string;
   mobile_number: string;
   born_at: string;
+}
+
+export type AttributeType =
+  | "TEXT"
+  | "BOOLEAN"
+  | "SINGLE_OPTION"
+  | "MULTIPLE_OPTION";
+export interface AttributeInterface {
+  id: number;
+  name: string;
+  type: AttributeType;
+  is_filter: boolean;
+  categories: {
+    id: number;
+    name: string;
+  }[];
+  options: AttributeOptionsInterface[] | [];
+  products_count: number;
+  media: { icon: FileInterface };
+}
+
+export interface AttributeOptionsInterface {
+  id: number;
+  attribute_id: number;
+  name_fa: string;
+  name_en: string;
+  priority: number;
+}
+
+type CategoryLevel = 1 | 2 | 3;
+export interface CategoryInterface {
+  id: number;
+  name: string;
+  level: CategoryLevel;
+  children: CategoryInterface[];
+}
+export interface DataCategoriesInterface {
+  data: CategoryInterface[] | [];
 }

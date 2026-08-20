@@ -1,15 +1,16 @@
-import SearchInput from "../../formComponent/SearchInput";
+import SearchInputWithBtn from "../../formComponent/SearchInputWithBtn";
 
 interface PropsInterface {
   title: string;
   datas: string[];
+  
 }
 
 const Filter = ({ title, datas }: PropsInterface) => {
   return (
     <div className="w-full grid gap-2.5 p-4 rounded-lg bg-white">
       <h3>{title}:</h3>
-      <SearchInput
+      <SearchInputWithBtn
         customClass="!bg-gray-95"
         placeholderTitle={`Search ${title}...`}
       />
