@@ -1,8 +1,11 @@
 import LastSalesIcon from "../../icons/LastSalesIcon";
 import RedirectBtn from "../../formComponent/btn/RedirectBtn";
 import LastSalesCard from "../../card/LastSalesCard";
+import { useLatestOrders } from "../../../services/query/dashboard/DashboardQuery";
 
 const LastSales = () => {
+  const { data, isLoading } = useLatestOrders();
+
   return (
     <div className="grid">
       <div className="flex justify-between items-center py-1.5">
@@ -13,7 +16,12 @@ const LastSales = () => {
         <RedirectBtn to="/sales" />
       </div>
       <div className="grid gap-4 max-h-105.5 overflow-y-scroll hide-scrollbar">
-        {[...Array(6)].map((_, index) => <LastSalesCard key={index} />)}
+        {/* TODO : implement when order gibt */}
+        {isLoading ? (
+          <div>Loading</div>
+        ) : (
+          [...Array(6)].map((_, index) => <LastSalesCard key={index} />)
+        )}
       </div>
     </div>
   );

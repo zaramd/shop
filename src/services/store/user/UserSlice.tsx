@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { UserInterface } from "../../../helper/Interfaces";
+import type { AdminInterface } from "../../../helper/Interfaces";
 
 type AuthStatus = "loading" | "authenticated" | "unauthenticated";
 
@@ -7,7 +7,7 @@ interface UserState {
   token: string | null;
   authStatus: AuthStatus;
   img: string | null;
-  user: UserInterface | null;
+  user: AdminInterface | null;
 }
 
 const initialState: UserState = {
@@ -21,7 +21,7 @@ const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    setLoginData: (state, action: PayloadAction<UserInterface>) => {
+    setLoginData: (state, action: PayloadAction<AdminInterface>) => {
       state.token = action.payload.access_token;
       state.authStatus = "authenticated";
       state.img = action.payload.media?.avatar.file;

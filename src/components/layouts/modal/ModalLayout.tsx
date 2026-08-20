@@ -6,9 +6,16 @@ type ModalProps = {
   onClose: () => void;
   titel: string | null;
   children: React.ReactNode;
+  bg?: string;
 };
 
-const ModalLayout = ({ isOpen, onClose, titel, children }: ModalProps) => {
+const ModalLayout = ({
+  isOpen,
+  onClose,
+  titel,
+  children,
+  bg = "bg-surface-inside",
+}: ModalProps) => {
   return (
     <Transition appear show={isOpen} as={Fragment}>
       <Dialog as="div" className="relative z-10" onClose={onClose}>
@@ -35,7 +42,9 @@ const ModalLayout = ({ isOpen, onClose, titel, children }: ModalProps) => {
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <Dialog.Panel className="relative w-full max-w-fit p-6 transform rounded-lg bg-surface-inside align-middle shadow-xl transition-all">
+              <Dialog.Panel
+                className={`relative w-full max-w-fit p-6 transform rounded-lg  align-middle shadow-xl transition-all ${bg}`}
+              >
                 {titel && (
                   <Dialog.Title
                     as="h3"

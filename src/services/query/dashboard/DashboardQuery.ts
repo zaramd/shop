@@ -2,10 +2,15 @@ import { useQuery } from "@tanstack/react-query";
 import {
   GetLatestCommentsApi,
   GetLatestNotificationsApi,
+  GetLatestOrdersApi,
   GetOrderChartApi,
   GetStatisticsApi,
 } from "../../api/dashboard/DashboardApi";
-import type { StatisticsInterface } from "../../../helper/Interfaces";
+import type {
+  ChartDataInterface,
+  CommentInterface,
+  StatisticsInterface,
+} from "../../../helper/Interfaces";
 
 const staleTime = 10 * 60 * 1000; //10 minute
 
@@ -18,15 +23,23 @@ export const useStatistics = () => {
 };
 
 export const useLatestComments = () => {
-  return useQuery({
+  return useQuery<CommentInterface[] | []>({
     queryKey: ["latestComments"],
     queryFn: GetLatestCommentsApi,
     staleTime: staleTime,
   });
 };
 
-export const useOrderChart = () => {
+export const useLatestOrders = () => {
   return useQuery({
+    queryKey: ["latestOrders"],
+    queryFn: GetLatestOrdersApi,
+    staleTime: staleTime,
+  });
+};
+
+export const useOrderChart = () => {
+  return useQuery<ChartDataInterface[]>({
     queryKey: ["orderChart"],
     queryFn: GetOrderChartApi,
     staleTime: staleTime,

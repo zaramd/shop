@@ -24,7 +24,11 @@
   --color-border-gray: #e8ecec;
   --color-linear-gradient: #dbeef600;
   --color-red: #ca3636;
+  --color-red-hover: #eb4444;
+  --color-red-secondary: #ea3838;
   --color-red-hover: #9f0712;
+  --color-orange: #ff6b00;
+  --color-green: #0c971a;
   --text-md: "16px";
   --shadow-btn: -1px -1px 2px 0px #10161726, 1px 1px 1px 0px #ffffffab;
   /* --inset-shadow-bottom: inset 0 -18px 18px -14px red; */

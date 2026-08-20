@@ -9,7 +9,7 @@ export const GetStatisticsApi = async () => {
 
 export const GetLatestCommentsApi = async () => {
   const response = await authApi.get(`${prefix}/latest-comments`);
-  return response.data;
+  return response.data.data;
 };
 
 export const GetLatestOrdersApi = async () => {
@@ -19,7 +19,7 @@ export const GetLatestOrdersApi = async () => {
 
 export const GetOrderChartApi = async () => {
   const response = await authApi.get(`${prefix}/order-chart`);
-  return response.data;
+  return response.data.data;
 };
 
 export const GetLatestNotificationsApi = async () => {
