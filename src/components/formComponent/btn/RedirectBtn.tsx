@@ -12,7 +12,7 @@ const RedirectBtn = ({
   to,
   btnTitle = "show",
   icon,
-  bg = "bg-primary-light hover:bg-primary-primary",
+  bg = "text-white bg-primary-light hover:bg-primary-primary",
 }: PropsInterface) => {
   return (
     <Link

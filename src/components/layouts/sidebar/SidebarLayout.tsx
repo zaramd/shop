@@ -1,5 +1,5 @@
 import DashboardIcon from "../../icons/DashboardIcon";
-import StoreIcone from "../../icons/StoreIcone";
+// import StoreIcone from "../../icons/StoreIcone";
 import type { navListInterface } from "../../../helper/Interfaces";
 import SidebarItem from "./SidebarItem";
 import ShopingCartIcon from "../../icons/ShopingCartIcon";
@@ -13,26 +13,26 @@ const Navbar = () => {
       hasChildren: false,
       children: [],
     },
-    {
-      name: "store",
-      to: "/store",
-      icon: <StoreIcone />,
-      hasChildren: true,
-      children: [
-        {
-          name: "Overview",
-          to: "/Overview",
-        },
-        {
-          name: "Sales",
-          to: "/sales",
-        },
-        {
-          name: "Price Updates",
-          to: "/price-updates",
-        },
-      ],
-    },
+    // {
+    //   name: "store",
+    //   to: "/store",
+    //   icon: <StoreIcone />,
+    //   hasChildren: true,
+    //   children: [
+    //     {
+    //       name: "Overview",
+    //       to: "/Overview",
+    //     },
+    //     {
+    //       name: "Sales",
+    //       to: "/sales",
+    //     },
+    //     {
+    //       name: "Price Updates",
+    //       to: "/price-updates",
+    //     },
+    //   ],
+    // },
     {
       name: "Products",
       to: "/products",

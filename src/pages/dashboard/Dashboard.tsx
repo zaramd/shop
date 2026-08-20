@@ -5,6 +5,7 @@ import Notifications from "../../components/pages/dashboard/Notifications";
 import LastComments from "../../components/pages/dashboard/LastComments";
 
 const Dashboard = () => {
+//  TODO  NOT implemented completely
   return (
     <section className="grid gap-5">
       {/* Last Sales Part  */}

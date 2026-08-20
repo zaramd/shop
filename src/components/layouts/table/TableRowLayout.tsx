@@ -1,15 +1,25 @@
-import React, { useState, type ReactNode } from "react";
-import ActionBtn from "../../formComponent/btn/ActionBtn";
-import MoreSquareIcon from "../../icons/MoreSquareIcon";
+import React, { useEffect, useState, type ReactNode } from "react";
 
 const TableRowLayout = ({
   gridColsCount,
   children,
+  handleIsSelected,
+  isSelectedDefaultValue = false,
 }: {
   gridColsCount: number;
   children: ReactNode;
+  handleIsSelected: (isSelected: boolean) => void;
+  isSelectedDefaultValue?: boolean;
 }) => {
-  const [isSelected, setIsSelected] = useState(false);
+  const [isSelected, setIsSelected] = useState(isSelectedDefaultValue);
+  const handleIsChecked = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setIsSelected(e.target.checked);
+    handleIsSelected(e.target.checked);
+  };
+
+  useEffect(() => {
+    setIsSelected(isSelectedDefaultValue);
+  }, [isSelectedDefaultValue]);
 
   return (
     <div
@@ -20,7 +30,7 @@ const TableRowLayout = ({
           type="checkbox"
           className="peer sr-only"
           checked={isSelected}
-          onChange={(e) => setIsSelected(e.target.checked)}
+          onChange={handleIsChecked}
         />
 
         <div className="flex items-center justify-center w-4.75 h-4.75 border-0 bg-surface-inside mx-2 rounded-xs">
@@ -38,8 +48,6 @@ const TableRowLayout = ({
         className={`bg-surface-inside rounded-lg w-full grid py-5 px-3.5 gap-5 items-center hover:bg-gray-95`}
       >
         {children}
-        {/* TODO */}
-        {/* <ActionBtn title="details" isDark={true} icon={<MoreSquareIcon />} /> */}
       </div>
     </div>
   );

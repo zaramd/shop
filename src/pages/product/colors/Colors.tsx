@@ -26,7 +26,10 @@ const Colors = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const { mutate, isPending } = useDeleteColor();
   const [search, setSearch] = useState<string>("");
-  const [selectedColor, setSelectedColor] = useState<ColorInterface>();
+  const [isAllSelected, setIsAllSelected] = useState<boolean>(false);
+  const [selectedColor, setSelectedColor] = useState<ColorInterface | null>(
+    null,
+  );
   const [selectedColors, setSelectedColors] = useState<ColorInterface[]>([]);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
   const { data, isLoading } = useGetColors({ page: currentPage, search });
@@ -41,12 +44,30 @@ const Colors = () => {
     setCurrentPage(1);
   };
 
+  const handleIsSelected = (color: ColorInterface, isSelected: boolean) => {
+    setSelectedColors((prev) => prev.filter((item) => item.id !== color.id));
+    if (isSelected) setSelectedColors((prev) => [...prev, color]);
+  };
+
+  const handleSelectAll = (isSelected: boolean) => {
+    setIsAllSelected(isSelected);
+    if (isSelected) setSelectedColors(colors);
+    if (!isSelected) setSelectedColors([]);
+  };
+
   const openDeleteModal = (color: ColorInterface) => {
     setSelectedColor((prev) => color);
     setDeleteModal(true);
   };
+  const closeDeleteModal = () => {
+    setSelectedColor(null);
+    setDeleteModal(false);
+  };
 
   const handleDelete = () => {
+    if (selectedColors.length) {
+      // TODO: implements multiple delete
+    }
     if (selectedColor) {
       mutate(selectedColor.id, {
         onSuccess() {
@@ -54,6 +75,7 @@ const Colors = () => {
             queryKey: ["colors"],
           });
           setDeleteModal(false);
+          setSelectedColor(null);
         },
       });
     }
@@ -74,6 +96,7 @@ const Colors = () => {
           {/* select all  */}
           <div className="flex gap-1 item-center">
             <input
+              onChange={(e) => handleSelectAll(e.target.checked)}
               type="checkbox"
               className="w-4.75 h-4.75 rounded-xs border  border-text-black"
             />
@@ -81,7 +104,10 @@ const Colors = () => {
               Select all
             </span>
           </div>
-          <DeleteBtn />
+          <DeleteBtn
+            isDisabled={!selectedColors.length}
+            handleClick={() => setDeleteModal(true)}
+          />
           <SearchInput
             customClass="w-full"
             placeholderTitle="search in products"
@@ -97,7 +123,14 @@ const Colors = () => {
           notExistBodyTitle="No products found."
         >
           {colors.map((color, index) => (
-            <TableRowLayout key={index} gridColsCount={4}>
+            <TableRowLayout
+              key={index}
+              gridColsCount={4}
+              isSelectedDefaultValue={isAllSelected}
+              handleIsSelected={(isSelected) =>
+                handleIsSelected(color, isSelected)
+              }
+            >
               <div className="w-8.5 h-8.5">
                 <img
                   className=" w-8.5 h-8.5 rounded-lg border-2 border-main-secondary"
@@ -134,9 +167,13 @@ const Colors = () => {
         )}
       </div>
       <DeleteConfirmModal
-        title={selectedColors.map((item) => item.name_en).join(", ")}
+        title={
+          selectedColor
+            ? selectedColor.name_en
+            : selectedColors.map((item) => item.name_en).join(", ")
+        }
         modalIsOpen={deleteModal}
-        setModalIsOpen={setDeleteModal}
+        onCloseDeleteModal={closeDeleteModal}
         onDelete={handleDelete}
         isLoading={isPending}
       />

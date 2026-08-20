@@ -1,9 +1,23 @@
-import React from "react";
 import MessageTextIcon from "../../icons/MessageTextIcon";
 import RedirectBtn from "../../formComponent/btn/RedirectBtn";
 import LastCommentsCard from "../../card/LastCommentsCard";
+import { useLatestComments } from "../../../services/query/dashboard/DashboardQuery";
+import { CommentModal } from "../../modal/CommentModal";
+import { useState } from "react";
+import type { CommentInterface } from "../../../helper/Interfaces";
 
 const LastComments = () => {
+  
+  const { data, isLoading } = useLatestComments();
+  const comments = data ?? [];
+  const [commentModalIsOpen, setCommentModalIsOpen] = useState<boolean>(false);
+  const [selectedComment, setSelectedComment] = useState<CommentInterface>();
+
+  const handleOpenModal = (comment: CommentInterface) => {
+    setSelectedComment(comment);
+    setCommentModalIsOpen(true);
+  };
+
   return (
     <div className="grid">
       <div className="flex justify-between items-center py-1.5">
@@ -13,13 +27,26 @@ const LastComments = () => {
             Latest comments:
           </span>
         </div>
-        <RedirectBtn to="/" />
+        <RedirectBtn to="/comments" />
       </div>
       <div className="grid gap-4 max-h-106.5 overflow-y-scroll hide-scrollbar">
-        {[...Array(6)].map((_, index) => (
-          <LastCommentsCard key={index} />
-        ))}
+        {isLoading ? (
+          <div>Loading...</div>
+        ) : (
+          comments.map((comment) => (
+            <LastCommentsCard
+              key={comment.id}
+              comment={comment}
+              openModal={() => handleOpenModal(comment)}
+            />
+          ))
+        )}
       </div>
+      <CommentModal
+        modalIsOpen={commentModalIsOpen}
+        comment={selectedComment}
+        onClose={() => setCommentModalIsOpen(false)}
+      />
     </div>
   );
 };

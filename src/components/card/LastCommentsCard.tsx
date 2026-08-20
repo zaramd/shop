@@ -1,38 +1,58 @@
-import React from "react";
 import ProfileIcon from "../icons/ProfileIcon";
 import EyeIcon from "../icons/EyeIcon";
 import MainCard from "./MainCard";
+import type { CommentInterface } from "../../helper/Interfaces";
+import moment from "moment";
+import { CommentStatusPretiffier } from "../../helper/Index";
 
-const LastCommentsCard = () => {
+interface PropsInterface {
+  comment: CommentInterface;
+  openModal: () => void;
+}
+
+const LastCommentsCard = ({ comment, openModal }: PropsInterface) => {
+  const date = moment(comment.created_at);
+
   return (
     <MainCard>
-      <div className="grid gap-3">
+      <div className="grid gap-3 w-full">
         <div className="flex justify-between items-center ">
           <div className="flex gap-1 text-primary-light">
             <ProfileIcon />
-            <span className="font-medium text-sm leading-4.5">tom muller:</span>
+            <span className="font-medium text-sm leading-4.5">
+              {comment.user.full_name}:
+            </span>
           </div>
           <div className="flex gap-2">
             <span className="text-primary-light font-normal text-sm leading-4.5">
-              18:20
+              {date.format("HH:mm")}
             </span>
             <span className="text-primary-light font-normal text-sm leading-4.5">
-              today
+              {date.calendar(null, {
+                sameDay: "[today]",
+                lastDay: "[yesterday]",
+                lastWeek: "dddd",
+                sameElse: "YYYY-MM-DD",
+              })}
             </span>
           </div>
         </div>
-        <p className="text-primary-dark font-light text-sm leading-4.5 text-left px-2.5">
-          Lorem Ipsum is a fabricated text produced by the printing industry in
-          an incomprehensible simplicity, using graphic designers, printers and
-          newspaper and magazine texts in columns and rows as required.
+        <p className="w-full text-primary-dark font-light text-sm leading-4.5 text-left px-2.5">
+          {comment.body}
         </p>
         <div className="flex justify-between items-center">
-          <button className="bg-white rounded-md p-2.5 text-primary-light shadow-btn">
+          <button
+            onClick={openModal}
+            className="bg-white rounded-md p-2.5 text-primary-light shadow-btn transition-all hover:bg-primary-dark hover:text-white"
+          >
             <EyeIcon />
           </button>
           <div className="bg-white rounded-md py-1.25 px-2.5">
-            <span className="font-normal text-primary-primary text-sm leading-4.5">
-              Awaiting approval
+            <span
+              style={{ color: comment.status_info.color }}
+              className="font-normal text-sm leading-4.5"
+            >
+              {CommentStatusPretiffier(comment.status)}
             </span>
           </div>
         </div>
