@@ -1,7 +1,7 @@
 import ProfileIcon from "../icons/ProfileIcon";
 import EyeIcon from "../icons/EyeIcon";
 import MainCard from "./MainCard";
-import type { CommentInterface } from "../../helper/Interfaces";
+import type { CommentInterface } from "../../services/interface/Interfaces";
 import moment from "moment";
 import { CommentStatusPretiffier } from "../../helper/Index";
 

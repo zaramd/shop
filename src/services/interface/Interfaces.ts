@@ -1,3 +1,5 @@
+import type { CategoryInterface } from "./CategoryInterface";
+
 export interface navListInterface {
   name: string;
   to: string;
@@ -40,44 +42,12 @@ export interface FolderListsPropsInterface {
   path: string;
 }
 
-export interface GetColorsPropsInterface {
-  page: number;
-  search?: string;
-  per_page?: number;
-}
-
-export interface GetAttributedPropsInterface {
-  page: number;
-  search?: string;
-  per_page?: number;
-  category_ids?:number[]
-}
-
-export interface ResponseColorDataInterface {
-  meta: PaginationResponseInterface;
-  data: ColorInterface[];
-}
-
-export interface ResponseAtributesDataInterface {
-  meta: PaginationResponseInterface;
-  data: AttributeInterface[];
-}
-
 export interface PaginationResponseInterface {
   current_page: number;
   per_page: number;
   total: number;
   from: number;
   last_page: number;
-}
-
-export interface ColorInterface {
-  id: number;
-  name_en: string;
-  products_count: number;
-  media: {
-    icon: FileInterface;
-  };
 }
 
 export interface StatisticsInterface {
@@ -144,40 +114,6 @@ export interface UserInterface {
   born_at: string;
 }
 
-export type AttributeType =
-  | "TEXT"
-  | "BOOLEAN"
-  | "SINGLE_OPTION"
-  | "MULTIPLE_OPTION";
-export interface AttributeInterface {
-  id: number;
-  name: string;
-  type: AttributeType;
-  is_filter: boolean;
-  categories: {
-    id: number;
-    name: string;
-  }[];
-  options: AttributeOptionsInterface[] | [];
-  products_count: number;
-  media: { icon: FileInterface };
-}
-
-export interface AttributeOptionsInterface {
-  id: number;
-  attribute_id: number;
-  name_fa: string;
-  name_en: string;
-  priority: number;
-}
-
-type CategoryLevel = 1 | 2 | 3;
-export interface CategoryInterface {
-  id: number;
-  name: string;
-  level: CategoryLevel;
-  children: CategoryInterface[];
-}
 export interface DataCategoriesInterface {
   data: CategoryInterface[] | [];
 }

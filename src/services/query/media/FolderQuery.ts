@@ -3,7 +3,7 @@ import { GetFolderListsApi } from "../../api/media/FolderApi";
 import type {
   FileInterface,
   FolderListsPropsInterface,
-} from "../../../helper/Interfaces";
+} from "../../interface/Interfaces";
 
 interface FolderListsResponse {
   folders: string[] | [];

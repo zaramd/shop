@@ -14,7 +14,7 @@ import { useState } from "react";
 import Pagination from "../../../components/pages/Pagination";
 import { EditIcon } from "../../../components/icons/EditIcon";
 import TrashIcon from "../../../components/icons/TrashIcon";
-import type { ColorInterface } from "../../../helper/Interfaces";
+import type { ColorInterface } from "../../../services/interface/ColorInterface";
 import { DeleteConfirmModal } from "../../../components/modal/DeleteConfirmModal";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
@@ -36,7 +36,7 @@ const Colors = () => {
   const paginationDetail = data?.meta;
   const colors = data?.data ?? [];
   const totalPages = !!paginationDetail?.total
-    ? Math.ceil(paginationDetail?.total / paginationDetail.per_page) 
+    ? Math.ceil(paginationDetail?.total / paginationDetail.per_page)
     : 0;
 
   const handleSerch = (value: string) => {

@@ -1,6 +1,6 @@
 import DashboardIcon from "../../icons/DashboardIcon";
 // import StoreIcone from "../../icons/StoreIcone";
-import type { navListInterface } from "../../../helper/Interfaces";
+import type { navListInterface } from "../../../services/interface/Interfaces";
 import SidebarItem from "./SidebarItem";
 import ShopingCartIcon from "../../icons/ShopingCartIcon";
 
