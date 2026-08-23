@@ -20,6 +20,7 @@ const ActionBtn = ({
 }: propsInterface) => {
   return (
     <button
+      type="button"
       disabled={disabled || isLoading}
       onClick={onclick}
       className={`relative flex justify-center items-center gap-1.25 p-2.5 text-white rounded-sm disabled:cursor-not-allowed! ${isDark ? "bg-primary-primary hover:bg-primary-dark" : " bg-primary-light hover:bg-primary-primary"}`}

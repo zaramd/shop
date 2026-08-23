@@ -1,21 +1,28 @@
-import { useState } from "react";
-import type { CategoryInterface } from "../../../helper/Interfaces";
+import { useEffect, useState } from "react";
+import type { CategoryInterface } from "../../../services/interface/CategoryInterface";
 import ArrowDownOutlineIcon from "../../icons/ArrowDownOutlineIcon";
 
 interface PropsInterface {
   category: CategoryInterface;
   selectedIds: number[];
-  onToggle: (id: number) => void;
+  onToggle: (SelectedCategory: CategoryInterface) => void;
+  isSearching?: boolean;
 }
 
 const CategoryFilterItem = ({
   category,
   selectedIds,
   onToggle,
+  isSearching = false,
 }: PropsInterface) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const hasChildren = !!category.children?.length;
   const isChecked = selectedIds.includes(category.id);
+  useEffect(() => {
+    if (isSearching && hasChildren) {
+      setIsOpen(true);
+    }
+  }, [isSearching, hasChildren]);
 
   return (
     <div className="grid gap-2.5">
@@ -24,7 +31,7 @@ const CategoryFilterItem = ({
           <input
             type="checkbox"
             checked={isChecked}
-            onChange={() => onToggle(category.id)}
+            onChange={() => onToggle(category)}
             className="w-4.75 h-4.75 rounded-xs border border-text-black"
           />
           <span className="font-normal text-sm leading-5.25 text-text-black">
@@ -33,7 +40,7 @@ const CategoryFilterItem = ({
         </div>
 
         {hasChildren && (
-          <button onClick={() => setIsOpen((prev) => !prev)}>
+          <button type="button" onClick={() => setIsOpen((prev) => !prev)}>
             <ArrowDownOutlineIcon rotate={isOpen ? "180deg" : "0deg"} />
           </button>
         )}
@@ -51,7 +58,8 @@ const CategoryFilterItem = ({
                 key={child.id}
                 category={child}
                 selectedIds={selectedIds}
-                onToggle={onToggle}
+                onToggle={(selectedCategory) => onToggle(selectedCategory)}
+                isSearching={isSearching}
               />
             ))}
           </div>

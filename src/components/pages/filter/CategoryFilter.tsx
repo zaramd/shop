@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useCategoryData } from "../../../services/query/data/DataQuery";
 import SearchInput from "../../formComponent/SearchInput";
 import CategoryFilterItem from "./CategoryFilterItem";
-import type { CategoryInterface } from "../../../helper/Interfaces";
+import type { CategoryInterface } from "../../../services/interface/CategoryInterface";
+import { filterCategories } from "../../../helper/Index";
 
 interface PropsInterface {
   selectedIds: number[];
-  onToggle: (id: number) => void;
+  onToggle: (id: CategoryInterface) => void;
 }
 
 const CategoryFilter = ({ selectedIds, onToggle }: PropsInterface) => {
@@ -14,18 +15,18 @@ const CategoryFilter = ({ selectedIds, onToggle }: PropsInterface) => {
   const [categories, setCategories] = useState<CategoryInterface[] | []>(
     data?.data ?? [],
   );
+  const [search, setSearch] = useState("");
+  const filteredCategories = useMemo(
+    () => filterCategories(categories, search),
+    [categories, search],
+  );
 
   useEffect(() => {
     setCategories(data?.data ?? []);
   }, [data]);
 
   const handleSearch = (value: string) => {
-    if (!value) return setCategories(data?.data ?? []);
-    setCategories(() =>
-      data?.data
-        ? data?.data.filter((category) => category.name.includes(value))
-        : [],
-    );
+    setSearch(value);
   };
 
   return (
@@ -39,12 +40,13 @@ const CategoryFilter = ({ selectedIds, onToggle }: PropsInterface) => {
       {isLoading ? (
         <div>Loading...</div>
       ) : (
-        categories.map((category) => (
+        filteredCategories.map((category) => (
           <CategoryFilterItem
             key={category.id}
             category={category}
             selectedIds={selectedIds}
-            onToggle={(id) => onToggle(id)}
+            onToggle={(selectedCategory) => onToggle(selectedCategory)}
+            isSearching={!!search.trim()}
           />
         ))
       )}

@@ -77,7 +77,6 @@ const Routes: RouteObject[] = [
                     }),
                   ),
               },
-
               {
                 path: "edit/:id",
                 lazy: () =>
@@ -96,6 +95,24 @@ const Routes: RouteObject[] = [
                 index: true,
                 lazy: () =>
                   import("../../pages/product/attributes/Attributes").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: "create",
+                lazy: () =>
+                  import("../../pages/product/attributes/CreateAttribute").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: "edit/:id",
+                lazy: () =>
+                  import("../../pages/product/attributes/EditAttribute").then(
                     (module) => ({
                       Component: module.default,
                     }),

@@ -3,7 +3,7 @@ import MainCard from "../../../components/card/MainCard";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
 import ReceiptItemIcon from "../../../components/icons/ReceiptItemIcon";
 import PageTitle from "../../../components/pages/PageTitle";
-import type { AttributeInterface } from "../../../helper/Interfaces";
+import type { AttributeInterface } from "../../../services/interface/AttributeInterface";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import {
@@ -20,6 +20,7 @@ import Pagination from "../../../components/pages/Pagination";
 import { DeleteConfirmModal } from "../../../components/modal/DeleteConfirmModal";
 import FilterCard from "../../../components/pages/filter/FilterCard";
 import CategoryFilter from "../../../components/pages/filter/CategoryFilter";
+import type { CategoryInterface } from "../../../services/interface/CategoryInterface";
 
 const Attributes = () => {
   const queryClient = useQueryClient();
@@ -101,9 +102,11 @@ const Attributes = () => {
     }
   };
 
-  const toggleSelectCategory = (id: number) => {
+  const toggleSelectCategory = (selectedCatedory: CategoryInterface) => {
     setSelectedCategoryIds((prev) =>
-      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id],
+      prev.includes(selectedCatedory.id)
+        ? prev.filter((i) => i !== selectedCatedory.id)
+        : [...prev, selectedCatedory.id],
     );
   };
 
@@ -207,7 +210,9 @@ const Attributes = () => {
         <FilterCard>
           <CategoryFilter
             selectedIds={selectedCategoryIds}
-            onToggle={(id) => toggleSelectCategory(id)}
+            onToggle={(selectedCatedory) =>
+              toggleSelectCategory(selectedCatedory)
+            }
           />
         </FilterCard>
       </div>

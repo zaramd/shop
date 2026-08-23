@@ -3,7 +3,7 @@ import ColorsSquaresIcon from "../../../components/icons/ColorsSquaresIcon";
 import MainCard from "../../../components/card/MainCard";
 import { UndoIcon } from "../../../components/icons/UndoIcon";
 import { Formik, Form } from "formik";
-import { createColorValidationSchema } from "../../../services/schemas/ColorValidation";
+import { createColorValidationSchema } from "../../../services/schemas/ValidationSchema";
 import { useNavigate, useParams } from "react-router";
 import { LabeledInput } from "../../../components/formComponent/LabeledInput";
 import Btn from "../../../components/formComponent/btn/Btn";
