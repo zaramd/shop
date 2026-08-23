@@ -1,6 +1,5 @@
 import { useState } from "react";
 import SearchNormalIcon from "../icons/SearchNormalIcon";
-import ActionBtn from "./btn/ActionBtn";
 
 interface PropsInterface {
   customClass?: string;
@@ -20,22 +19,20 @@ const SearchInput = ({
       <div
         className={`flex gap-2 items-center px-2.5 py-2.5 bg-white rounded-lg ${customClass}`}
       >
-        <span className="text-text-black">
-          <SearchNormalIcon />
-        </span>
         <input
           type="text"
           value={search}
           placeholder={placeholderTitle}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearchValue(e.target.value);
+            setSearch(e.target.value);
+          }}
           className="w-full border-none placeholder-gray-80"
         />
+        <span className="text-text-black">
+          <SearchNormalIcon />
+        </span>
       </div>
-      <ActionBtn
-        isDark={true}
-        title="search"
-        onclick={() => setSearchValue(search)}
-      />
     </div>
   );
 };

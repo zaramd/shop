@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ModalLayout from "../layouts/modal/ModalLayout";
-import type { CommentInterface } from "../../helper/Interfaces";
+import type { CommentInterface } from "../../services/interface/Interfaces";
 import { MessageThreeIcon } from "../icons/MessageThreeIcon";
 import { CommentStatusPretiffier } from "../../helper/Index";
 import { EmptyStarIcon } from "../icons/EmptyStarIcon";

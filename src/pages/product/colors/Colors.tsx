@@ -3,7 +3,7 @@ import ColorsSquaresIcon from "../../../components/icons/ColorsSquaresIcon";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
 import MainCard from "../../../components/card/MainCard";
 import DeleteBtn from "../../../components/formComponent/btn/DeleteBtn";
-import SearchInput from "../../../components/formComponent/SearchInput";
+import SearchInputWithBtn from "../../../components/formComponent/SearchInputWithBtn";
 import TableLayout from "../../../components/layouts/table/TableLayout";
 import TableRowLayout from "../../../components/layouts/table/TableRowLayout";
 import {
@@ -14,7 +14,7 @@ import { useState } from "react";
 import Pagination from "../../../components/pages/Pagination";
 import { EditIcon } from "../../../components/icons/EditIcon";
 import TrashIcon from "../../../components/icons/TrashIcon";
-import type { ColorInterface } from "../../../helper/Interfaces";
+import type { ColorInterface } from "../../../services/interface/ColorInterface";
 import { DeleteConfirmModal } from "../../../components/modal/DeleteConfirmModal";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
@@ -36,7 +36,7 @@ const Colors = () => {
   const paginationDetail = data?.meta;
   const colors = data?.data ?? [];
   const totalPages = !!paginationDetail?.total
-    ? Math.round(paginationDetail?.total / paginationDetail.per_page) + 1
+    ? Math.ceil(paginationDetail?.total / paginationDetail.per_page)
     : 0;
 
   const handleSerch = (value: string) => {
@@ -108,7 +108,7 @@ const Colors = () => {
             isDisabled={!selectedColors.length}
             handleClick={() => setDeleteModal(true)}
           />
-          <SearchInput
+          <SearchInputWithBtn
             customClass="w-full"
             placeholderTitle="search in products"
             setSearchValue={(value) => handleSerch(value)}

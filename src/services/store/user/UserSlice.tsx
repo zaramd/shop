@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { AdminInterface } from "../../../helper/Interfaces";
+import type { AdminInterface } from "../../interface/Interfaces";
 
 type AuthStatus = "loading" | "authenticated" | "unauthenticated";
 

@@ -7,7 +7,7 @@ import ModalLayout from "../../components/layouts/modal/ModalLayout";
 import { useLogin } from "../../services/query/auth/Auth";
 import { useNavigate } from "react-router";
 import { Formik, Form } from "formik";
-import { loginValidationSchema } from "../../services/schemas/AuthValidation";
+import { loginValidationSchema } from "../../services/schemas/ValidationSchema";
 
 const Login = () => {
   const { mutate, isPending } = useLogin();

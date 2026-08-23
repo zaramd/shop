@@ -4,10 +4,9 @@ import LastCommentsCard from "../../card/LastCommentsCard";
 import { useLatestComments } from "../../../services/query/dashboard/DashboardQuery";
 import { CommentModal } from "../../modal/CommentModal";
 import { useState } from "react";
-import type { CommentInterface } from "../../../helper/Interfaces";
+import type { CommentInterface } from "../../../services/interface/Interfaces";
 
 const LastComments = () => {
-  
   const { data, isLoading } = useLatestComments();
   const comments = data ?? [];
   const [commentModalIsOpen, setCommentModalIsOpen] = useState<boolean>(false);

@@ -1,4 +1,4 @@
-import type { GetColorsPropsInterface } from "../../../helper/Interfaces";
+import type { GetColorsPropsInterface } from "../../interface/ColorInterface";
 import { authApi } from "../config";
 
 const prefix = "/colors";

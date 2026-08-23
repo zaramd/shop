@@ -1,6 +1,6 @@
 import DashboardIcon from "../../icons/DashboardIcon";
 // import StoreIcone from "../../icons/StoreIcone";
-import type { navListInterface } from "../../../helper/Interfaces";
+import type { navListInterface } from "../../../services/interface/Interfaces";
 import SidebarItem from "./SidebarItem";
 import ShopingCartIcon from "../../icons/ShopingCartIcon";
 
@@ -42,6 +42,7 @@ const Navbar = () => {
         { name: "All products", to: "/products" },
         { name: "Add new product", to: "/products/create" },
         { name: "categories", to: "/products/categories" },
+        { name: "attibutes", to: "/products/attributes" },
         { name: "colors", to: "/products/colors" },
       ],
     },

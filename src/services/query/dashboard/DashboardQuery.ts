@@ -10,7 +10,7 @@ import type {
   ChartDataInterface,
   CommentInterface,
   StatisticsInterface,
-} from "../../../helper/Interfaces";
+} from "../../interface/Interfaces";
 
 const staleTime = 10 * 60 * 1000; //10 minute
 

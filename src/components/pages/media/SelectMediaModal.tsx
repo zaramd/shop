@@ -15,7 +15,7 @@ import AddSquareIcon from "../../icons/AddSquareIcon";
 import { useUploadFile } from "../../../services/query/media/FileQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import SpinIcon from "../../icons/SpinIcon";
-import type { FileInterface } from "../../../helper/Interfaces";
+import type { FileInterface } from "../../../services/interface/Interfaces";
 
 interface PropsInterface {
   modalIsOpen: boolean;

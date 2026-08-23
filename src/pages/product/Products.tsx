@@ -5,11 +5,11 @@ import DocumentTextIcon from "../../components/icons/DocumentTextIcon";
 import ActionBtn from "../../components/formComponent/btn/ActionBtn";
 import MainCard from "../../components/card/MainCard";
 import DeleteBtn from "../../components/formComponent/btn/DeleteBtn";
-import SearchInput from "../../components/formComponent/SearchInput";
+import SearchInputWithBtn from "../../components/formComponent/SearchInputWithBtn";
 import TableLayout from "../../components/layouts/table/TableLayout";
 import TableRowLayout from "../../components/layouts/table/TableRowLayout";
 import FilterIcon from "../../components/icons/FilterIcon";
-import Filter from "../../components/pages/products/Filter";
+import Filter from "../../components/pages/filter/Filter";
 
 type Product = {
   id: number;
@@ -154,7 +154,7 @@ const Products = () => {
           />
           <DeleteBtn />
           <div className="flex gap-2">
-            <SearchInput
+            <SearchInputWithBtn
               customClass="w-[640px]"
               placeholderTitle="search in products"
             />

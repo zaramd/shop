@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from "react-router";
-import type { navListchildrenInterface } from "../../../helper/Interfaces";
+import type { navListchildrenInterface } from "../../../services/interface/Interfaces";
 
 const SidebarChildrenItem = ({
   navList,

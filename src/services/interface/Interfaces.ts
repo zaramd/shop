@@ -1,3 +1,5 @@
+import type { CategoryInterface } from "./CategoryInterface";
+
 export interface navListInterface {
   name: string;
   to: string;
@@ -5,6 +7,7 @@ export interface navListInterface {
   hasChildren: boolean;
   children: navListchildrenInterface[] | null;
 }
+
 export interface navListchildrenInterface {
   to: string;
   name: string;
@@ -13,6 +16,7 @@ export interface navListchildrenInterface {
 export interface UserMediaInterface {
   avatar: FileInterface;
 }
+
 export interface AdminInterface {
   id: number;
   first_name: string;
@@ -38,32 +42,12 @@ export interface FolderListsPropsInterface {
   path: string;
 }
 
-export interface GetColorsPropsInterface {
-  page: number;
-  search?: string;
-  per_page?: number;
-}
-
-export interface ResponseColorDataInterface {
-  meta: PaginationResponseInterface;
-  data: ColorInterface[];
-}
-
 export interface PaginationResponseInterface {
   current_page: number;
   per_page: number;
   total: number;
   from: number;
   last_page: number;
-}
-
-export interface ColorInterface {
-  id: number;
-  name_en: string;
-  products_count: number;
-  media: {
-    icon: FileInterface;
-  };
 }
 
 export interface StatisticsInterface {
@@ -128,4 +112,8 @@ export interface UserInterface {
   email: string;
   mobile_number: string;
   born_at: string;
+}
+
+export interface DataCategoriesInterface {
+  data: CategoryInterface[] | [];
 }

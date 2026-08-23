@@ -10,7 +10,7 @@ import type {
   ColorInterface,
   GetColorsPropsInterface,
   ResponseColorDataInterface,
-} from "../../../helper/Interfaces";
+} from "../../interface/ColorInterface";
 
 export const useGetColors = ({
   page,

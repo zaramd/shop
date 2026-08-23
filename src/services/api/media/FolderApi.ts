@@ -1,4 +1,4 @@
-import type { FolderListsPropsInterface } from "../../../helper/Interfaces";
+import type { FolderListsPropsInterface } from "../../interface/Interfaces";
 import { authApi } from "../config";
 
 const prefix = "/folders";
