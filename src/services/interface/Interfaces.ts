@@ -117,3 +117,13 @@ export interface UserInterface {
 export interface DataCategoriesInterface {
   data: CategoryInterface[] | [];
 }
+
+export interface GetBasePropsInterface {
+  page: number;
+  search?: string;
+  per_page?: number;
+}
+
+export interface BaseResponseDataInterface {
+  meta: PaginationResponseInterface;
+}

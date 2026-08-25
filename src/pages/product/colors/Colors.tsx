@@ -12,12 +12,12 @@ import {
 } from "../../../services/query/colors/ColorsQuery";
 import { useState } from "react";
 import Pagination from "../../../components/pages/Pagination";
-import { EditIcon } from "../../../components/icons/EditIcon";
-import TrashIcon from "../../../components/icons/TrashIcon";
 import type { ColorInterface } from "../../../services/interface/ColorInterface";
-import { DeleteConfirmModal } from "../../../components/modal/DeleteConfirmModal";
+import  DeleteConfirmModal  from "../../../components/modal/DeleteConfirmModal";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
+import EditIconBtn from "../../../components/formComponent/btn/EditIconBtn";
+import DeleteIconBtn from "../../../components/formComponent/btn/DeleteIconBtn";
 
 const Colors = () => {
   const queryClient = useQueryClient();
@@ -35,9 +35,6 @@ const Colors = () => {
   const { data, isLoading } = useGetColors({ page: currentPage, search });
   const paginationDetail = data?.meta;
   const colors = data?.data ?? [];
-  const totalPages = !!paginationDetail?.total
-    ? Math.ceil(paginationDetail?.total / paginationDetail.per_page)
-    : 0;
 
   const handleSerch = (value: string) => {
     setSearch(value);
@@ -141,19 +138,11 @@ const Colors = () => {
               <div>{color.products_count}</div>
               <div className="flex gap-2 items-center justify-center">
                 {/* Edit Btn  */}
-                <button
-                  onClick={() => navigate(`edit/${color.id}`)}
-                  className="text-primary-dark tarnsition-all hover:text-primary-light"
-                >
-                  <EditIcon />
-                </button>
+                <EditIconBtn
+                  handleOnClick={() => navigate(`edit/${color.id}`)}
+                />
                 {/* Delete Btn  */}
-                <button
-                  onClick={() => openDeleteModal(color)}
-                  className="text-red transotion-all hover:text-red-hover"
-                >
-                  <TrashIcon />
-                </button>
+                <DeleteIconBtn handleOnClick={() => openDeleteModal(color)} />
               </div>
             </TableRowLayout>
           ))}
@@ -161,7 +150,7 @@ const Colors = () => {
         {!!colors.length && (
           <Pagination
             currentPage={currentPage}
-            totalPages={totalPages}
+            paginationDetail={paginationDetail}
             onPageChange={setCurrentPage}
           />
         )}

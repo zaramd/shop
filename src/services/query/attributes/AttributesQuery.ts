@@ -10,7 +10,7 @@ import {
   EditAttributeApi,
   GetAttributeApi,
   GetAttributesApi,
-} from "../../api/attribute/AttributesApi";
+} from "../../api/attributes/AttributesApi";
 
 export const useGetAttributes = ({
   page,

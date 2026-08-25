@@ -1,13 +1,12 @@
-import type { FileInterface, PaginationResponseInterface } from "./Interfaces";
+import type {
+  FileInterface,
+  GetBasePropsInterface,
+  BaseResponseDataInterface,
+} from "./Interfaces";
 
-export interface GetColorsPropsInterface {
-  page: number;
-  search?: string;
-  per_page?: number;
-}
+export interface GetColorsPropsInterface extends GetBasePropsInterface {}
 
-export interface ResponseColorDataInterface {
-  meta: PaginationResponseInterface;
+export interface ResponseColorDataInterface extends BaseResponseDataInterface {
   data: ColorInterface[];
 }
 

@@ -4,12 +4,14 @@ interface PropsInterface {
   handleIsSelected: (isSelected: boolean) => void;
   isSelectedDefaultValue?: boolean;
   children: ReactNode;
+  bg?: string;
 }
 
 const CheckBox = ({
   handleIsSelected,
   isSelectedDefaultValue = false,
   children,
+  bg = "bg-surface-inside",
 }: PropsInterface) => {
   const [isSelected, setIsSelected] = useState(isSelectedDefaultValue);
 
@@ -27,7 +29,9 @@ const CheckBox = ({
         onChange={handleIsChecked}
       />
 
-      <div className="flex items-center justify-center w-4.75 h-4.75 border-0 bg-surface-inside mx-2 rounded-xs">
+      <div
+        className={`flex items-center justify-center w-4.75 h-4.75 border-0  mx-2 rounded-xs ${bg}`}
+      >
         <span
           className={`text-black opacity-0 transition-all ${isSelected && "opacity-100"}`}
         >

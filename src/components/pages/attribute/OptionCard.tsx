@@ -37,7 +37,7 @@ const OptionCard = ({ option, onDelete }: SortableItemProps) => {
       <button
         {...attributes}
         {...listeners}
-        className="cursor-grab"
+        className="cursor-grab text-text-black"
         type="button"
       >
         <MenuIcon />
