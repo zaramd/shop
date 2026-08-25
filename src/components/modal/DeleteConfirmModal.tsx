@@ -10,7 +10,7 @@ interface PropsInterface {
   isLoading: boolean;
 }
 
-export const DeleteConfirmModal = ({
+const DeleteConfirmModal = ({
   modalIsOpen,
   onCloseDeleteModal,
   title,
@@ -53,3 +53,5 @@ export const DeleteConfirmModal = ({
     </ModalLayout>
   );
 };
+
+export default DeleteConfirmModal;

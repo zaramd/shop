@@ -17,7 +17,7 @@ import TableRowLayout from "../../../components/layouts/table/TableRowLayout";
 import { EditIcon } from "../../../components/icons/EditIcon";
 import TrashIcon from "../../../components/icons/TrashIcon";
 import Pagination from "../../../components/pages/Pagination";
-import { DeleteConfirmModal } from "../../../components/modal/DeleteConfirmModal";
+import DeleteConfirmModal from "../../../components/modal/DeleteConfirmModal";
 import FilterCard from "../../../components/pages/filter/FilterCard";
 import CategoryFilter from "../../../components/pages/filter/CategoryFilter";
 import type { CategoryInterface } from "../../../services/interface/CategoryInterface";
@@ -50,9 +50,6 @@ const Attributes = () => {
   });
   const paginationDetail = data?.meta;
   const attributes = data?.data ?? [];
-  const totalPages = !!paginationDetail?.total
-    ? Math.ceil(paginationDetail?.total / paginationDetail.per_page)
-    : 0;
 
   const handleSerch = (value: string) => {
     setSearch(value);
@@ -202,7 +199,7 @@ const Attributes = () => {
           {!!attributes.length && (
             <Pagination
               currentPage={currentPage}
-              totalPages={totalPages}
+              paginationDetail={paginationDetail}
               onPageChange={setCurrentPage}
             />
           )}

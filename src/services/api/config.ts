@@ -68,7 +68,7 @@ api.interceptors.response.use(
   },
   (error) => {
     showError(error);
-    return error;
+    return Promise.reject(error);
   },
 );
 
@@ -96,7 +96,7 @@ authApi.interceptors.response.use(
   (error) => {
     showError(error);
 
-    return error;
+    return Promise.reject(error);
   },
 );
 
@@ -119,7 +119,7 @@ storageApi.interceptors.response.use(
   },
   (error) => {
     showError(error);
-    return error;
+    return Promise.reject(error);
   },
 );
 
@@ -142,7 +142,7 @@ uploadApi.interceptors.response.use(
       Routes.navigate("/login");
     }
     showError(error);
-    return error;
+    return Promise.reject(error);
   },
 );
 
@@ -151,7 +151,7 @@ const showResponse = (response: AxiosResponse) => {
 
   switch (response?.status) {
     case 401:
-      // TODO move redirect in redux 
+      // TODO move redirect in redux
       Store.dispatch(logout());
       Routes.navigate("/login");
       break;

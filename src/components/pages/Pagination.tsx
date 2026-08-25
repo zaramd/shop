@@ -1,6 +1,8 @@
+import type { PaginationResponseInterface } from "../../services/interface/Interfaces";
+
 interface PaginationProps {
   currentPage: number;
-  totalPages: number;
+  paginationDetail?: PaginationResponseInterface;
   onPageChange: (page: number) => void;
 }
 
@@ -40,9 +42,13 @@ function getPageNumbers(
 
 export default function Pagination({
   currentPage,
-  totalPages,
+  paginationDetail,
   onPageChange,
 }: PaginationProps) {
+  const totalPages = !!paginationDetail?.total
+    ? Math.ceil(paginationDetail?.total / paginationDetail.per_page)
+    : 0;
+
   const pages = getPageNumbers(currentPage, totalPages);
 
   if (totalPages <= 1) return null;

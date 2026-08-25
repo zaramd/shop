@@ -1,11 +1,12 @@
-import React from 'react'
+import CategoriesContent from "../../../components/pages/categories/CategoriesContent";
+import { CategoryDeleteProvider } from "../../../services/context/CategoryDeleteContext";
 
 const Categories = () => {
   return (
-    <div>
-      categories
-    </div>
-  )
-}
+    <CategoryDeleteProvider>
+      <CategoriesContent />
+    </CategoryDeleteProvider>
+  );
+};
 
-export default Categories
+export default Categories;
