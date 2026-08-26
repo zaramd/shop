@@ -25,9 +25,9 @@ const CategoryFilterItem = ({
   }, [isSearching, hasChildren]);
 
   return (
-    <div className="grid gap-2.5">
+    <div className="grid">
       <div className="flex items-center justify-between">
-        <div className="flex gap-1">
+        <label className="flex gap-1">
           <input
             type="checkbox"
             checked={isChecked}
@@ -37,7 +37,7 @@ const CategoryFilterItem = ({
           <span className="font-normal text-sm leading-5.25 text-text-black">
             {category.name}
           </span>
-        </div>
+        </label>
 
         {hasChildren && (
           <button type="button" onClick={() => setIsOpen((prev) => !prev)}>
@@ -48,8 +48,8 @@ const CategoryFilterItem = ({
 
       {hasChildren && (
         <div
-          className={`grid ml-5 border-l border-white overflow-hidden transition-all ease-in-out duration-500 ${
-            isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          className={`grid ml-5 overflow-hidden transition-all ease-in-out duration-500 ${
+            isOpen ? "grid-rows-[1fr] mt-2.5" : "grid-rows-[0fr]"
           }`}
         >
           <div className="overflow-hidden">

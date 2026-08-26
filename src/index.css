@@ -12,7 +12,9 @@
   --breakpoint-lg: 1920px;
   --color-white: #fff;
   --color-gray-80: #c4c7c7;
+  --color-gray-90: #e0e3e3;
   --color-gray-95: #eff1f1;
+  --color-gray-60: #8e9191;
   --color-primary-dark: #003e43;
   --color-primary-light: #4fb3bf;
   --color-primary-primary: #00838f;
@@ -29,6 +31,7 @@
   --color-red-hover: #9f0712;
   --color-orange: #ff6b00;
   --color-green: #0c971a;
+  --color-main-trinity: #478f95;
   --text-md: "16px";
   --shadow-btn: -1px -1px 2px 0px #10161726, 1px 1px 1px 0px #ffffffab;
   /* --inset-shadow-bottom: inset 0 -18px 18px -14px red; */

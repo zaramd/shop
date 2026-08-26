@@ -4,6 +4,7 @@ import type {
   ResponseCategoriesDataInterface,
 } from "../../interface/CategoryInterface";
 import {
+  CreateCategoryApi,
   DeleteCategoryApi,
   GetCategoriesApi,
 } from "../../api/categories/CategoriesApi";
@@ -17,6 +18,12 @@ export const useGetCategories = ({
     queryFn: () => {
       return GetCategoriesApi({ search, level });
     },
+  });
+};
+
+export const useCreateCategory = () => {
+  return useMutation({
+    mutationFn: CreateCategoryApi,
   });
 };
 

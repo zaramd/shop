@@ -1,6 +1,8 @@
 import type { FileInterface } from "./Interfaces";
 
 export type CategoryLevel = 1 | 2 | 3;
+export type CategoryStatus = "ACTIVE" | "INACTIVE";
+
 export interface CategoryInterface {
   id: number;
   name: string;
@@ -29,7 +31,7 @@ export interface CategoryAllDataInterface {
   meta_keywords: string[];
   meta_description: string;
   canonical: string;
-  status: "ACTIVE" | "INACTIVE";
+  status: CategoryStatus;
   status_info: CategoryStatusInfo;
   priority: number;
   products_count: number;
@@ -60,3 +62,16 @@ export type ResponseCategoriesDataInterface = Record<
   string,
   CategoryAllDataInterface[]
 >;
+
+export interface CreateCategoryInterface {
+  parent_id: number | "";
+  name: string;
+  slug: string;
+  meta_title: string;
+  meta_keywords: string[] | [];
+  meta_description: string;
+  canonical: string;
+  status: CategoryStatus;
+  icon_id: number | "";
+  main_id: number | "";
+}

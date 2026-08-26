@@ -16,25 +16,26 @@ interface PropsInterface {
   placeHolder: string;
   isRequired?: boolean;
   error?: string;
-  defaultCategories?: CategorySummaryInterface[];
+  titleCustomClass?: string;
+  defaultCategory?: CategorySummaryInterface;
 }
 
-const LabeledMultiSelectedInput = ({
+const LabeledCategorySelectboxInput = ({
   title,
   name,
   placeHolder,
   isRequired = false,
   error,
-  defaultCategories,
+  defaultCategory,
+  titleCustomClass,
 }: PropsInterface) => {
   const { setFieldValue } = useFormikContext();
   const { data } = useCategoryData();
   const categories: CategoryInterface[] | [] = data?.data ?? [];
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selectedCategories, setSelectedCategories] = useState<
-    CategorySummaryInterface[]
-  >(defaultCategories ?? []);
-  const selectedCategoryIds = selectedCategories.map((c) => c.id);
+  const [selectedCategory, setSelectedCategory] =
+    useState<CategorySummaryInterface | null>(defaultCategory ?? null);
+  const selectedCategoryId = selectedCategory?.id;
   const [search, setSearch] = useState<string>("");
   const filteredCategories = useMemo(
     () => filterCategories(categories, search),
@@ -48,17 +49,10 @@ const LabeledMultiSelectedInput = ({
 
   useClickOutside(containerRef, handleClickOutside);
 
-  const toggleSelectCategory = (selectedCategory: CategoryInterface) => {
-    let updated = selectedCategories.some(
-      (selected) => selected.id === selectedCategory.id,
-    )
-      ? selectedCategories.filter((c) => c.id !== selectedCategory.id)
-      : [...selectedCategories, selectedCategory];
-    setSelectedCategories(updated);
-    setFieldValue(
-      name,
-      updated.map((c) => c.id),
-    );
+  const toggleSelectCategory = (category: CategoryInterface) => {
+    const updated = selectedCategory?.id == category.id ? null : category;
+    setSelectedCategory(updated);
+    setFieldValue(name, updated?.id);
   };
 
   const handleSearch = (value: string) => {
@@ -66,17 +60,17 @@ const LabeledMultiSelectedInput = ({
   };
 
   return (
-    <div className="mb-2.5" ref={containerRef}>
+    <div className="mb-2.5">
       <div className="flex gap-2.5">
         <div
-          className={`bg-white border border-white text-primary-dark p-3.75 rounded-lg h-fit`}
+          className={`bg-white border border-white text-primary-dark p-3.75 rounded-lg h-fit ${titleCustomClass}`}
         >
           <span className="whitespace-nowrap font-medium text-md leading-5.25">
             {title}
             {isRequired && "*"}:
           </span>
         </div>
-        <div className="w-full relative">
+        <div className="w-full relative" ref={containerRef}>
           <div
             className={`w-full border-2 border-white bg-white rounded-lg p-2.75 text-md font-medium leading-5.25 text-text-black hide-scrollbar transition-all
                ${!!error && "border-red!"}  ${isOpen && "border-primary-dark!"}`}
@@ -91,16 +85,14 @@ const LabeledMultiSelectedInput = ({
                   value={search}
                   placeholder={placeHolder}
                   onChange={(e) => handleSearch(e.target.value)}
+                  className="py-1"
                 />
                 <div className="flex gap-2.5">
-                  {selectedCategories.map((category) => (
-                    <div
-                      className="border border-primary-dark rounded-lg p-1"
-                      key={category.id}
-                    >
-                      {category.name}
+                  {selectedCategory && (
+                    <div className="border border-primary-dark rounded-lg p-1">
+                      {selectedCategory.name}
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
 
@@ -110,17 +102,19 @@ const LabeledMultiSelectedInput = ({
                 </span>
               </button>
             </div>
-            <div
-              className={`absolute border-x-2 bg-white left-0 w-full grid overflow-hidden transition-all ease-in-out duration-500 max-h-0 rounded-b-lg 
+            <div 
+              className={`absolute z-10 border-x-2 bg-white left-0 w-full grid overflow-hidden transition-all ease-in-out duration-500 max-h-0 rounded-b-lg 
                ${isOpen ? "max-h-100! border-b-2 border-primary-dark!" : ""} ${!!error && " border-red!"}`}
             >
-              <div className="px-5 py-4">
+              <div className="px-5 py-4 grid gap-1">
                 {!!filteredCategories.length ? (
                   filteredCategories.map((category) => (
                     <CategoryFilterItem
                       key={category.id}
                       category={category}
-                      selectedIds={selectedCategoryIds}
+                      selectedIds={
+                        selectedCategoryId ? [selectedCategoryId] : []
+                      }
                       onToggle={(SelectedCategory) =>
                         toggleSelectCategory(SelectedCategory)
                       }
@@ -144,4 +138,4 @@ const LabeledMultiSelectedInput = ({
   );
 };
 
-export default LabeledMultiSelectedInput;
+export default LabeledCategorySelectboxInput;
