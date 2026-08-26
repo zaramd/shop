@@ -1,5 +1,6 @@
 import * as Yup from "yup";
 import type { AttributeType } from "../interface/AttributeInterface";
+import type { CategoryStatus } from "../interface/CategoryInterface";
 
 export const loginValidationSchema = Yup.object().shape({
   mobile: Yup.string().required("Mobile number is required"),
@@ -27,4 +28,22 @@ export const AttributeValidationSchema = Yup.object().shape({
       name_en: Yup.string().required("name is required"),
     }),
   ),
+});
+
+export const CategoryValidationSchema = Yup.object().shape({
+  parent_id: Yup.number(),
+  name: Yup.string().required("name is required"),
+  slug: Yup.string().required("slug is required"),
+  meta_title: Yup.string().required("meta title is required"),
+  meta_keywords: Yup.array()
+    .of(Yup.string().required("meta keywords is required"))
+    .min(1, "meta keywords is required")
+    .required("meta keywords is required"),
+  meta_description: Yup.string().required("meta descrioption is required"),
+  canonical: Yup.string().required("canonical is required"),
+  status: Yup.mixed<CategoryStatus>()
+    .oneOf(["ACTIVE", "INACTIVE"])
+    .required("status is required"),
+  icon_id: Yup.number().required("icon is required"),
+  main_id: Yup.number().required("main is required"),
 });

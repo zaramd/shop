@@ -9,7 +9,7 @@ import { UploadInput } from "../../../components/formComponent/UploadInput";
 import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
 import Btn from "../../../components/formComponent/btn/Btn";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
-import LabeledMultiSelectedInput from "../../../components/formComponent/LabeledMultiSelectedInput";
+import LabeledCategoryMultiSelectboxInput from "../../../components/formComponent/LabeledCategoryMultiSelectboxInput";
 import LabledRadioInput from "../../../components/formComponent/LabledRadioInput";
 import type {
   AttributeType,
@@ -106,7 +106,7 @@ const EditAttribute = () => {
                   isRequired={true}
                   error={errors.name && touched.name ? errors.name : undefined}
                 />
-                <LabeledMultiSelectedInput
+                <LabeledCategoryMultiSelectboxInput
                   title="category"
                   name="category_ids"
                   placeHolder="parent category"

@@ -6,6 +6,7 @@ interface PropsInterface {
   placeHolder: string;
   isRequired?: boolean;
   error?: string;
+  titleCustomClass?: string;
 }
 
 export const LabeledInput = ({
@@ -14,11 +15,14 @@ export const LabeledInput = ({
   placeHolder,
   isRequired = false,
   error,
+  titleCustomClass
 }: PropsInterface) => {
   return (
     <div className="mb-2.5">
       <div className="flex gap-2.5">
-        <div className="bg-white border-white text-primary-dark p-3.75 rounded-lg h-fit">
+        <div
+          className={`bg-white border-white text-primary-dark p-3.75 rounded-lg h-fit ${titleCustomClass}`}
+        >
           <span className="whitespace-nowrap font-medium text-md leading-5.25">
             {title}
             {isRequired && "*"}:

@@ -49,12 +49,26 @@ const Routes: RouteObject[] = [
           },
           {
             path: "categories",
-            lazy: () =>
-              import("../../pages/product/categories/Categories").then(
-                (module) => ({
-                  Component: module.default,
-                }),
-              ),
+            children: [
+              {
+                index: true,
+                lazy: () =>
+                  import("../../pages/product/categories/Categories").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: "create",
+                lazy: () =>
+                  import("../../pages/product/categories/CreateCategories").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+            ],
           },
           {
             path: "colors",
