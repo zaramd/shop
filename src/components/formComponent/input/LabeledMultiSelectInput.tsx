@@ -9,6 +9,7 @@ interface PropsInterface {
   isRequired?: boolean;
   error?: string;
   titleCustomClass?: string;
+  defaultValue?: string[];
 }
 const LabeledMultiSelectInput = ({
   name,
@@ -17,10 +18,11 @@ const LabeledMultiSelectInput = ({
   isRequired = false,
   error,
   titleCustomClass,
+  defaultValue = [],
 }: PropsInterface) => {
   const { setFieldValue } = useFormikContext();
   const [item, setItem] = useState<string>("");
-  const [items, setItems] = useState<string[]>([]);
+  const [items, setItems] = useState<string[]>(defaultValue);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (!item) return;

@@ -68,6 +68,15 @@ const Routes: RouteObject[] = [
                     }),
                   ),
               },
+              {
+                path: "edit/:id",
+                lazy: () =>
+                  import("../../pages/product/categories/EditCategories").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
             ],
           },
           {
