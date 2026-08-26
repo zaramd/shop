@@ -90,7 +90,7 @@ const EditColors = () => {
                   }
                 />
                 <UploadInput
-                  defaaultFile={colorImg}
+                  defaultFile={colorImg}
                   name="icon_id"
                   path="/colors"
                   btnIcon={<EmojiNormalIcon />}
