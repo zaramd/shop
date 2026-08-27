@@ -9,10 +9,15 @@ interface PropsInterface {
 
 const FilterCard = ({ children }: PropsInterface) => {
   return (
-    <MainCard customClass="col-span-2 inner-shadow-bottom flex-col gap-3.75 justify-start items-start">
-      <PageTitle icon={<FilterIcon />} title="Filter by" />
-      {children}
-    </MainCard>
+    <div className="col-span-2 inner-shadow-bottom">
+      <MainCard
+        customClass="flex-col gap-3.75 justify-start items-start 
+    h-[calc(86vh-130px)] overflow-y-scroll hide-scrollbar"
+      >
+        <PageTitle icon={<FilterIcon />} title="Filter by" />
+        {children}
+      </MainCard>
+    </div>
   );
 };
 

@@ -40,15 +40,17 @@ const CategoryFilter = ({ selectedIds, onToggle }: PropsInterface) => {
       {isLoading ? (
         <div>Loading...</div>
       ) : (
-        filteredCategories.map((category) => (
-          <CategoryFilterItem
-            key={category.id}
-            category={category}
-            selectedIds={selectedIds}
-            onToggle={(selectedCategory) => onToggle(selectedCategory)}
-            isSearching={!!search.trim()}
-          />
-        ))
+        <div className="grid gap-1 h-25 overflow-y-scroll hide-scrollbar">
+          {filteredCategories.map((category) => (
+            <CategoryFilterItem
+              key={category.id}
+              category={category}
+              selectedIds={selectedIds}
+              onToggle={(selectedCategory) => onToggle(selectedCategory)}
+              isSearching={!!search.trim()}
+            />
+          ))}
+        </div>
       )}
     </div>
   );
