@@ -24,6 +24,22 @@ export const CreateCategoryApi = async (data: CreateCategoryInterface) => {
   return response;
 };
 
+export const GetCategoryApi = async (categoryId: number) => {
+  const response = await authApi.get(`${prefix}/${categoryId}`);
+  return response.data.data;
+};
+
+export const EditCategoryApi = async ({
+  categoryId,
+  data,
+}: {
+  categoryId: number;
+  data: CreateCategoryInterface;
+}) => {
+  const response = await authApi.put(`${prefix}/${categoryId}`, data);
+  return response.data;
+};
+
 export const DeleteCategoryApi = async (categoryId: number) => {
   const response = await authApi.delete(`${prefix}/${categoryId}`);
   return response;

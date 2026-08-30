@@ -6,3 +6,15 @@ export const GetCategoryDataApi = async () => {
   const response = await authApi.get(`${prefix}/categories`);
   return response.data;
 };
+export const GetBrandDataApi = async () => {
+  const response = await authApi.get(`${prefix}/brands`);
+  return response.data.data;
+};
+export const GetAttributeDataApi = async () => {
+  const response = await authApi.get(`${prefix}/attributes`);
+  return response.data.data;
+};
+export const GetFeatureDataApi = async () => {
+  const response = await authApi.get(`${prefix}/features`);
+  return response.data.data;
+};

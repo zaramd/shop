@@ -1,0 +1,64 @@
+import type { BrandInterface } from "./BrandInterface";
+import type { CategoryInterface } from "./CategoryInterface";
+import type {
+  BaseResponseDataInterface,
+  GetBasePropsInterface,
+} from "./Interfaces";
+
+export interface GetProductsPropsInterface extends GetBasePropsInterface {
+  category_ids?: number[];
+  brand_ids?: number[];
+  attribute_ids?: number[];
+  feature_ids?: number[];
+}
+interface ProductStatusInfo {
+  name: string;
+  color: string;
+}
+export type ProductStatuses = "DRAFT" | "DISABLED";
+export type ProductShippingType = "MOTOR_DELIVERY";
+export type ProductDiscountType = "PERCENT";
+export interface ProductInterface {
+  id: number;
+  name_fa: string;
+  name_en: string;
+  slug: string;
+  summary: string;
+  review: string;
+  comment_api: string;
+  point_amount: number;
+  visit_count: number;
+  comment_count: number;
+  weight: number;
+  rate_avg: number;
+  meta_title: string;
+  meta_keywords: string[];
+  meta_description: string;
+  canonical: string;
+  status: ProductStatuses;
+  status_info: ProductStatusInfo;
+  shipping_type: ProductShippingType;
+  relatable: boolean;
+  has_related_product: boolean;
+  commentable: boolean;
+  whishlistable: boolean;
+  in_stock_notificationable: boolean;
+  priority: number;
+  has_stock: boolean;
+  in_stock: boolean;
+  price: number;
+  price_prettified: string;
+  discount_type: ProductDiscountType;
+  discount_amount: number;
+  has_discount: boolean;
+  discounted: number;
+  discounted_prettified: string;
+  brand: BrandInterface;
+  categories: CategoryInterface[];
+  category_ids: number[];
+  items: [];
+}
+
+export interface ResponseProductsDataInterface extends BaseResponseDataInterface {
+  data: ProductInterface[];
+}

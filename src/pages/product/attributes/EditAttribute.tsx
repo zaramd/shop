@@ -119,7 +119,7 @@ const EditAttribute = () => {
                   }
                 />
                 <UploadInput
-                  defaaultFile={attributeImg}
+                  defaultFile={attributeImg}
                   name="icon_id"
                   path="/colors"
                   btnIcon={<EmojiNormalIcon />}

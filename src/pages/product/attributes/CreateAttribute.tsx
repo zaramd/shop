@@ -86,6 +86,7 @@ const CreateAttribute = () => {
                 placeHolder="For Example: ram"
                 isRequired={true}
                 error={errors.name && touched.name ? errors.name : undefined}
+                titleCustomClass="min-w-[156px]"
               />
               <LabeledCategoryMultiSelectboxInput
                 title="category"
@@ -97,6 +98,7 @@ const CreateAttribute = () => {
                     ? String(touched.category_ids)
                     : undefined
                 }
+                titleCustomClass="min-w-[156px]"
               />
               <UploadInput
                 name="icon_id"
@@ -113,6 +115,7 @@ const CreateAttribute = () => {
                 isRequired={true}
                 data={radioBtnItems}
                 error={errors.type && touched.type ? errors.type : undefined}
+                titleCustomClass="min-w-[156px]"
               />
               {values["type"] && <TypesCard type={values["type"]} />}
 

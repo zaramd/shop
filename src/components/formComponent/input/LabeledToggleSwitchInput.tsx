@@ -11,6 +11,7 @@ interface PropsInterface {
     checked: string | number;
     unchecked: string | number;
   };
+  defaultValue?: boolean;
 }
 
 const LabeledToggleSwitchInput = ({
@@ -20,8 +21,9 @@ const LabeledToggleSwitchInput = ({
   error,
   titleCustomClass,
   value,
+  defaultValue = false,
 }: PropsInterface) => {
-  const [isChecked, setIsChecked] = useState<boolean>(false);
+  const [isChecked, setIsChecked] = useState<boolean>(defaultValue);
   const { setFieldValue } = useFormikContext();
 
   const handleIsChecked = (isChecked: boolean) => {

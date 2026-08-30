@@ -1,5 +1,9 @@
 import type { UniqueIdentifier } from "@dnd-kit/core";
-import type { FileInterface, PaginationResponseInterface } from "./Interfaces";
+import type {
+  FileInterface,
+  GetBasePropsInterface,
+  PaginationResponseInterface,
+} from "./Interfaces";
 import type { CategorySummaryInterface } from "./CategoryInterface";
 
 export interface ResponseAtributesDataInterface {
@@ -52,9 +56,11 @@ export interface CreateAttributeOptionsInterface {
   priority: number;
 }
 
-export interface GetAttributedPropsInterface {
-  page: number;
-  search?: string;
-  per_page?: number;
+export interface GetAttributedPropsInterface extends GetBasePropsInterface {
   category_ids?: number[];
+}
+
+export interface AttributeSummaryInterface {
+  id: number;
+  name: string;
 }

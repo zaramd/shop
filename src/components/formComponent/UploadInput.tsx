@@ -9,7 +9,7 @@ interface PropsInterface {
   btnTitle: string;
   btnIcon: ReactNode;
   error?: string;
-  defaaultFile?: FileInterface;
+  defaultFile?: FileInterface;
 }
 
 export const UploadInput = ({
@@ -18,11 +18,9 @@ export const UploadInput = ({
   btnTitle,
   btnIcon,
   error,
-  defaaultFile,
+  defaultFile,
 }: PropsInterface) => {
-  const [media, setMedia] = useState<FileInterface | null>(
-    defaaultFile ?? null,
-  );
+  const [media, setMedia] = useState<FileInterface | null>(defaultFile ?? null);
   const { setFieldValue } = useFormikContext();
   const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
 

@@ -114,10 +114,6 @@ export interface UserInterface {
   born_at: string;
 }
 
-export interface DataCategoriesInterface {
-  data: CategoryInterface[] | [];
-}
-
 export interface GetBasePropsInterface {
   page: number;
   search?: string;

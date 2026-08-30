@@ -1,10 +1,33 @@
 import { useQuery } from "@tanstack/react-query";
-import { GetCategoryDataApi } from "../../api/data/DataApi";
-import type { DataCategoriesInterface } from "../../interface/Interfaces";
+import { GetAttributeDataApi, GetBrandDataApi, GetCategoryDataApi, GetFeatureDataApi } from "../../api/data/DataApi";
+import type {
+  DataCategoriesInterface,
+} from "../../interface/DataInterface";
+import type { BrandSummaryInterface } from "../../interface/BrandInterface";
+import type { AttributeSummaryInterface } from "../../interface/AttributeInterface";
+import type { FeatureSummaryInterface } from "../../interface/FeatureInterface";
 
 export const useCategoryData = () => {
   return useQuery<DataCategoriesInterface>({
     queryKey: ["dataCategory"],
     queryFn: GetCategoryDataApi,
+  });
+};
+export const useBrandData = () => {
+  return useQuery<BrandSummaryInterface[]|[]>({
+    queryKey: ["dataBrand"],
+    queryFn: GetBrandDataApi,
+  });
+};
+export const useAttributeData = () => {
+  return useQuery<AttributeSummaryInterface[]|[]>({
+    queryKey: ["dataAttribute"],
+    queryFn: GetAttributeDataApi,
+  });
+};
+export const useFeatureData = () => {
+  return useQuery<FeatureSummaryInterface[]|[]>({
+    queryKey: ["dataFeature"],
+    queryFn: GetFeatureDataApi,
   });
 };

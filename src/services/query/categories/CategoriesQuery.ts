@@ -1,12 +1,15 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  CategoryAllDataInterface,
   GetCategoriesPropsInterface,
   ResponseCategoriesDataInterface,
 } from "../../interface/CategoryInterface";
 import {
   CreateCategoryApi,
   DeleteCategoryApi,
+  EditCategoryApi,
   GetCategoriesApi,
+  GetCategoryApi,
 } from "../../api/categories/CategoriesApi";
 
 export const useGetCategories = ({
@@ -24,6 +27,19 @@ export const useGetCategories = ({
 export const useCreateCategory = () => {
   return useMutation({
     mutationFn: CreateCategoryApi,
+  });
+};
+
+export const useGetCategory = (categoryId: number) => {
+  return useQuery<CategoryAllDataInterface>({
+    queryKey: ["categories", categoryId],
+    queryFn: () => GetCategoryApi(categoryId),
+  });
+};
+
+export const useEditCategory = () => {
+  return useMutation({
+    mutationFn: EditCategoryApi,
   });
 };
 
