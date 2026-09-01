@@ -174,6 +174,38 @@ const Routes: RouteObject[] = [
                   ),
               },
             ]
+          },
+          {
+            path: "brands",
+            children: [
+              {
+                index: true,
+                lazy: () =>
+                  import("../../pages/product/brands/Brands").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: 'create',
+                lazy: () =>
+                  import("../../pages/product/brands/CreateBrand").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: 'edit/:id',
+                lazy: () =>
+                  import("../../pages/product/brands/EditBrand").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+            ]
           }
         ],
       },
