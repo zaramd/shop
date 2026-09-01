@@ -25,7 +25,7 @@ const CategoryFilterItem = ({
   }, [isSearching, hasChildren]);
 
   return (
-    <div className="grid">
+    <>
       <div className="flex items-center justify-between">
         <label className="flex gap-1">
           <input
@@ -48,11 +48,10 @@ const CategoryFilterItem = ({
 
       {hasChildren && (
         <div
-          className={`grid ml-5 overflow-hidden transition-all ease-in-out duration-500 ${
-            isOpen ? "grid-rows-[1fr] mt-2.5" : "grid-rows-[0fr]"
-          }`}
+          className={`grid ml-5 transition-all ease-in-out duration-500 overflow-y-scroll hide-scrollbar ${isOpen ? "max-h-20 mt-2.5 " : "max-h-0"
+            }`}
         >
-          <div className="overflow-hidden">
+          <div>
             {category.children!.map((child) => (
               <CategoryFilterItem
                 key={child.id}
@@ -65,7 +64,7 @@ const CategoryFilterItem = ({
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 };
 

@@ -40,7 +40,7 @@ const CategoryFilter = ({ selectedIds, onToggle }: PropsInterface) => {
       {isLoading ? (
         <div>Loading...</div>
       ) : (
-        <div className="grid gap-1 h-25 overflow-y-scroll hide-scrollbar">
+        <div className="flex flex-col gap-1 h-35  overflow-y-scroll hide-scrollbar">
           {filteredCategories.map((category) => (
             <CategoryFilterItem
               key={category.id}
