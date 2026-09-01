@@ -47,3 +47,7 @@ export const CategoryValidationSchema = Yup.object().shape({
   icon_id: Yup.number().required("icon is required"),
   main_id: Yup.number().required("main is required"),
 });
+
+export const CreateGuaranateeValidationSchema = Yup.object().shape({
+  name: Yup.string().required("name is required")
+})

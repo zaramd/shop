@@ -143,6 +143,38 @@ const Routes: RouteObject[] = [
               },
             ],
           },
+          {
+            path: "guarantees",
+            children: [
+              {
+                index: true,
+                lazy: () =>
+                  import("../../pages/product/guarantee/Guarantees").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: "create",
+                lazy: () =>
+                  import("../../pages/product/guarantee/CreateGuarantees").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: "edit/:id",
+                lazy: () =>
+                  import("../../pages/product/guarantee/EditGuarantee").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+            ]
+          }
         ],
       },
     ],
