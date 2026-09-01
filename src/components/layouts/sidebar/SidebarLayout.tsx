@@ -44,6 +44,8 @@ const Navbar = () => {
         { name: "categories", to: "/products/categories" },
         { name: "attibutes", to: "/products/attributes" },
         { name: "colors", to: "/products/colors" },
+        { name: "Aspecial Tag", to: "/products/colors" },
+        { name: "guarantees", to: "/products/guarantees" },
       ],
     },
   ];
