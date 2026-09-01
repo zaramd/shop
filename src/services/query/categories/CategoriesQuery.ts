@@ -34,6 +34,7 @@ export const useGetCategory = (categoryId: number) => {
   return useQuery<CategoryAllDataInterface>({
     queryKey: ["categories", categoryId],
     queryFn: () => GetCategoryApi(categoryId),
+    staleTime: 0
   });
 };
 

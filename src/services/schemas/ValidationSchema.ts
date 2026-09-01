@@ -50,4 +50,19 @@ export const CategoryValidationSchema = Yup.object().shape({
 
 export const CreateGuaranateeValidationSchema = Yup.object().shape({
   name: Yup.string().required("name is required")
-})
+});
+
+export const BrandValidationSchema = Yup.object().shape({
+  name_en: Yup.string().required("name is required"),
+  slug: Yup.string().required("slug is required"),
+  description: Yup.string().required("description is required"),
+  meta_title: Yup.string().required("meta title is required"),
+  meta_keywords: Yup.array()
+    .of(Yup.string().required("meta keywords is required"))
+    .min(1, "meta keywords is required")
+    .required("meta keywords is required"),
+  meta_description: Yup.string().required("meta descrioption is required"),
+  canonical: Yup.string().required("canonical is required"),
+  logo_id: Yup.number().required("icon is required"),
+  category_ids: Yup.array().of(Yup.number().required("category is required")).required("category is required"),
+});
