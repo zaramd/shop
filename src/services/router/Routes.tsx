@@ -206,6 +206,38 @@ const Routes: RouteObject[] = [
                   ),
               },
             ]
+          },
+          {
+            path: "features",
+            children: [
+              {
+                index: true,
+                lazy: () =>
+                  import("../../pages/product/features/Features").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: 'create',
+                lazy: () =>
+                  import("../../pages/product/features/CreateFeature").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: 'edit/:id',
+                lazy: () =>
+                  import("../../pages/product/features/EditFeature").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+            ]
           }
         ],
       },

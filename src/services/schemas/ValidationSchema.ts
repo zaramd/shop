@@ -66,3 +66,7 @@ export const BrandValidationSchema = Yup.object().shape({
   logo_id: Yup.number().required("icon is required"),
   category_ids: Yup.array().of(Yup.number().required("category is required")).required("category is required"),
 });
+export const createFeatureValidationSchema = Yup.object().shape({
+  name: Yup.string().required("Name is required"),
+  icon_id: Yup.string().required("icon is required"),
+});
