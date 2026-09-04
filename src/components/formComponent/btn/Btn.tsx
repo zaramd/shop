@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import SpinIcon from "../../icons/SpinIcon";
 
 const Btn = ({
-  titel,
+  title,
   isLoading,
   icon,
 }: {
-  titel: string;
+  title: string;
   isLoading: boolean;
   icon?: ReactNode;
 }) => {
@@ -17,7 +17,7 @@ const Btn = ({
       disabled={isLoading}
     >
       {isLoading && <SpinIcon />}
-      <span className="font-medium text-md leading-6 ">{titel}</span>
+      <span className="font-medium text-md leading-6 ">{title}</span>
       {!!icon && icon}
     </button>
   );

@@ -4,7 +4,7 @@ import { Fragment } from "react";
 type ModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  titel: string | null;
+  title: string | null;
   children: React.ReactNode;
   bg?: string;
 };
@@ -12,7 +12,7 @@ type ModalProps = {
 const ModalLayout = ({
   isOpen,
   onClose,
-  titel,
+  title,
   children,
   bg = "bg-surface-inside",
 }: ModalProps) => {
@@ -45,12 +45,12 @@ const ModalLayout = ({
               <Dialog.Panel
                 className={`relative w-full max-w-fit p-6 transform rounded-lg  align-middle shadow-xl transition-all ${bg}`}
               >
-                {titel && (
+                {title && (
                   <Dialog.Title
                     as="h3"
                     className="text-lg font-medium leading-6 text-gray-900"
                   >
-                    {titel}
+                    {title}
                   </Dialog.Title>
                 )}
                 <button

@@ -67,7 +67,7 @@ const Login = () => {
                     placeHolder="password"
                   />
 
-                  <Btn titel="login" isLoading={isPending} />
+                  <Btn title="login" isLoading={isPending} />
                 </Form>
               )}
             </Formik>
@@ -88,7 +88,7 @@ const Login = () => {
       <ModalLayout
         isOpen={modalIsOpen}
         onClose={() => setModalIsOpen(false)}
-        titel={null}
+        title={null}
       >
         <div className="grid gap-5 w-85">
           <h1 className="font-bold text-4xl text-black-80">LOGO</h1>
@@ -102,7 +102,7 @@ const Login = () => {
             </span>
             <LoginInput type="number" placeHolder="Enter your mobile number." />
 
-            <Btn titel="Confirm number" />
+            <Btn title="Confirm number" />
           </div>
         </div>
       </ModalLayout>

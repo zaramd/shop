@@ -4,7 +4,7 @@ import type {
   BaseResponseDataInterface,
 } from "./Interfaces";
 
-export interface GetColorsPropsInterface extends GetBasePropsInterface {}
+export interface GetColorsPropsInterface extends GetBasePropsInterface { }
 
 export interface ResponseColorDataInterface extends BaseResponseDataInterface {
   data: ColorInterface[];
@@ -17,4 +17,9 @@ export interface ColorInterface {
   media: {
     icon: FileInterface;
   };
+}
+export interface CreateColorInterface {
+  name_fa: string;
+  name_en: string;
+  icon_id: number;
 }

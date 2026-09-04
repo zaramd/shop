@@ -36,7 +36,8 @@ export const useGetAttribute = (attributeId: number) => {
   return useQuery<AttributeInterface>({
     queryKey: ["attribute", attributeId],
     queryFn: () => GetAttributeApi(attributeId),
-    staleTime: 0
+    staleTime: 0,
+    gcTime: 0
   });
 };
 

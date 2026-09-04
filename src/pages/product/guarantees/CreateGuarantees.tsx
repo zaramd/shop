@@ -64,7 +64,7 @@ const CreateGuarantees = () => {
               />
 
               <Btn
-                titel="Save Guarantee"
+                title="Save Guarantee"
                 isLoading={isPending}
                 icon={<AddSquareIcon />}
               />

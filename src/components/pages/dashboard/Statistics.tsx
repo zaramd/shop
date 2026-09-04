@@ -22,20 +22,20 @@ const Statistics = () => {
           <div>loading...</div>
         ) : (
           <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-5 ">
-            <StatisticCard titel="Today's Visits" value={data?.today_visits} />
+            <StatisticCard title="Today's Visits" value={data?.today_visits} />
             <StatisticCard
-              titel="Monthly Visits"
+              title="Monthly Visits"
               value={data?.this_month_visits}
             />
-            <StatisticCard titel="Total Visits" value={data?.total_visits} />
-            <StatisticCard titel="Today's Sales" value={data?.today_orders} />
-            <StatisticCard titel="Total Sales" value={data?.total_orders} />
-            <StatisticCard titel="Total Users" value={data?.total_users} />
+            <StatisticCard title="Total Visits" value={data?.total_visits} />
+            <StatisticCard title="Today's Sales" value={data?.today_orders} />
+            <StatisticCard title="Total Sales" value={data?.total_orders} />
+            <StatisticCard title="Total Users" value={data?.total_users} />
             <StatisticCard
-              titel="Total Products"
+              title="Total Products"
               value={data?.total_products}
             />
-            <StatisticCard titel="Total Blog Posts" value={data?.total_blogs} />
+            <StatisticCard title="Total Blog Posts" value={data?.total_blogs} />
           </div>
         )}
       </MainCard>

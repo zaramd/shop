@@ -23,7 +23,8 @@ export const useGetFeature = (featureId: number) => {
   return useQuery<FeatureInterface>({
     queryKey: ["feature", featureId],
     queryFn: () => getFeatureApi(featureId),
-    staleTime: 0
+    staleTime: 0,
+    gcTime: 0
   });
 };
 export const useEditFeature = () => {
