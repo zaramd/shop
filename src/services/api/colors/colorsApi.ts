@@ -1,4 +1,4 @@
-import type { GetColorsPropsInterface } from "../../interface/ColorInterface";
+import type { CreateColorInterface, GetColorsPropsInterface } from "../../interface/ColorInterface";
 import { authApi } from "../config";
 
 const prefix = "/colors";
@@ -18,11 +18,7 @@ export const GetColorsApi = async ({
   return response.data;
 };
 
-export const CreateColorApi = async (data: {
-  name_fa: string;
-  name_en: string;
-  icon_id: number;
-}) => {
+export const CreateColorApi = async (data: CreateColorInterface) => {
   const response = await authApi.post(`${prefix}`, data);
   return response;
 };
@@ -37,11 +33,7 @@ export const EditColorApi = async ({
   data,
 }: {
   colorId: number;
-  data: {
-    name_fa: string;
-    name_en: string;
-    icon_id: number;
-  };
+  data: CreateColorInterface;
 }) => {
   const response = await authApi.put(`${prefix}/${colorId}`, data);
   return response;

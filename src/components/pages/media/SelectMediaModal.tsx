@@ -77,7 +77,7 @@ export const SelectMediaModal = ({
     <ModalLayout
       isOpen={modalIsOpen}
       onClose={() => setModalIsOpen(false)}
-      titel={null}
+      title={null}
     >
       <div className="grid gap-5">
         <div className="grid gap-5 bg-white rounded-lg p-5 text-left">

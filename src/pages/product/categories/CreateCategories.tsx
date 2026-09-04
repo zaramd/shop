@@ -179,7 +179,7 @@ const CreateCategories = () => {
                 titleCustomClass="min-w-[156px]!"
               />
               <Btn
-                titel="Save Category"
+                title="Save Category"
                 isLoading={isPending}
                 icon={<AddSquareIcon />}
               />

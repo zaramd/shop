@@ -18,7 +18,7 @@ const DeleteConfirmModal = ({
   isLoading,
 }: PropsInterface) => {
   return (
-    <ModalLayout isOpen={modalIsOpen} onClose={onCloseDeleteModal} titel={null}>
+    <ModalLayout isOpen={modalIsOpen} onClose={onCloseDeleteModal} title={null}>
       <div className="grid gap-5">
         <div className="grid gap-15 w-125 bg-white rounded-lg p-7 text-left">
           <div>

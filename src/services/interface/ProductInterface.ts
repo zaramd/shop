@@ -56,9 +56,14 @@ export interface ProductInterface {
   brand: BrandInterface;
   categories: CategoryInterface[];
   category_ids: number[];
-  items: [];
+  items: ProductItemInterface[];
 }
 
 export interface ResponseProductsDataInterface extends BaseResponseDataInterface {
   data: ProductInterface[];
+}
+
+export interface ProductItemInterface{
+  id:number;
+  product:ProductInterface;
 }

@@ -26,7 +26,8 @@ export const useGetGuarantee = (guaranteeId: number) => {
     return useQuery<GuaranteeInterface>({
         queryKey: ['guarantee', guaranteeId],
         queryFn: () => GetGuaranteeApi(guaranteeId),
-        staleTime: 0
+        staleTime: 0,
+        gcTime: 0
     })
 }
 

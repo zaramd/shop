@@ -102,7 +102,7 @@ const EditColors = () => {
                   }
                 />
                 <Btn
-                  titel="Save color"
+                  title="Save Color"
                   isLoading={isPending}
                   icon={<AddSquareIcon />}
                 />

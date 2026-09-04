@@ -149,7 +149,7 @@ const Routes: RouteObject[] = [
               {
                 index: true,
                 lazy: () =>
-                  import("../../pages/product/guarantee/Guarantees").then(
+                  import("../../pages/product/guarantees/Guarantees").then(
                     (module) => ({
                       Component: module.default,
                     }),
@@ -158,7 +158,7 @@ const Routes: RouteObject[] = [
               {
                 path: "create",
                 lazy: () =>
-                  import("../../pages/product/guarantee/CreateGuarantees").then(
+                  import("../../pages/product/guarantees/CreateGuarantees").then(
                     (module) => ({
                       Component: module.default,
                     }),
@@ -167,7 +167,7 @@ const Routes: RouteObject[] = [
               {
                 path: "edit/:id",
                 lazy: () =>
-                  import("../../pages/product/guarantee/EditGuarantee").then(
+                  import("../../pages/product/guarantees/EditGuarantee").then(
                     (module) => ({
                       Component: module.default,
                     }),
@@ -237,6 +237,49 @@ const Routes: RouteObject[] = [
                     }),
                   ),
               },
+            ]
+          },
+          {
+            path: "sale-tags",
+            children: [
+              {
+                index: true,
+                lazy: () =>
+                  import("../../pages/product/saleTags/SaleTags").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: 'create',
+                lazy: () =>
+                  import("../../pages/product/saleTags/CreateSaleTags").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: 'edit/:id',
+                lazy: () =>
+                  import("../../pages/product/saleTags/EditSaleTags").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+              {
+                path: ':id/manage-products',
+                lazy: () =>
+                  import("../../pages/product/saleTags/ManageProducts").then(
+                    (module) => ({
+                      Component: module.default,
+                    }),
+                  ),
+              },
+
+
             ]
           }
         ],

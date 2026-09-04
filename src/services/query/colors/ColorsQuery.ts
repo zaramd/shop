@@ -35,7 +35,8 @@ export const useGetColor = (colorId: number) => {
   return useQuery<ColorInterface>({
     queryKey: ["color", colorId],
     queryFn: () => getColorApi(colorId),
-    staleTime: 0
+    staleTime: 0,
+    gcTime: 0
   });
 };
 

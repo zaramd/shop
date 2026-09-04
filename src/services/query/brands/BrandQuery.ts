@@ -23,7 +23,8 @@ export const useGetBrand = (brandId: number) => {
     return useQuery<BrandInterface>({
         queryKey: ["brand", brandId],
         queryFn: () => getBrandApi(brandId),
-        staleTime: 0
+        staleTime: 0,
+        gcTime: 0
     });
 };
 export const useEditBrand = () => {

@@ -120,7 +120,7 @@ const CreateAttribute = () => {
               {values["type"] && <TypesCard type={values["type"]} />}
 
               <Btn
-                titel="Save attribute"
+                title="Save Attribute"
                 isLoading={isPending}
                 icon={<AddSquareIcon />}
               />

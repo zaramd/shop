@@ -91,7 +91,7 @@ const EditFeature = () => {
                   }
                 />
                 <Btn
-                  titel="Save Attribute"
+                  title="Save Attribute"
                   isLoading={isPending}
                   icon={<AddSquareIcon />}
                 />

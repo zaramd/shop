@@ -168,7 +168,7 @@ const CreateBrand = () => {
                 titleCustomClass="min-w-[175px]!"
               />
               <Btn
-                titel="Save Brand"
+                title="Save Brand"
                 isLoading={isPending}
                 icon={<AddSquareIcon />}
               />

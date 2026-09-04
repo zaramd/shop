@@ -73,7 +73,7 @@ export const CommentModal = ({
     <ModalLayout
       isOpen={modalIsOpen}
       onClose={onClose}
-      titel={null}
+      title={null}
       bg="bg-white"
     >
       <div className="grid gap-5 w-161.25">
