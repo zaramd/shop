@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { DeleteProductApi, GetProductsApi } from "../../api/products/ProductsApi";
+import { DeleteProductApi, GetProductsApi, moveDraftProductApi, moveDuplicateProductApi } from "../../api/products/ProductsApi";
 import type {
   GetProductsPropsInterface,
   ResponseProductsDataInterface,
@@ -16,7 +16,7 @@ export const useGetProducts = ({
 }: GetProductsPropsInterface) => {
   return useQuery<ResponseProductsDataInterface>({
     queryKey: [
-      "attributes",
+      "products",
       page,
       search,
       per_page,
@@ -42,6 +42,16 @@ export const useGetProducts = ({
 export const useDeleteProduct = () => {
   return useMutation({
     mutationFn: DeleteProductApi,
+  });
+};
+export const useMoveDraftProduct = () => {
+  return useMutation({
+    mutationFn: moveDraftProductApi,
+  });
+};
+export const useDuplicateProduct = () => {
+  return useMutation({
+    mutationFn: moveDuplicateProductApi,
   });
 };
 

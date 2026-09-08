@@ -30,3 +30,12 @@ export const DeleteProductApi = async (productId: number) => {
   const response = await authApi.delete(`${prefix}/${productId}`);
   return response;
 };
+
+export const moveDraftProductApi = async (productId: number) => {
+  const response = await authApi.patch(`${prefix}/${productId}/draft`);
+  return response;
+};
+export const moveDuplicateProductApi = async (productId: number) => {
+  const response = await authApi.get(`${prefix}/${productId}/duplicate`);
+  return response;
+};

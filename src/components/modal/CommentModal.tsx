@@ -129,8 +129,8 @@ export const CommentModal = ({
         <MainCard>
           <div className="w-full grid grid-cols-12 gap-2.5 items-start">
             <p
-              className={`col-span-11 overflow-hidden font-light text-xs leading-4.5 max-h-5 text-text-black text-start transition-all duration-500 ${
-                isMore ? "max-h-96!" : ""
+              className={`col-span-11 overflow-hidden font-light text-xs leading-4.5 max-h-10 text-text-black text-start transition-all duration-500 ${
+                isMore ? "max-h-96!" : "line-clamp-2"
               }`}
             >
               {comment?.body}

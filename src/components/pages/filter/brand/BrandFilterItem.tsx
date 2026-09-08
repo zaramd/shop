@@ -11,7 +11,6 @@ const BrandFilterItem = ({
   onToggle,
 }: PropsInterface) => {
   const isChecked = selectedIds.includes(brand.id);
-console.log(brand)
   return (
     <div className="flex items-center justify-between">
       <label className="flex gap-1">
