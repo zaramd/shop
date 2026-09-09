@@ -1,0 +1,39 @@
+import { useSelector } from "react-redux";
+import MainCard from "../../card/MainCard";
+import StepsComponent from "./StepsComponent";
+import type { RootState } from "../../../services/store";
+import BasicInformationForm from "./BasicInformationForm";
+import AttributeForm from "./AttributeForm";
+import GeneralAttributeForm from "./GeneralAttributeForm";
+import ColorForm from "./ColorForm";
+import StockForm from "./StockForm";
+import DescriptionForm from "./DescriptionForm";
+import SidebarForm from "./SidebarForm";
+import SettingForm from "./SettingForm";
+import CategoryForm from "./CategoryForm";
+
+const ProductFormComponent = () => {
+  const savedStep = useSelector(
+    (state: RootState) => state.product.currentStep,
+  );
+
+  return (
+    <MainCard customClass="w-[912px]!">
+      <div className="min-h-[calc(100vh-220px)] flex flex-col gap-7.5 ">
+        <StepsComponent />
+
+        {savedStep == 1 && <CategoryForm />}
+        {savedStep == 2 && <BasicInformationForm />}
+        {savedStep == 3 && <AttributeForm />}
+        {savedStep == 4 && <GeneralAttributeForm />}
+        {savedStep == 5 && <ColorForm />}
+        {savedStep == 6 && <StockForm />}
+        {savedStep == 7 && <DescriptionForm />}
+        {savedStep == 8 && <SidebarForm />}
+        {savedStep == 9 && <SettingForm />}
+      </div>
+    </MainCard>
+  );
+};
+
+export default ProductFormComponent;

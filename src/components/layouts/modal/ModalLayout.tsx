@@ -1,4 +1,10 @@
-import { Dialog, Transition } from "@headlessui/react";
+import {
+  Dialog,
+  DialogPanel,
+  DialogTitle,
+  Transition,
+  TransitionChild,
+} from "@headlessui/react";
 import { Fragment } from "react";
 
 type ModalProps = {
@@ -19,7 +25,7 @@ const ModalLayout = ({
   return (
     <Transition appear show={isOpen} as={Fragment}>
       <Dialog as="div" className="relative z-10" onClose={onClose}>
-        <Transition.Child
+        <TransitionChild
           as={Fragment}
           enter="ease-out duration-300"
           enterFrom="opacity-0"
@@ -29,11 +35,11 @@ const ModalLayout = ({
           leaveTo="opacity-0"
         >
           <div className="fixed inset-0 bg-black/60" />
-        </Transition.Child>
+        </TransitionChild>
 
         <div className="fixed inset-0 overflow-y-auto">
           <div className="flex min-h-full items-center justify-center p-4 text-center">
-            <Transition.Child
+            <TransitionChild
               as={Fragment}
               enter="ease-out duration-300"
               enterFrom="opacity-0 scale-95"
@@ -42,16 +48,16 @@ const ModalLayout = ({
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <Dialog.Panel
+              <DialogPanel
                 className={`relative w-full max-w-fit p-6 transform rounded-lg  align-middle shadow-xl transition-all ${bg}`}
               >
                 {title && (
-                  <Dialog.Title
+                  <DialogTitle
                     as="h3"
                     className="text-lg font-medium leading-6 text-gray-900"
                   >
                     {title}
-                  </Dialog.Title>
+                  </DialogTitle>
                 )}
                 <button
                   onClick={onClose}
@@ -65,8 +71,8 @@ const ModalLayout = ({
                   <div className="min-w-0.5 h-4 bg-primary-dark rounded-3xl -rotate-45 translate-x-[-50%]"></div>
                 </button>
                 {children}
-              </Dialog.Panel>
-            </Transition.Child>
+              </DialogPanel>
+            </TransitionChild>
           </div>
         </div>
       </Dialog>

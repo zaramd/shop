@@ -63,7 +63,24 @@ export interface ResponseProductsDataInterface extends BaseResponseDataInterface
   data: ProductInterface[];
 }
 
-export interface ProductItemInterface{
-  id:number;
-  product:ProductInterface;
+export interface ProductItemInterface {
+  id: number;
+  product: ProductInterface;
 }
+
+export type CreateProductSteps = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+
+interface CreateProductBasicsInterface {
+  isCompleted: boolean;
+}
+export interface CreateProductStepCategoryInterface extends CreateProductBasicsInterface {
+  category_ids: number[];
+}
+export interface CreateProductStepBasicInformationInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepAttributesInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepGeneralAttributesInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepColorInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepStockInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepDescriptionInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepSidebarInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepSettingInterface extends CreateProductBasicsInterface {}

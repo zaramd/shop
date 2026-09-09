@@ -27,6 +27,12 @@ const DeleteConfirmModal = ({
           </div>
           <div className="flex gap-5 items-center justify-end">
             <button
+              onClick={onCloseDeleteModal}
+              className="w-21.75 flex justify-center items-center gap-1.25 p-2.5 text-text-black bg-gray-95 rounded-sm hover:bg-gray-80"
+            >
+              cancel
+            </button>
+            <button
               onClick={onDelete}
               disabled={isLoading}
               className="flex items-center justify-center gap-1 bg-red text-white rounded-sm p-2.5 transition-all hover:bg-red-hover disabled:cursor-not-allowed! disabled:opacity-90"
@@ -40,12 +46,6 @@ const DeleteConfirmModal = ({
                 <TrashIcon />
                 <span>Delete</span>
               </div>
-            </button>
-            <button
-              onClick={onCloseDeleteModal}
-              className="w-21.75 flex justify-center items-center gap-1.25 p-2.5 text-text-black bg-gray-95 rounded-sm hover:bg-gray-80"
-            >
-              cancel
             </button>
           </div>
         </div>
