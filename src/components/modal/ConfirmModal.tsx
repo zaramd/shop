@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import SpinIcon from "../icons/SpinIcon";
-import ModalLayout from "../layouts/modal/ModalLayout";
+import ModalLayout from "./ModalLayout";
 
 interface PropsInterface {
   modalIsOpen: boolean;

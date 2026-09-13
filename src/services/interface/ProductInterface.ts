@@ -76,7 +76,14 @@ interface CreateProductBasicsInterface {
 export interface CreateProductStepCategoryInterface extends CreateProductBasicsInterface {
   category_ids: number[];
 }
-export interface CreateProductStepBasicInformationInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepBasicInformationInterface extends CreateProductBasicsInterface {
+  name_fa: string;
+  name_en: string;
+  slug: string;
+  brand_id: number;
+  summary: string;
+  review: string;
+}
 export interface CreateProductStepAttributesInterface extends CreateProductBasicsInterface {}
 export interface CreateProductStepGeneralAttributesInterface extends CreateProductBasicsInterface {}
 export interface CreateProductStepColorInterface extends CreateProductBasicsInterface {}

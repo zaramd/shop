@@ -4,7 +4,7 @@ import React, {
   type Dispatch,
   type SetStateAction,
 } from "react";
-import ModalLayout from "../../layouts/modal/ModalLayout";
+import ModalLayout from "../../modal/ModalLayout";
 import PageTitle from "../PageTitle";
 import { VideoPlayIcon } from "../../icons/VideoPlayIcon";
 import MainCard from "../../card/MainCard";

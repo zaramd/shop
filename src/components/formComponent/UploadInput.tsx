@@ -31,7 +31,7 @@ export const UploadInput = ({
   };
 
   return (
-    <div className="flex gap-10 mb-2.5">
+    <div className="flex gap-10 mb-0.5">
       <Field name={name} type="text" className="hidden" />
 
       <div>

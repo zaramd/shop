@@ -111,3 +111,13 @@ export const CreateProductStepCategoryValidationSchema = Yup.object().shape({
     .min(1, "category is required")
     .required("category is required"),
 });
+export const CreateProductStepBasicInformationValidationSchema =
+  Yup.object().shape({
+    name_en: Yup.string().required("name is required"),
+    slug: Yup.string().required("slug is required"),
+    brand_id: Yup.number()
+      .moreThan(0, "brand is required")
+      .required("brand is required"),
+    summary: Yup.string().required("summary is required"),
+    review: Yup.string().required("review is required"),
+  });

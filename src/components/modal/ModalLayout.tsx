@@ -49,12 +49,12 @@ const ModalLayout = ({
               leaveTo="opacity-0 scale-95"
             >
               <DialogPanel
-                className={`relative w-full max-w-fit p-6 transform rounded-lg  align-middle shadow-xl transition-all ${bg}`}
+                className={`relative w-full max-w-fit transform rounded-lg align-middle shadow-xl transition-all ${bg}`}
               >
                 {title && (
                   <DialogTitle
                     as="h3"
-                    className="text-lg font-medium leading-6 text-gray-900"
+                    className="text-lg font-medium leading-[100%] text-white bg-primary-light rounded-t-lg text-left p-5"
                   >
                     {title}
                   </DialogTitle>
@@ -70,7 +70,7 @@ const ModalLayout = ({
                   <div className="min-w-0.5 h-4 bg-primary-dark rounded-3xl rotate-45 translate-x-[50%]"></div>
                   <div className="min-w-0.5 h-4 bg-primary-dark rounded-3xl -rotate-45 translate-x-[-50%]"></div>
                 </button>
-                {children}
+                <div className="p-6">{children}</div>
               </DialogPanel>
             </TransitionChild>
           </div>

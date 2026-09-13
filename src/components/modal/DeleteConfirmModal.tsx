@@ -1,4 +1,4 @@
-import ModalLayout from "../layouts/modal/ModalLayout";
+import ModalLayout from "./ModalLayout";
 import TrashIcon from "../icons/TrashIcon";
 import SpinIcon from "../icons/SpinIcon";
 

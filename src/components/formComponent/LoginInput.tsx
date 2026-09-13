@@ -16,7 +16,7 @@ const LoginInput = ({
   error,
 }: InputPropsInterface) => {
   return (
-    <div className="mb-2.5">
+    <div className="mb-0.5">
       <Field
         name={name}
         type={type}

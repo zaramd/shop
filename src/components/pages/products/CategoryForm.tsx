@@ -32,7 +32,7 @@ const CategoryForm = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col gap-5">
+    <>
       {/* Title Part  */}
       <div className="gird gap-2.5">
         <h3 className="font-medium text-sm leading-5.25 text-text-black">
@@ -67,7 +67,7 @@ const CategoryForm = () => {
           </Form>
         )}
       </Formik>
-    </div>
+    </>
   );
 };
 

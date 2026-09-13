@@ -60,7 +60,7 @@ const LabeledCategorySelectboxInput = ({
   };
 
   return (
-    <div className="mb-2.5">
+    <div className="mb-0.5">
       <div className="flex gap-2.5">
         <div
           className={`bg-white border border-white text-primary-dark p-3.75 rounded-lg h-fit ${titleCustomClass}`}

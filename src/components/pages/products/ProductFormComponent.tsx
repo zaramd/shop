@@ -21,16 +21,17 @@ const ProductFormComponent = () => {
     <MainCard customClass="w-[912px]!">
       <div className="min-h-[calc(100vh-220px)] flex flex-col gap-7.5 ">
         <StepsComponent />
-
-        {savedStep == 1 && <CategoryForm />}
-        {savedStep == 2 && <BasicInformationForm />}
-        {savedStep == 3 && <AttributeForm />}
-        {savedStep == 4 && <GeneralAttributeForm />}
-        {savedStep == 5 && <ColorForm />}
-        {savedStep == 6 && <StockForm />}
-        {savedStep == 7 && <DescriptionForm />}
-        {savedStep == 8 && <SidebarForm />}
-        {savedStep == 9 && <SettingForm />}
+        <div className="flex-1 flex flex-col gap-5">
+          {savedStep == 1 && <CategoryForm />}
+          {savedStep == 2 && <BasicInformationForm />}
+          {savedStep == 3 && <AttributeForm />}
+          {savedStep == 4 && <GeneralAttributeForm />}
+          {savedStep == 5 && <ColorForm />}
+          {savedStep == 6 && <StockForm />}
+          {savedStep == 7 && <DescriptionForm />}
+          {savedStep == 8 && <SidebarForm />}
+          {savedStep == 9 && <SettingForm />}
+        </div>
       </div>
     </MainCard>
   );
