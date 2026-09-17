@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Field, useFormikContext } from "formik";
-import type { FileInterface } from "../../services/interface/Interfaces";
-import { SelectMediaModal } from "../pages/media/SelectMediaModal";
+import type { FileInterface } from "../../../services/interface/Interfaces";
+import { SelectMediaModal } from "../../pages/media/SelectMediaModal";
 
 interface PropsInterface {
   name: string;

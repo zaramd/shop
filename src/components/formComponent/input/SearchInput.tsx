@@ -1,5 +1,5 @@
 import { useState } from "react";
-import SearchNormalIcon from "../icons/SearchNormalIcon";
+import SearchNormalIcon from "../../icons/SearchNormalIcon";
 
 interface PropsInterface {
   customClass?: string;

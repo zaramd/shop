@@ -1,14 +1,14 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { ArrowDownIcon } from "../icons/ArrowDownIcon";
-import { useCategoryData } from "../../services/query/data/DataQuery";
+import { ArrowDownIcon } from "../../icons/ArrowDownIcon";
+import { useCategoryData } from "../../../services/query/data/DataQuery";
 import type {
   CategoryInterface,
   CategorySummaryInterface,
-} from "../../services/interface/CategoryInterface";
-import CategoryFilterItem from "../pages/filter/CategoryFilterItem";
+} from "../../../services/interface/CategoryInterface";
+import CategoryFilterItem from "../../pages/filter/CategoryFilterItem";
 import { useFormikContext } from "formik";
-import { filterCategories } from "../../helper/Index";
-import useClickOutside from "../../services/hooks/Index";
+import { filterCategories } from "../../../helper/Index";
+import useClickOutside from "../../../services/hooks/Index";
 
 interface PropsInterface {
   title: string;
@@ -102,7 +102,7 @@ const LabeledCategorySelectboxInput = ({
                 </span>
               </button>
             </div>
-            <div 
+            <div
               className={`absolute z-10 border-x-2 bg-white left-0 w-full grid overflow-hidden transition-all ease-in-out duration-500 max-h-0 rounded-b-lg 
                ${isOpen ? "max-h-100! border-b-2 border-primary-dark!" : ""} ${!!error && " border-red!"}`}
             >
