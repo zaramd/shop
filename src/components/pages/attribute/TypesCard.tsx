@@ -3,7 +3,7 @@ import type {
   AttributeType,
   CreateAttributeOptionsInterface,
 } from "../../../services/interface/AttributeInterface";
-import CheckBox from "../../formComponent/CheckBox";
+import CheckBox from "../../formComponent/input/CheckBox";
 import { AnimatePresence, motion } from "motion/react";
 import MainCard from "../../card/MainCard";
 import ActionBtn from "../../formComponent/btn/ActionBtn";

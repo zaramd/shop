@@ -1,5 +1,8 @@
 import { useNavigate, useParams } from "react-router";
-import { useEditSaleTag, useGetSaleTag } from "../../../services/query/saleTags/SaleTagsQuery";
+import {
+  useEditSaleTag,
+  useGetSaleTag,
+} from "../../../services/query/saleTags/SaleTagsQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import type { CreateSaleTagInterface } from "../../../services/interface/SaleTagInterface";
 import PageTitle from "../../../components/pages/PageTitle";
@@ -8,13 +11,13 @@ import { UndoIcon } from "../../../components/icons/UndoIcon";
 import MainCard from "../../../components/card/MainCard";
 import { Form, Formik } from "formik";
 import { SaleTagValidationSchema } from "../../../services/schemas/ValidationSchema";
-import { LabeledInput } from "../../../components/formComponent/LabeledInput";
-import { UploadInput } from "../../../components/formComponent/UploadInput";
+import { LabeledInput } from "../../../components/formComponent/input/LabeledInput";
 import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
 import LabeledMultiSelectInput from "../../../components/formComponent/input/LabeledMultiSelectInput";
-import LabeledTextAreaInput from "../../../components/formComponent/LabeledTextAreaInput";
+import LabeledTextAreaInput from "../../../components/formComponent/input/LabeledTextAreaInput";
 import Btn from "../../../components/formComponent/btn/Btn";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
+import { UploadInput } from "../../../components/formComponent/input/UploadInput";
 
 const EditSaleTags = () => {
   const { id } = useParams();
@@ -71,9 +74,7 @@ const EditSaleTags = () => {
                   name="name"
                   placeHolder="For Example: red"
                   isRequired={true}
-                  error={
-                    errors.name && touched.name ? errors.name : undefined
-                  }
+                  error={errors.name && touched.name ? errors.name : undefined}
                 />
                 <UploadInput
                   name="icon_id"
@@ -81,7 +82,9 @@ const EditSaleTags = () => {
                   btnIcon={<EmojiNormalIcon />}
                   btnTitle="select Icon"
                   error={
-                    errors.icon_id && touched.icon_id ? errors.icon_id : undefined
+                    errors.icon_id && touched.icon_id
+                      ? errors.icon_id
+                      : undefined
                   }
                   defaultFile={saleTag?.media.icon}
                 />
@@ -153,7 +156,7 @@ const EditSaleTags = () => {
         )}
       </MainCard>
     </section>
-  )
-}
+  );
+};
 
-export default EditSaleTags
+export default EditSaleTags;

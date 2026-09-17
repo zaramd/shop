@@ -1,6 +1,5 @@
 import { useState } from "react";
 import MainCard from "../../../components/card/MainCard";
-import SearchInputWithBtn from "../../../components/formComponent/SearchInputWithBtn";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
 import RowVerticalIcon from "../../../components/icons/RowVerticalIcon";
 import PageTitle from "../../../components/pages/PageTitle";
@@ -10,13 +9,14 @@ import type {
   CategoryLevel,
 } from "../../../services/interface/CategoryInterface";
 import DeleteBtn from "../../../components/formComponent/btn/DeleteBtn";
-import CheckBox from "../../../components/formComponent/CheckBox";
+import CheckBox from "../../formComponent/input/CheckBox";
 
 import CategoriesCards from "../../../components/pages/categories/CategoriesCards";
 import { useCategoryDelete } from "../../../services/context/CategoryDeleteContext";
+import SearchInputWithBtn from "../../formComponent/input/SearchInputWithBtn";
 
 const CategoriesContent = () => {
-  const { openBulkDeleteModal } = useCategoryDelete();
+  const { openBlukDeleteModal } = useCategoryDelete();
   const headerItems = ["Picture", "Name", "Icon", "Canonical", "Products", ""];
   const levelItems: { name: string; value: CategoryLevel }[] = [
     { name: "Main Categories", value: 1 },
@@ -108,7 +108,7 @@ const CategoriesContent = () => {
           </CheckBox>
           <DeleteBtn
             isDisabled={!selectedCategories.length}
-            handleClick={() => openBulkDeleteModal(selectedCategories)}
+            handleClick={() => openBlukDeleteModal(selectedCategories)}
           />
         </div>
       </MainCard>

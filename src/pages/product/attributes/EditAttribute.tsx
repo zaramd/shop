@@ -4,13 +4,11 @@ import ReceiptItemIcon from "../../../components/icons/ReceiptItemIcon";
 import { UndoIcon } from "../../../components/icons/UndoIcon";
 import PageTitle from "../../../components/pages/PageTitle";
 import { AttributeValidationSchema } from "../../../services/schemas/ValidationSchema";
-import { LabeledInput } from "../../../components/formComponent/LabeledInput";
-import { UploadInput } from "../../../components/formComponent/UploadInput";
+import { LabeledInput } from "../../../components/formComponent/input/LabeledInput";
 import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
 import Btn from "../../../components/formComponent/btn/Btn";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
-import LabeledCategoryMultiSelectboxInput from "../../../components/formComponent/LabeledCategoryMultiSelectboxInput";
-import LabledRadioInput from "../../../components/formComponent/LabledRadioInput";
+import LabledRadioInput from "../../../components/formComponent/input/LabledRadioInput";
 import type {
   AttributeType,
   CreateAttributeInterface,
@@ -22,6 +20,8 @@ import {
 } from "../../../services/query/attributes/AttributesQuery";
 import { useNavigate, useParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
+import LabeledCategoryMultiSelectboxInput from "../../../components/formComponent/input/LabeledCategoryMultiSelectboxInput";
+import { UploadInput } from "../../../components/formComponent/input/UploadInput";
 
 const EditAttribute = () => {
   const { id } = useParams();
