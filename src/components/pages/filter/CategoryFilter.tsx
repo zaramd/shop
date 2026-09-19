@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useCategoryData } from "../../../services/query/data/DataQuery";
-import SearchInput from "../../formComponent/SearchInput";
 import CategoryFilterItem from "./CategoryFilterItem";
 import type { CategoryInterface } from "../../../services/interface/CategoryInterface";
 import { filterCategories } from "../../../helper/Index";
+import SearchInput from "../../formComponent/input/SearchInput";
 
 interface PropsInterface {
   selectedIds: number[];

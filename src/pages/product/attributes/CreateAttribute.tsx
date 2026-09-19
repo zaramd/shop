@@ -8,7 +8,7 @@ import { LabeledInput } from "../../../components/formComponent/input/LabeledInp
 import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
 import Btn from "../../../components/formComponent/btn/Btn";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
-import LabledRadioInput from "../../../components/formComponent/input/LabledRadioInput";
+import LabeledRadioInput from "../../../components/formComponent/input/LabeledRadioInput";
 import type {
   AttributeType,
   CreateAttributeInterface,
@@ -109,7 +109,7 @@ const CreateAttribute = () => {
                   errors.icon_id && touched.icon_id ? errors.icon_id : undefined
                 }
               />
-              <LabledRadioInput
+              <LabeledRadioInput
                 title="Select data type"
                 name="type"
                 isRequired={true}

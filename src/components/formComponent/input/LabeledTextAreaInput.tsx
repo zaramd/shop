@@ -7,6 +7,7 @@ interface PropsInterface {
   isRequired?: boolean;
   error?: string;
   titleCustomClass?: string;
+  showLableInRow?: boolean;
 }
 
 const LabeledTextAreaInput = ({
@@ -16,10 +17,11 @@ const LabeledTextAreaInput = ({
   isRequired = false,
   error,
   titleCustomClass,
+  showLableInRow = true,
 }: PropsInterface) => {
   return (
-    <div className="mb-0.5">
-      <div className="flex gap-2.5">
+    <div className="mb-0.5 w-full">
+      <div className={`${showLableInRow ? "flex" : "grid"} gap-2.5`}>
         <div
           className={`bg-white border-surface-inside text-primary-dark p-3.75 rounded-lg h-fit ${titleCustomClass}`}
         >

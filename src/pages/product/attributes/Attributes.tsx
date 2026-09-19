@@ -11,7 +11,6 @@ import {
   useGetAttributes,
 } from "../../../services/query/attributes/AttributesQuery";
 import DeleteBtn from "../../../components/formComponent/btn/DeleteBtn";
-import SearchInputWithBtn from "../../../components/formComponent/SearchInputWithBtn";
 import TableLayout from "../../../components/layouts/table/TableLayout";
 import TableRowLayout from "../../../components/layouts/table/TableRowLayout";
 import { EditIcon } from "../../../components/icons/EditIcon";
@@ -21,6 +20,7 @@ import DeleteConfirmModal from "../../../components/modal/DeleteConfirmModal";
 import FilterCard from "../../../components/pages/filter/FilterCard";
 import CategoryFilter from "../../../components/pages/filter/CategoryFilter";
 import type { CategoryInterface } from "../../../services/interface/CategoryInterface";
+import SearchInputWithBtn from "../../../components/formComponent/input/SearchInputWithBtn";
 
 const Attributes = () => {
   const queryClient = useQueryClient();
