@@ -122,7 +122,9 @@ export interface AddedAttributesInterface extends AttributeSummaryInterface {
   values: AttributeInterface;
 }
 
-export interface CreateProductStepGeneralAttributesInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepGeneralAttributesInterface extends CreateProductBasicsInterface {
+  feature_ids: number[];
+}
 export interface CreateProductStepColorInterface extends CreateProductBasicsInterface {}
 export interface CreateProductStepStockInterface extends CreateProductBasicsInterface {}
 export interface CreateProductStepDescriptionInterface extends CreateProductBasicsInterface {}

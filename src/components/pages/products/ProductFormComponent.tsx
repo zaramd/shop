@@ -3,7 +3,7 @@ import MainCard from "../../card/MainCard";
 import StepsComponent from "./StepsComponent";
 import type { RootState } from "../../../services/store";
 import BasicInformationForm from "./basicInformationForm/BasicInformationForm";
-import GeneralAttributeForm from "./GeneralAttributeForm";
+import GeneralAttributeForm from "./generalAttributeForm/GeneralAttributeForm";
 import ColorForm from "./ColorForm";
 import StockForm from "./StockForm";
 import DescriptionForm from "./DescriptionForm";
