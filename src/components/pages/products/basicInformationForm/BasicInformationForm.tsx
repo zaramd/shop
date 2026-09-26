@@ -1,17 +1,17 @@
 import { Form, Formik } from "formik";
-import type { CreateProductStepBasicInformationInterface } from "../../../services/interface/ProductInterface";
+import type { CreateProductStepBasicInformationInterface } from "../../../../services/interface/ProductInterface";
 import { useDispatch, useSelector } from "react-redux";
-import type { RootState } from "../../../services/store";
-import { CreateProductStepBasicInformationValidationSchema } from "../../../services/schemas/ValidationSchema";
-import Btn from "../../formComponent/btn/Btn";
-import ArrowSquareRightIcon from "../../icons/ArrowSquareRightIcon";
-import ArrowSquareLeftIcon from "../../icons/ArrowSquareLeftIcon";
-import { LabeledInput } from "../../formComponent/LabeledInput";
+import type { RootState } from "../../../../services/store";
+import { CreateProductStepBasicInformationValidationSchema } from "../../../../services/schemas/ValidationSchema";
+import Btn from "../../../formComponent/btn/Btn";
+import ArrowSquareRightIcon from "../../../icons/ArrowSquareRightIcon";
+import ArrowSquareLeftIcon from "../../../icons/ArrowSquareLeftIcon";
+import { LabeledInput } from "../../../formComponent/input/LabeledInput";
 import {
   saveCurrentStep,
   setProductPageValues,
-} from "../../../services/store/product/ProductSlice";
-import LabeledTextAreaInput from "../../formComponent/LabeledTextAreaInput";
+} from "../../../../services/store/product/ProductSlice";
+import LabeledTextAreaInput from "../../../formComponent/input/LabeledTextAreaInput";
 import ChooseBrandInput from "./ChooseBrandInput";
 
 const BasicInformationForm = () => {

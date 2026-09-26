@@ -1,11 +1,12 @@
-import { useFormikContext } from "formik";
+import { useField, useFormikContext } from "formik";
 import { useState } from "react";
 
 interface PropsInterface {
   name: string;
-  defaultValue?: boolean;
 }
-const ToggleSwitchInput = ({ name, defaultValue = false }: PropsInterface) => {
+const ToggleSwitchInput = ({ name }: PropsInterface) => {
+  const [field] = useField(name);
+  const defaultValue = field.value;
   const [isChecked, setIsChecked] = useState<boolean>(defaultValue);
   const { setFieldValue } = useFormikContext();
 
@@ -26,7 +27,6 @@ const ToggleSwitchInput = ({ name, defaultValue = false }: PropsInterface) => {
         <div className="absolute top-0 left-0 w-3.75 h-3.75 bg-[#E4E4FF] rounded-full shadow-[1px_0px_2px_0px_#00000057] transition-transform peer-checked:translate-x-7" />
       </div>
     </label>
-
   );
 };
 

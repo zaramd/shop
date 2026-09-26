@@ -1,15 +1,15 @@
 import { Form, Formik } from "formik";
-import type { CreateProductStepCategoryInterface } from "../../../services/interface/ProductInterface";
-import { CreateProductStepCategoryValidationSchema } from "../../../services/schemas/ValidationSchema";
-import ArrowSquareRightIcon from "../../icons/ArrowSquareRightIcon";
+import type { CreateProductStepCategoryInterface } from "../../../../services/interface/ProductInterface";
+import { CreateProductStepCategoryValidationSchema } from "../../../../services/schemas/ValidationSchema";
+import ArrowSquareRightIcon from "../../../icons/ArrowSquareRightIcon";
 import CategoryFormInput from "./CategoryFormInput";
-import Btn from "../../formComponent/btn/Btn";
+import Btn from "../../../formComponent/btn/Btn";
 import { useDispatch, useSelector } from "react-redux";
 import {
   saveCurrentStep,
   setProductPageValues,
-} from "../../../services/store/product/ProductSlice";
-import type { RootState } from "../../../services/store";
+} from "../../../../services/store/product/ProductSlice";
+import type { RootState } from "../../../../services/store";
 
 const CategoryForm = () => {
   const dispatch = useDispatch();

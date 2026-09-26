@@ -63,4 +63,9 @@ export interface GetAttributedPropsInterface extends GetBasePropsInterface {
 export interface AttributeSummaryInterface {
   id: number;
   name: string;
+  type: AttributeType;
+  options: AttributeOptionsInterface[] | [];
+  media: {
+    icon: FileInterface;
+  };
 }

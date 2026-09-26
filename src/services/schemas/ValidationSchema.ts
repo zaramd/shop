@@ -121,3 +121,34 @@ export const CreateProductStepBasicInformationValidationSchema =
     summary: Yup.string().required("summary is required"),
     review: Yup.string().required("review is required"),
   });
+export const CreateProductStepAttributesValidationSchema = Yup.object().shape({
+  attributes: Yup.array()
+    .min(1, "Attribute is required")
+    .required("Attribute is required"),
+});
+
+export const CreateTextAttributeValidationSchema = Yup.object().shape({
+  value: Yup.string()
+    .max(50, "Maximum 50 characters")
+    .required("Short Text is required"),
+  summary_en: Yup.string()
+    .max(100, "Maximum 100 characters")
+    .required("Text is required"),
+  content: Yup.string().required("Text is required"),
+  is_default: Yup.boolean(),
+});
+export const CreateBooleanAttributeValidationSchema = Yup.object().shape({
+  value: Yup.string().required("please select one item"),
+});
+export const CreateSingleOptionAttributeValidationSchema = Yup.object().shape({
+  value: Yup.string().required("please select one item"),
+  content: Yup.string().required("Text is required"),
+});
+export const CreateMultipleOptionAttributeValidationSchema = Yup.object().shape(
+  {
+    option_ids: Yup.array()
+      .of(Yup.number())
+      .min(1)
+      .required("please select item"),
+  },
+);

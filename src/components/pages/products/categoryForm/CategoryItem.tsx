@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { CategoryInterface } from "../../../services/interface/CategoryInterface";
-import ArrowDownOutlineIcon from "../../icons/ArrowDownOutlineIcon";
+import type { CategoryInterface } from "../../../../services/interface/CategoryInterface";
+import ArrowDownOutlineIcon from "../../../icons/ArrowDownOutlineIcon";
 
 interface PropsInterface {
   category: CategoryInterface;

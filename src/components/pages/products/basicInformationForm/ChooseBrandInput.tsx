@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import EditTwoIcon from "../../icons/EditTwoIcon";
-import ModalLayout from "../../modal/ModalLayout";
-import { useBrandData } from "../../../services/query/data/DataQuery";
-import SearchInput from "../../formComponent/SearchInput";
-import RecordCircleIcon from "../../icons/RecordCircleIcon";
-import { type BrandSummaryInterface } from "../../../services/interface/BrandInterface";
-import ActionBtn from "../../formComponent/btn/ActionBtn";
+import EditTwoIcon from "../../../icons/EditTwoIcon";
+import ModalLayout from "../../../modal/ModalLayout";
+import { useBrandData } from "../../../../services/query/data/DataQuery";
+import RecordCircleIcon from "../../../icons/RecordCircleIcon";
+import { type BrandSummaryInterface } from "../../../../services/interface/BrandInterface";
+import ActionBtn from "../../../formComponent/btn/ActionBtn";
 import { useFormikContext } from "formik";
+import SearchInput from "../../../formComponent/input/SearchInput";
 
 interface PropsInterface {
   error?: string;
@@ -35,7 +35,9 @@ const ChooseBrandInput = ({
   useEffect(() => {
     if (brands) {
       setFilteredBrands(brands);
-      setSelectedBrand(brands.find((b) => b.id == getFieldProps("brand_id").value));
+      setSelectedBrand(
+        brands.find((b) => b.id == getFieldProps("brand_id").value),
+      );
     }
   }, [brands]);
 
@@ -114,6 +116,7 @@ const ChooseBrandInput = ({
             {!!filteredBrands?.length &&
               filteredBrands.map((brand) => (
                 <button
+                  key={brand.id}
                   type="button"
                   className={`flex items-center justify-center gap-1 py-1.25 px-2.5 font-medium text-md leading-5.25 rounded-sm transition-all
                      ${selectedBrand?.id == brand.id ? "bg-primary-primary text-white" : "text-primary-primary hover:text-primary-dark"}`}
