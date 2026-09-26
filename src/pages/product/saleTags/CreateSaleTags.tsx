@@ -8,30 +8,27 @@ import { UndoIcon } from "../../../components/icons/UndoIcon";
 import MainCard from "../../../components/card/MainCard";
 import { Form, Formik } from "formik";
 import { SaleTagValidationSchema } from "../../../services/schemas/ValidationSchema";
-import { LabeledInput } from "../../../components/formComponent/LabeledInput";
-import { UploadInput } from "../../../components/formComponent/UploadInput";
+import { LabeledInput } from "../../../components/formComponent/input/LabeledInput";
 import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
 import LabeledMultiSelectInput from "../../../components/formComponent/input/LabeledMultiSelectInput";
-import LabeledTextAreaInput from "../../../components/formComponent/LabeledTextAreaInput";
+import LabeledTextAreaInput from "../../../components/formComponent/input/LabeledTextAreaInput";
 import Btn from "../../../components/formComponent/btn/Btn";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
+import { UploadInput } from "../../../components/formComponent/input/UploadInput";
 
 const CreateSaleTags = () => {
   const { mutate, isPending } = useCreateSaleTag();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const handleSubmit = (data: CreateSaleTagInterface) => {
-    mutate(
-      data,
-      {
-        onSuccess: () => {
-          queryClient.invalidateQueries({
-            queryKey: ["specialSales"],
-          });
-          navigate("/products/sale-tags");
-        },
+    mutate(data, {
+      onSuccess: () => {
+        queryClient.invalidateQueries({
+          queryKey: ["specialSales"],
+        });
+        navigate("/products/sale-tags");
       },
-    );
+    });
   };
 
   return (
@@ -65,9 +62,7 @@ const CreateSaleTags = () => {
                 name="name"
                 placeHolder="For Example: red"
                 isRequired={true}
-                error={
-                  errors.name && touched.name ? errors.name : undefined
-                }
+                error={errors.name && touched.name ? errors.name : undefined}
               />
               <UploadInput
                 name="icon_id"
@@ -144,7 +139,7 @@ const CreateSaleTags = () => {
         </Formik>
       </MainCard>
     </section>
-  )
-}
+  );
+};
 
-export default CreateSaleTags
+export default CreateSaleTags;

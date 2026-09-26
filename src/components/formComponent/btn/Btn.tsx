@@ -13,7 +13,7 @@ const Btn = ({
   return (
     <button
       type="submit"
-      className="rounded-sm p-2.5 bg-primary-primary text-white hover:bg-primary-dark disabled:bg-primary-light disabled:cursor-not-allowed flex justify-center items-center gap-2.5"
+      className="rounded-sm p-2.5 bg-primary-primary text-white transition-all hover:bg-primary-dark disabled:bg-primary-light disabled:cursor-not-allowed flex justify-center items-center gap-2.5"
       disabled={isLoading}
     >
       {isLoading && <SpinIcon />}

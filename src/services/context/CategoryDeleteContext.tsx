@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 
 interface CategoryDeleteContextType {
   openDeleteModal: (category: CategoryAllDataInterface) => void;
-  openBulkDeleteModal: (categories: CategoryAllDataInterface[]) => void;
+  openBlukDeleteModal: (categories: CategoryAllDataInterface[]) => void;
 }
 
 const CategoryDeleteContext = createContext<CategoryDeleteContextType | null>(
@@ -29,7 +29,7 @@ export function CategoryDeleteProvider({ children }: { children: ReactNode }) {
     setIsOpen(true);
   };
 
-  const openBulkDeleteModal = (categories: CategoryAllDataInterface[]) => {
+  const openBlukDeleteModal = (categories: CategoryAllDataInterface[]) => {
     setSelectedCategories(categories);
     setSelectedCategory(null);
     setIsOpen(true);
@@ -59,7 +59,7 @@ export function CategoryDeleteProvider({ children }: { children: ReactNode }) {
 
   return (
     <CategoryDeleteContext.Provider
-      value={{ openDeleteModal, openBulkDeleteModal }}
+      value={{ openDeleteModal, openBlukDeleteModal }}
     >
       {children}
 
@@ -83,7 +83,7 @@ export function useCategoryDelete() {
 
   if (!context) {
     throw new Error(
-      "use openDeleteModal and openBulkDeleteModal in CategoryDeleteProvider",
+      "use openDeleteModal and openBlukDeleteModal in CategoryDeleteProvider",
     );
   }
 

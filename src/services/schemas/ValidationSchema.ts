@@ -1,7 +1,10 @@
 import * as Yup from "yup";
 import type { AttributeType } from "../interface/AttributeInterface";
 import type { CategoryStatus } from "../interface/CategoryInterface";
-import type { DiscountType, SaleTagManageProductsStatus } from "../interface/SaleTagInterface";
+import type {
+  DiscountType,
+  SaleTagManageProductsStatus,
+} from "../interface/SaleTagInterface";
 
 export const loginValidationSchema = Yup.object().shape({
   mobile: Yup.string().required("Mobile number is required"),
@@ -50,7 +53,7 @@ export const CategoryValidationSchema = Yup.object().shape({
 });
 
 export const CreateGuaranateeValidationSchema = Yup.object().shape({
-  name: Yup.string().required("name is required")
+  name: Yup.string().required("name is required"),
 });
 
 export const BrandValidationSchema = Yup.object().shape({
@@ -65,7 +68,9 @@ export const BrandValidationSchema = Yup.object().shape({
   meta_description: Yup.string().required("meta descrioption is required"),
   canonical: Yup.string().required("canonical is required"),
   logo_id: Yup.number().required("icon is required"),
-  category_ids: Yup.array().of(Yup.number().required("category is required")).required("category is required"),
+  category_ids: Yup.array()
+    .of(Yup.number().required("category is required"))
+    .required("category is required"),
 });
 export const createFeatureValidationSchema = Yup.object().shape({
   name: Yup.string().required("Name is required"),
@@ -89,12 +94,61 @@ export const SaleTagManageProductsValidationSchema = Yup.object().shape({
     .required("status is required"),
   special_start_at: Yup.date(),
   special_expire_at: Yup.date(),
-  items: Yup.array(Yup.object().shape({
-    id: Yup.number().required("product is required"),
-    price: Yup.number().required("product is required"),
-    discount_type: Yup.mixed<DiscountType>()
-      .oneOf(["AMOUNT", "PERCENT"])
-      .required("discount type is required"),
-    stock: Yup.number().required('stok is required')
-  }))
+  items: Yup.array(
+    Yup.object().shape({
+      id: Yup.number().required("product is required"),
+      price: Yup.number().required("product is required"),
+      discount_type: Yup.mixed<DiscountType>()
+        .oneOf(["AMOUNT", "PERCENT"])
+        .required("discount type is required"),
+      stock: Yup.number().required("stok is required"),
+    }),
+  ),
 });
+export const CreateProductStepCategoryValidationSchema = Yup.object().shape({
+  category_ids: Yup.array()
+    .of(Yup.number().required("category is required"))
+    .min(1, "category is required")
+    .required("category is required"),
+});
+export const CreateProductStepBasicInformationValidationSchema =
+  Yup.object().shape({
+    name_en: Yup.string().required("name is required"),
+    slug: Yup.string().required("slug is required"),
+    brand_id: Yup.number()
+      .moreThan(0, "brand is required")
+      .required("brand is required"),
+    summary: Yup.string().required("summary is required"),
+    review: Yup.string().required("review is required"),
+  });
+export const CreateProductStepAttributesValidationSchema = Yup.object().shape({
+  attributes: Yup.array()
+    .min(1, "Attribute is required")
+    .required("Attribute is required"),
+});
+
+export const CreateTextAttributeValidationSchema = Yup.object().shape({
+  value: Yup.string()
+    .max(50, "Maximum 50 characters")
+    .required("Short Text is required"),
+  summary_en: Yup.string()
+    .max(100, "Maximum 100 characters")
+    .required("Text is required"),
+  content: Yup.string().required("Text is required"),
+  is_default: Yup.boolean(),
+});
+export const CreateBooleanAttributeValidationSchema = Yup.object().shape({
+  value: Yup.string().required("please select one item"),
+});
+export const CreateSingleOptionAttributeValidationSchema = Yup.object().shape({
+  value: Yup.string().required("please select one item"),
+  content: Yup.string().required("Text is required"),
+});
+export const CreateMultipleOptionAttributeValidationSchema = Yup.object().shape(
+  {
+    option_ids: Yup.array()
+      .of(Yup.number())
+      .min(1)
+      .required("please select item"),
+  },
+);

@@ -11,7 +11,7 @@ interface PropsInterface {
   }[];
   titleCustomClass?: string;
 }
-const LabledRadioInput = ({
+const LabeledRadioInput = ({
   title,
   name,
   isRequired = false,
@@ -22,7 +22,7 @@ const LabledRadioInput = ({
   const { values } = useFormikContext<{ [key: string]: string }>();
 
   return (
-    <div className="mb-2.5">
+    <div className="mb-0.5">
       <div className="flex gap-2.5">
         <div
           className={`bg-white border-white text-primary-dark p-3.75 rounded-lg h-fit ${titleCustomClass}`}
@@ -49,13 +49,13 @@ const LabledRadioInput = ({
               <span className="font-medium text-md leading-6">{d.title}</span>
             </label>
           ))}
-          <div className="min-h-6">
-            <span className="text-red">{!!error && error}</span>
-          </div>
         </div>
+      </div>
+      <div className="min-h-6 text-left">
+        <span className="text-red">{!!error && error}</span>
       </div>
     </div>
   );
 };
 
-export default LabledRadioInput;
+export default LabeledRadioInput;

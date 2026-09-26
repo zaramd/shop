@@ -8,11 +8,11 @@ import { UndoIcon } from "../../../components/icons/UndoIcon";
 import MainCard from "../../../components/card/MainCard";
 import { Form, Formik } from "formik";
 import { createFeatureValidationSchema } from "../../../services/schemas/ValidationSchema";
-import { LabeledInput } from "../../../components/formComponent/LabeledInput";
-import { UploadInput } from "../../../components/formComponent/UploadInput";
+import { LabeledInput } from "../../../components/formComponent/input/LabeledInput";
 import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
 import Btn from "../../../components/formComponent/btn/Btn";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
+import { UploadInput } from "../../../components/formComponent/input/UploadInput";
 
 const CreateFeature = () => {
   const { mutate, isPending } = useCreateFeature();
@@ -20,17 +20,14 @@ const CreateFeature = () => {
   const queryClient = useQueryClient();
 
   const handleSubmit = (data: CreateFeatureInterface) => {
-    mutate(
-      data,
-      {
-        onSuccess: () => {
-          queryClient.invalidateQueries({
-            queryKey: ["features"],
-          });
-          navigate("/products/features");
-        },
+    mutate(data, {
+      onSuccess: () => {
+        queryClient.invalidateQueries({
+          queryKey: ["features"],
+        });
+        navigate("/products/features");
       },
-    );
+    });
   };
   return (
     <section className="grid gap-5">
@@ -58,9 +55,7 @@ const CreateFeature = () => {
                 name="name"
                 placeHolder="For Example: red"
                 isRequired={true}
-                error={
-                  errors.name && touched.name ? errors.name : undefined
-                }
+                error={errors.name && touched.name ? errors.name : undefined}
               />
               <UploadInput
                 name="icon_id"
@@ -71,7 +66,6 @@ const CreateFeature = () => {
                   errors.icon_id && touched.icon_id ? errors.icon_id : undefined
                 }
               />
-
               <Btn
                 title="Save Attribute"
                 isLoading={isPending}
@@ -82,7 +76,7 @@ const CreateFeature = () => {
         </Formik>
       </MainCard>
     </section>
-  )
-}
+  );
+};
 
-export default CreateFeature
+export default CreateFeature;

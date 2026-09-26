@@ -13,7 +13,9 @@ import { useNavigate } from "react-router";
 import { useState } from "react";
 import {
   useDeleteProduct,
+  useDuplicateProduct,
   useGetProducts,
+  useMoveDraftProduct,
 } from "../../services/query/products/ProductsQuery";
 import type { ProductInterface } from "../../services/interface/ProductInterface";
 import EditIconBtn from "../../components/formComponent/btn/EditIconBtn";
@@ -28,6 +30,10 @@ import AttributeFilter from "../../components/pages/filter/attribute/AttributeFi
 import type { AttributeSummaryInterface } from "../../services/interface/AttributeInterface";
 import FeatureFilter from "../../components/pages/filter/feature/FeatureFilter";
 import type { FeatureSummaryInterface } from "../../services/interface/FeatureInterface";
+import DeleteConfirmModal from "../../components/modal/DeleteConfirmModal";
+import ConfirmModal from "../../components/modal/ConfirmModal";
+import DocumentForwardIcon from "../../components/icons/DocumentForwardIcon";
+import DocumentCoppyIcon from "../../components/icons/DocumentCoppyIcon";
 
 const Products = () => {
   const queryClient = useQueryClient();
@@ -42,15 +48,21 @@ const Products = () => {
     "",
   ];
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const { mutate, isPending } = useDeleteProduct();
+  const { mutateAsync, isPending } = useDeleteProduct();
+  const { mutateAsync: moveDraftAsyncMutate, isPending: moveDraftIsPending } =
+    useMoveDraftProduct();
+  const { mutateAsync: duplicateAsyncMutate, isPending: duplicateIsPending } =
+    useDuplicateProduct();
   const [search, setSearch] = useState<string>("");
   const [isAllSelected, setIsAllSelected] = useState<boolean>(false);
   const [selectedProduct, setSelectedProduct] =
     useState<ProductInterface | null>(null);
-  const [selectedProducts, setSelectedProducts] = useState<ProductInterface[]>(
-    [],
-  );
+  const [selectedProducts, setSelectedProducts] = useState<
+    ProductInterface[] | []
+  >([]);
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
+  const [moveDraftModal, setMoveDraftModal] = useState<boolean>(false);
+  const [duplicateModal, setDuplicateModal] = useState<boolean>(false);
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>([]);
   const [selectedBrandIds, setSelectedBrandIds] = useState<number[]>([]);
   const [selectedAttributeIds, setSelectedAttributeIds] = useState<number[]>(
@@ -90,27 +102,66 @@ const Products = () => {
     setSelectedProduct(() => product);
     setDeleteModal(true);
   };
+  const openDuplicateModal = (product: ProductInterface) => {
+    setSelectedProduct(() => product);
+    setDuplicateModal(true);
+  };
 
   const closeDeleteModal = () => {
     setSelectedProduct(null);
     setDeleteModal(false);
   };
+  const closeMoveDraftModal = () => {
+    setMoveDraftModal(false);
+  };
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (selectedProducts.length) {
       // TODO: implements multiple delete
     }
     if (selectedProduct) {
-      mutate(selectedProduct.id, {
-        onSuccess() {
-          queryClient.invalidateQueries({
-            queryKey: ["products"],
-          });
-          setDeleteModal(false);
-          setSelectedProduct(null);
-        },
-      });
+      try {
+        await mutateAsync(selectedProduct.id);
+
+        await queryClient.invalidateQueries({
+          queryKey: ["products"],
+        });
+
+        setDeleteModal(false);
+        setSelectedProduct(null);
+      } catch (error) {}
     }
+  };
+  const handleDuplicate = async () => {
+    if (selectedProduct) {
+      try {
+        await duplicateAsyncMutate(selectedProduct.id);
+
+        await queryClient.invalidateQueries({
+          queryKey: ["products"],
+        });
+
+        setDuplicateModal(false);
+        setSelectedProduct(null);
+      } catch (error) {}
+    }
+  };
+
+  const handleMoveDraft = async () => {
+    if (!selectedProducts.length) return;
+    try {
+      await Promise.all(
+        selectedProducts.map((product) => moveDraftAsyncMutate(product.id)),
+      );
+
+      setSelectedProducts([]);
+
+      await queryClient.invalidateQueries({
+        queryKey: ["products"],
+      });
+
+      setMoveDraftModal(false);
+    } catch (error) {}
   };
 
   const toggleSelectCategory = (selectedCatedory: CategoryInterface) => {
@@ -151,10 +202,10 @@ const Products = () => {
     <section className="grid gap-5">
       <PageTitle
         icon={<BagTwoIcon />}
-        title="All products"
+        title="All Products"
         to="/products/create"
         btnIcon={<AddSquareIcon />}
-        btnTitle="Add new product"
+        btnTitle="Add New Product"
       />
       {/* Action header part  */}
       <MainCard>
@@ -175,6 +226,8 @@ const Products = () => {
             isDark={false}
             icon={<DocumentTextIcon />}
             title="Move to draft"
+            disabled={!selectedProducts.length}
+            onclick={() => setMoveDraftModal(true)}
           />
           <DeleteBtn
             isDisabled={!selectedProducts.length}
@@ -201,7 +254,9 @@ const Products = () => {
               <TableRowLayout
                 key={product.id}
                 gridColsCount={7}
-                isSelectedDefaultValue={isAllSelected}
+                isSelectedDefaultValue={selectedProducts.some(
+                  (p) => p.id == product.id,
+                )}
                 handleIsSelected={(isSelected) =>
                   handleIsSelected(product, isSelected)
                 }
@@ -211,8 +266,11 @@ const Products = () => {
                     #{product.id}
                   </span>
                 </div>
-                <div>
-                  <span className="font-medium text-sm leading-5.25">
+                <div className="h-11 overflow-hidden">
+                  <span
+                    className="font-medium text-sm leading-5.25 line-clamp-2"
+                    title={product.name_en}
+                  >
                     {product.name_en}
                   </span>
                 </div>
@@ -242,7 +300,7 @@ const Products = () => {
                 </div>
                 <div>
                   <span className="font-medium text-sm leading-5.25">
-                    {product.status_info.name}
+                    {String(product.status).toLowerCase()}
                   </span>
                 </div>
                 <div className="flex gap-2 items-center justify-center">
@@ -254,6 +312,21 @@ const Products = () => {
                   <DeleteIconBtn
                     handleOnClick={() => openDeleteModal(product)}
                   />
+                  {/* TODO: add url */}
+                  <button
+                    onClick={() => ""}
+                    title="Product page"
+                    className="text-primary-dark tarnsition-all hover:text-primary-light"
+                  >
+                    <DocumentForwardIcon />
+                  </button>
+                  <button
+                    onClick={() => openDuplicateModal(product)}
+                    title="Copy to draft"
+                    className="text-primary-dark tarnsition-all hover:text-primary-light"
+                  >
+                    <DocumentCoppyIcon />
+                  </button>
                 </div>
               </TableRowLayout>
             ))}
@@ -289,6 +362,41 @@ const Products = () => {
           />
         </FilterCard>
       </div>
+      <DeleteConfirmModal
+        title={
+          selectedProduct
+            ? selectedProduct.name_en
+            : selectedProducts.map((item) => item.name_en).join(", ")
+        }
+        modalIsOpen={deleteModal}
+        onCloseDeleteModal={closeDeleteModal}
+        onDelete={handleDelete}
+        isLoading={isPending}
+      />
+      <ConfirmModal
+        title={` Are you sure you want to move ${
+          selectedProduct
+            ? selectedProduct.name_en
+            : selectedProducts.map((item) => item.name_en).join(", ")
+        } to draft`}
+        modalIsOpen={moveDraftModal}
+        onCloseModal={closeMoveDraftModal}
+        onAction={handleMoveDraft}
+        isLoading={moveDraftIsPending}
+        actionBtnIcon={<DocumentTextIcon />}
+        actionBtnTitle="Move to draft"
+        actionBtnBg="text-white bg-primary-light hover:bg-primary-primary"
+      />
+      <ConfirmModal
+        title={` Are you sure you want to make copy of ${selectedProduct?.name_en} `}
+        modalIsOpen={duplicateModal}
+        onCloseModal={() => setDuplicateModal(false)}
+        onAction={handleDuplicate}
+        isLoading={duplicateIsPending}
+        actionBtnIcon={<DocumentCoppyIcon />}
+        actionBtnTitle="Copy to draft"
+        actionBtnBg="text-white bg-primary-light hover:bg-primary-primary"
+      />
     </section>
   );
 };

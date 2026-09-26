@@ -1,21 +1,24 @@
-import { useNavigate, useParams } from 'react-router';
-import { useEditBrand, useGetBrand } from '../../../services/query/brands/BrandQuery';
-import { useQueryClient } from '@tanstack/react-query';
-import type { CreateBrandInterface } from '../../../services/interface/BrandInterface';
-import PageTitle from '../../../components/pages/PageTitle';
-import BrandIcon from '../../../components/icons/BrandIcon';
-import { UndoIcon } from '../../../components/icons/UndoIcon';
-import MainCard from '../../../components/card/MainCard';
-import { Form, Formik } from 'formik';
-import { BrandValidationSchema } from '../../../services/schemas/ValidationSchema';
-import { LabeledInput } from '../../../components/formComponent/LabeledInput';
-import LabeledCategoryMultiSelectboxInput from '../../../components/formComponent/LabeledCategoryMultiSelectboxInput';
-import { UploadInput } from '../../../components/formComponent/UploadInput';
-import { EmojiNormalIcon } from '../../../components/icons/EmojiNormalIcon';
-import LabeledTextAreaInput from '../../../components/formComponent/LabeledTextAreaInput';
-import LabeledMultiSelectInput from '../../../components/formComponent/input/LabeledMultiSelectInput';
-import Btn from '../../../components/formComponent/btn/Btn';
-import AddSquareIcon from '../../../components/icons/AddSquareIcon';
+import { useNavigate, useParams } from "react-router";
+import {
+  useEditBrand,
+  useGetBrand,
+} from "../../../services/query/brands/BrandQuery";
+import { useQueryClient } from "@tanstack/react-query";
+import type { CreateBrandInterface } from "../../../services/interface/BrandInterface";
+import PageTitle from "../../../components/pages/PageTitle";
+import BrandIcon from "../../../components/icons/BrandIcon";
+import { UndoIcon } from "../../../components/icons/UndoIcon";
+import MainCard from "../../../components/card/MainCard";
+import { Form, Formik } from "formik";
+import { BrandValidationSchema } from "../../../services/schemas/ValidationSchema";
+import { LabeledInput } from "../../../components/formComponent/input/LabeledInput";
+import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
+import LabeledTextAreaInput from "../../../components/formComponent/input/LabeledTextAreaInput";
+import LabeledMultiSelectInput from "../../../components/formComponent/input/LabeledMultiSelectInput";
+import Btn from "../../../components/formComponent/btn/Btn";
+import AddSquareIcon from "../../../components/icons/AddSquareIcon";
+import LabeledCategoryMultiSelectboxInput from "../../../components/formComponent/input/LabeledCategoryMultiSelectboxInput";
+import { UploadInput } from "../../../components/formComponent/input/UploadInput";
 
 const EditBrand = () => {
   const { id } = useParams();
@@ -35,8 +38,8 @@ const EditBrand = () => {
         brandId,
         data: {
           ...data,
-          name_fa: data.name_en
-        }
+          name_fa: data.name_en,
+        },
       },
       {
         onSuccess: () => {
@@ -89,7 +92,11 @@ const EditBrand = () => {
                   name="name_en"
                   placeHolder="For Example: laptop"
                   isRequired={true}
-                  error={errors.name_en && touched.name_en ? errors.name_en : undefined}
+                  error={
+                    errors.name_en && touched.name_en
+                      ? errors.name_en
+                      : undefined
+                  }
                   titleCustomClass="min-w-[175px]"
                 />
                 <LabeledCategoryMultiSelectboxInput
@@ -196,7 +203,8 @@ const EditBrand = () => {
           </Formik>
         )}
       </MainCard>
-    </section>)
-}
+    </section>
+  );
+};
 
-export default EditBrand
+export default EditBrand;

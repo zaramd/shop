@@ -5,13 +5,13 @@ import { UndoIcon } from "../../../components/icons/UndoIcon";
 import { Formik, Form } from "formik";
 import { createColorValidationSchema } from "../../../services/schemas/ValidationSchema";
 import { useNavigate } from "react-router";
-import { LabeledInput } from "../../../components/formComponent/LabeledInput";
+import { LabeledInput } from "../../../components/formComponent/input/LabeledInput";
 import Btn from "../../../components/formComponent/btn/Btn";
-import { UploadInput } from "../../../components/formComponent/UploadInput";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
 import { useCreateColor } from "../../../services/query/colors/ColorsQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
+import { UploadInput } from "../../../components/formComponent/input/UploadInput";
 
 const CreateColors = () => {
   const { mutate, isPending } = useCreateColor();

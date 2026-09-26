@@ -1,14 +1,14 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { ArrowDownIcon } from "../icons/ArrowDownIcon";
-import { useCategoryData } from "../../services/query/data/DataQuery";
+import { useCategoryData } from "../../../services/query/data/DataQuery";
 import type {
   CategoryInterface,
   CategorySummaryInterface,
-} from "../../services/interface/CategoryInterface";
-import CategoryFilterItem from "../pages/filter/CategoryFilterItem";
+} from "../../../services/interface/CategoryInterface";
+import CategoryFilterItem from "../../pages/filter/CategoryFilterItem";
 import { useFormikContext } from "formik";
-import { filterCategories } from "../../helper/Index";
-import useClickOutside from "../../services/hooks/Index";
+import { filterCategories } from "../../../helper/Index";
+import useClickOutside from "../../../services/hooks/Index";
+import { ArrowDownIcon } from "../../icons/ArrowDownIcon";
 
 interface PropsInterface {
   title: string;
@@ -17,25 +17,26 @@ interface PropsInterface {
   isRequired?: boolean;
   error?: string;
   titleCustomClass?: string;
-  defaultCategory?: CategorySummaryInterface;
+  defaultCategories?: CategorySummaryInterface[];
 }
 
-const LabeledCategorySelectboxInput = ({
+const LabeledCategoryMultiSelectboxInput = ({
   title,
   name,
   placeHolder,
   isRequired = false,
   error,
-  defaultCategory,
+  defaultCategories,
   titleCustomClass,
 }: PropsInterface) => {
   const { setFieldValue } = useFormikContext();
   const { data } = useCategoryData();
   const categories: CategoryInterface[] | [] = data?.data ?? [];
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selectedCategory, setSelectedCategory] =
-    useState<CategorySummaryInterface | null>(defaultCategory ?? null);
-  const selectedCategoryId = selectedCategory?.id;
+  const [selectedCategories, setSelectedCategories] = useState<
+    CategorySummaryInterface[]
+  >(defaultCategories ?? []);
+  const selectedCategoryIds = selectedCategories.map((c) => c.id);
   const [search, setSearch] = useState<string>("");
   const filteredCategories = useMemo(
     () => filterCategories(categories, search),
@@ -49,10 +50,17 @@ const LabeledCategorySelectboxInput = ({
 
   useClickOutside(containerRef, handleClickOutside);
 
-  const toggleSelectCategory = (category: CategoryInterface) => {
-    const updated = selectedCategory?.id == category.id ? null : category;
-    setSelectedCategory(updated);
-    setFieldValue(name, updated?.id);
+  const toggleSelectCategory = (selectedCategory: CategoryInterface) => {
+    let updated = selectedCategories.some(
+      (selected) => selected.id === selectedCategory.id,
+    )
+      ? selectedCategories.filter((c) => c.id !== selectedCategory.id)
+      : [...selectedCategories, selectedCategory];
+    setSelectedCategories(updated);
+    setFieldValue(
+      name,
+      updated.map((c) => c.id),
+    );
   };
 
   const handleSearch = (value: string) => {
@@ -60,7 +68,7 @@ const LabeledCategorySelectboxInput = ({
   };
 
   return (
-    <div className="mb-2.5">
+    <div className="mb-0.5">
       <div className="flex gap-2.5">
         <div
           className={`bg-white border border-white text-primary-dark p-3.75 rounded-lg h-fit ${titleCustomClass}`}
@@ -88,11 +96,14 @@ const LabeledCategorySelectboxInput = ({
                   className="py-1"
                 />
                 <div className="flex gap-2.5">
-                  {selectedCategory && (
-                    <div className="border border-primary-dark rounded-lg p-1">
-                      {selectedCategory.name}
+                  {selectedCategories.map((category) => (
+                    <div
+                      className="border border-primary-dark rounded-lg p-1"
+                      key={category.id}
+                    >
+                      {category.name}
                     </div>
-                  )}
+                  ))}
                 </div>
               </div>
 
@@ -102,7 +113,7 @@ const LabeledCategorySelectboxInput = ({
                 </span>
               </button>
             </div>
-            <div 
+            <div
               className={`absolute z-10 border-x-2 bg-white left-0 w-full grid overflow-hidden transition-all ease-in-out duration-500 max-h-0 rounded-b-lg 
                ${isOpen ? "max-h-100! border-b-2 border-primary-dark!" : ""} ${!!error && " border-red!"}`}
             >
@@ -112,9 +123,7 @@ const LabeledCategorySelectboxInput = ({
                     <CategoryFilterItem
                       key={category.id}
                       category={category}
-                      selectedIds={
-                        selectedCategoryId ? [selectedCategoryId] : []
-                      }
+                      selectedIds={selectedCategoryIds}
                       onToggle={(SelectedCategory) =>
                         toggleSelectCategory(SelectedCategory)
                       }
@@ -138,4 +147,4 @@ const LabeledCategorySelectboxInput = ({
   );
 };
 
-export default LabeledCategorySelectboxInput;
+export default LabeledCategoryMultiSelectboxInput;

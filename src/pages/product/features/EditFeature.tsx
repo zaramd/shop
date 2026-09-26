@@ -1,18 +1,21 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { useNavigate, useParams } from 'react-router';
-import { useEditFeature, useGetFeature } from '../../../services/query/features/FeaturesQuery';
-import type { CreateFeatureInterface } from '../../../services/interface/FeatureInterface';
-import PageTitle from '../../../components/pages/PageTitle';
-import GhostIcon from '../../../components/icons/GhostIcon';
-import { UndoIcon } from '../../../components/icons/UndoIcon';
-import MainCard from '../../../components/card/MainCard';
-import { Form, Formik } from 'formik';
-import { createFeatureValidationSchema } from '../../../services/schemas/ValidationSchema';
-import { LabeledInput } from '../../../components/formComponent/LabeledInput';
-import { UploadInput } from '../../../components/formComponent/UploadInput';
-import { EmojiNormalIcon } from '../../../components/icons/EmojiNormalIcon';
-import Btn from '../../../components/formComponent/btn/Btn';
-import AddSquareIcon from '../../../components/icons/AddSquareIcon';
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate, useParams } from "react-router";
+import {
+  useEditFeature,
+  useGetFeature,
+} from "../../../services/query/features/FeaturesQuery";
+import type { CreateFeatureInterface } from "../../../services/interface/FeatureInterface";
+import PageTitle from "../../../components/pages/PageTitle";
+import GhostIcon from "../../../components/icons/GhostIcon";
+import { UndoIcon } from "../../../components/icons/UndoIcon";
+import MainCard from "../../../components/card/MainCard";
+import { Form, Formik } from "formik";
+import { createFeatureValidationSchema } from "../../../services/schemas/ValidationSchema";
+import { LabeledInput } from "../../../components/formComponent/input/LabeledInput";
+import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
+import Btn from "../../../components/formComponent/btn/Btn";
+import AddSquareIcon from "../../../components/icons/AddSquareIcon";
+import { UploadInput } from "../../../components/formComponent/input/UploadInput";
 
 const EditFeature = () => {
   const { id } = useParams<{ id: string }>();
@@ -72,11 +75,7 @@ const EditFeature = () => {
                   name="name"
                   placeHolder="For Example: red"
                   isRequired={true}
-                  error={
-                    errors.name && touched.name
-                      ? errors.name
-                      : undefined
-                  }
+                  error={errors.name && touched.name ? errors.name : undefined}
                 />
                 <UploadInput
                   defaultFile={featureImg}
@@ -101,7 +100,7 @@ const EditFeature = () => {
         )}
       </MainCard>
     </section>
-  )
-}
+  );
+};
 
-export default EditFeature
+export default EditFeature;

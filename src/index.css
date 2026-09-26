@@ -15,12 +15,14 @@
   --color-gray-90: #e0e3e3;
   --color-gray-95: #eff1f1;
   --color-gray-60: #8e9191;
+  --color-gray-40: #5c5f5f;
   --color-primary-dark: #003e43;
   --color-primary-light: #4fb3bf;
   --color-primary-primary: #00838f;
   --color-main-secondary: #2f6165;
   --color-surface: #bbdee1;
   --color-surface-inside: #dbeef6;
+  --color-surface-hover: #c0e2f0;
   --color-black-80: #545456;
   --color-text-black: #222427;
   --color-border-gray: #e8ecec;

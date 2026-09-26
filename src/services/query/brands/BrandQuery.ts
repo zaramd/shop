@@ -32,7 +32,7 @@ export const useEditBrand = () => {
         mutationFn: EditBrandApi,
     });
 };
-export const useDeleteColor = () => {
+export const useDeleteBrand = () => {
     return useMutation({
         mutationFn: DeleteBrandApi,
     });

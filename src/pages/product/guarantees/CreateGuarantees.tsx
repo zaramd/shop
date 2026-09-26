@@ -8,7 +8,7 @@ import { UndoIcon } from "../../../components/icons/UndoIcon";
 import MainCard from "../../../components/card/MainCard";
 import { Form, Formik } from "formik";
 import { CreateGuaranateeValidationSchema } from "../../../services/schemas/ValidationSchema";
-import { LabeledInput } from "../../../components/formComponent/LabeledInput";
+import { LabeledInput } from "../../../components/formComponent/input/LabeledInput";
 import Btn from "../../../components/formComponent/btn/Btn";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
 

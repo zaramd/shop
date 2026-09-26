@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Field, useFormikContext } from "formik";
-import type { FileInterface } from "../../services/interface/Interfaces";
-import { SelectMediaModal } from "../pages/media/SelectMediaModal";
+import type { FileInterface } from "../../../services/interface/Interfaces";
+import { SelectMediaModal } from "../../pages/media/SelectMediaModal";
 
 interface PropsInterface {
   name: string;
@@ -31,7 +31,7 @@ export const UploadInput = ({
   };
 
   return (
-    <div className="flex gap-10 mb-2.5">
+    <div className="flex gap-10 mb-0.5">
       <Field name={name} type="text" className="hidden" />
 
       <div>

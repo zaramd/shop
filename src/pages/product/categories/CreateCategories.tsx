@@ -5,19 +5,19 @@ import MainCard from "../../../components/card/MainCard";
 import { Form, Formik } from "formik";
 import type { CreateCategoryInterface } from "../../../services/interface/CategoryInterface";
 import { CategoryValidationSchema } from "../../../services/schemas/ValidationSchema";
-import { LabeledInput } from "../../../components/formComponent/LabeledInput";
-import { UploadInput } from "../../../components/formComponent/UploadInput";
+import { LabeledInput } from "../../../components/formComponent/input/LabeledInput";
 import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
 import GalleryAddIcon from "../../../components/icons/GalleryAddIcon";
 import Btn from "../../../components/formComponent/btn/Btn";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
 import LabeledToggleSwitchInput from "../../../components/formComponent/input/LabeledToggleSwitchInput";
-import LabeledTextAreaInput from "../../../components/formComponent/LabeledTextAreaInput";
+import LabeledTextAreaInput from "../../../components/formComponent/input/LabeledTextAreaInput";
 import LabeledMultiSelectInput from "../../../components/formComponent/input/LabeledMultiSelectInput";
-import LabeledCategorySelectboxInput from "../../../components/formComponent/LabeledCategorySelectboxInput";
 import { useCreateCategory } from "../../../services/query/categories/CategoriesQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
+import LabeledCategorySelectboxInput from "../../../components/formComponent/input/LabeledCategorySelectboxInput";
+import { UploadInput } from "../../../components/formComponent/input/UploadInput";
 
 const CreateCategories = () => {
   const { mutate, isPending } = useCreateCategory();

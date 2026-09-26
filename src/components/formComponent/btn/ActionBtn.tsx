@@ -2,7 +2,7 @@ import React from "react";
 import SpinIcon from "../../icons/SpinIcon";
 
 interface propsInterface {
-  isDark: boolean;
+  isDark?: boolean;
   icon?: React.ReactNode;
   title: string;
   onclick?: () => void;

@@ -1,3 +1,4 @@
+import type { AttributeSummaryInterface } from "./AttributeInterface";
 import type { BrandInterface } from "./BrandInterface";
 import type { CategoryInterface } from "./CategoryInterface";
 import type {
@@ -63,7 +64,67 @@ export interface ResponseProductsDataInterface extends BaseResponseDataInterface
   data: ProductInterface[];
 }
 
-export interface ProductItemInterface{
-  id:number;
-  product:ProductInterface;
+export interface ProductItemInterface {
+  id: number;
+  product: ProductInterface;
 }
+
+export type CreateProductSteps = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+
+interface CreateProductBasicsInterface {
+  isCompleted: boolean;
+}
+export interface CreateProductStepCategoryInterface extends CreateProductBasicsInterface {
+  category_ids: number[];
+}
+export interface CreateProductStepBasicInformationInterface extends CreateProductBasicsInterface {
+  name_fa: string;
+  name_en: string;
+  slug: string;
+  brand_id: number;
+  summary: string;
+  review: string;
+}
+export interface CreateProductStepAttributesInterface extends CreateProductBasicsInterface {
+  attributes: AddedAttributesInterface[];
+}
+
+export interface AttributeInterface {
+  id: number;
+  priority: number;
+  is_default: boolean;
+  is_main: boolean;
+  value: string;
+  summary_fa: string;
+  summary_en: string;
+  content: string;
+  option_ids: number[] | [];
+}
+export interface TextAttributeInterface {
+  value: string;
+  summary_fa: string;
+  summary_en: string;
+  content: string;
+  is_default: boolean;
+}
+export interface BooleanAttributeInterface {
+  value: string;
+}
+export interface SingleOptionAttributeInterface {
+  value: string;
+  content: string;
+  is_default: boolean;
+}
+export interface MultipleOptionsAttributeInterface {
+  option_ids: number[] | [];
+}
+export interface AddedAttributesInterface extends AttributeSummaryInterface {
+  values: AttributeInterface;
+}
+
+export interface CreateProductStepGeneralAttributesInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepColorInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepStockInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepDescriptionInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepSidebarInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepSettingInterface extends CreateProductBasicsInterface {}

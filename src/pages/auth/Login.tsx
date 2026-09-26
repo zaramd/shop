@@ -1,9 +1,9 @@
 import LoginIcon from "../../components/icons/LoginIcon";
-import LoginInput from "../../components/formComponent/LoginInput";
+import LoginInput from "../../components/formComponent/input/LoginInput";
 import Btn from "../../components/formComponent/btn/Btn";
 import ArrowRightIcon from "../../components/icons/ArrowRightIcon";
 import { useState } from "react";
-import ModalLayout from "../../components/layouts/modal/ModalLayout";
+import ModalLayout from "../../components/modal/ModalLayout";
 import { useLogin } from "../../services/query/auth/Auth";
 import { useNavigate } from "react-router";
 import { Formik, Form } from "formik";
@@ -100,9 +100,13 @@ const Login = () => {
               It's already done, no problem, leave your number and they'll
               coordinate it for you.
             </span>
-            <LoginInput type="number" placeHolder="Enter your mobile number." />
+            <LoginInput
+              name=""
+              type="number"
+              placeHolder="Enter your mobile number."
+            />
 
-            <Btn title="Confirm number" />
+            <Btn title="Confirm number" isLoading={false} />
           </div>
         </div>
       </ModalLayout>

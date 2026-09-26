@@ -1,61 +1,53 @@
-import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import {
-    persistReducer,
-    persistStore,
-    FLUSH,
-    REHYDRATE,
-    PAUSE,
-    PERSIST,
-    PURGE,
-    REGISTER,
-} from 'redux-persist'
+  persistReducer,
+  persistStore,
+  FLUSH,
+  REHYDRATE,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+} from "redux-persist";
 import UserReducer from "./user/UserSlice";
+import ProductReducer from "./product/ProductSlice";
 
 const storage = {
-    getItem: (key: string) => {
-        return Promise.resolve(localStorage.getItem(key));
-    },
+  getItem: (key: string) => {
+    return Promise.resolve(localStorage.getItem(key));
+  },
 
-    setItem: (key: string, value: string) => {
-        localStorage.setItem(key, value);
-        return Promise.resolve();
-    },
+  setItem: (key: string, value: string) => {
+    localStorage.setItem(key, value);
+    return Promise.resolve();
+  },
 
-    removeItem: (key: string) => {
-        localStorage.removeItem(key);
-        return Promise.resolve();
-    },
+  removeItem: (key: string) => {
+    localStorage.removeItem(key);
+    return Promise.resolve();
+  },
 };
 
 const rootReducer = combineReducers({
-    user: UserReducer,
+  user: UserReducer,
+  product: ProductReducer,
 });
 
 const persistConfig = {
-    key: 'root',
-    storage,
-}
+  key: "root",
+  storage,
+};
 
-const persistedReducer = persistReducer(
-    persistConfig,
-    rootReducer
-);
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 const Store = configureStore({
-    reducer: persistedReducer,
-    middleware: (getDefaultMiddleware) =>
-        getDefaultMiddleware({
-            serializableCheck: {
-                ignoredActions: [
-                    FLUSH,
-                    REHYDRATE,
-                    PAUSE,
-                    PERSIST,
-                    PURGE,
-                    REGISTER,
-                ],
-            },
-        }),
+  reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+      },
+    }),
 });
 
 const persistor = persistStore(Store);
@@ -63,13 +55,6 @@ const persistor = persistStore(Store);
 type RootState = ReturnType<typeof Store.getState>;
 type AppDispatch = typeof Store.dispatch;
 
-export {
-    Store,
-    persistor
-}
+export { Store, persistor };
 
-export type {
-    RootState,
-    AppDispatch
-};
-
+export type { RootState, AppDispatch };

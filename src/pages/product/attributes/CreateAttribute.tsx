@@ -4,13 +4,11 @@ import ReceiptItemIcon from "../../../components/icons/ReceiptItemIcon";
 import { UndoIcon } from "../../../components/icons/UndoIcon";
 import PageTitle from "../../../components/pages/PageTitle";
 import { AttributeValidationSchema } from "../../../services/schemas/ValidationSchema";
-import { LabeledInput } from "../../../components/formComponent/LabeledInput";
-import { UploadInput } from "../../../components/formComponent/UploadInput";
+import { LabeledInput } from "../../../components/formComponent/input/LabeledInput";
 import { EmojiNormalIcon } from "../../../components/icons/EmojiNormalIcon";
 import Btn from "../../../components/formComponent/btn/Btn";
 import AddSquareIcon from "../../../components/icons/AddSquareIcon";
-import LabeledCategoryMultiSelectboxInput from "../../../components/formComponent/LabeledCategoryMultiSelectboxInput";
-import LabledRadioInput from "../../../components/formComponent/LabledRadioInput";
+import LabeledRadioInput from "../../../components/formComponent/input/LabeledRadioInput";
 import type {
   AttributeType,
   CreateAttributeInterface,
@@ -19,6 +17,8 @@ import TypesCard from "../../../components/pages/attribute/TypesCard";
 import { useCreateAttribute } from "../../../services/query/attributes/AttributesQuery";
 import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
+import LabeledCategoryMultiSelectboxInput from "../../../components/formComponent/input/LabeledCategoryMultiSelectboxInput";
+import { UploadInput } from "../../../components/formComponent/input/UploadInput";
 
 const CreateAttribute = () => {
   const { mutate, isPending } = useCreateAttribute();
@@ -109,7 +109,7 @@ const CreateAttribute = () => {
                   errors.icon_id && touched.icon_id ? errors.icon_id : undefined
                 }
               />
-              <LabledRadioInput
+              <LabeledRadioInput
                 title="Select data type"
                 name="type"
                 isRequired={true}
