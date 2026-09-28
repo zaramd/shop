@@ -4,7 +4,7 @@ import StepsComponent from "./StepsComponent";
 import type { RootState } from "../../../services/store";
 import BasicInformationForm from "./basicInformationForm/BasicInformationForm";
 import GeneralAttributeForm from "./generalAttributeForm/GeneralAttributeForm";
-import ColorForm from "./ColorForm";
+import ColorForm from "./colorForm/ColorForm";
 import StockForm from "./StockForm";
 import DescriptionForm from "./DescriptionForm";
 import SidebarForm from "./SidebarForm";

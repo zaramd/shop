@@ -1,8 +1,10 @@
 import type { AttributeSummaryInterface } from "./AttributeInterface";
 import type { BrandInterface } from "./BrandInterface";
 import type { CategoryInterface } from "./CategoryInterface";
+import type { ColorSummaryInterface } from "./ColorInterface";
 import type {
   BaseResponseDataInterface,
+  FileInterface,
   GetBasePropsInterface,
 } from "./Interfaces";
 
@@ -125,7 +127,17 @@ export interface AddedAttributesInterface extends AttributeSummaryInterface {
 export interface CreateProductStepGeneralAttributesInterface extends CreateProductBasicsInterface {
   feature_ids: number[];
 }
-export interface CreateProductStepColorInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepColorInterface extends CreateProductBasicsInterface {
+  items: ColorItemInterface[];
+  gallery_ids: number[];
+}
+export interface ColorItemInterface {
+  color: ColorSummaryInterface;
+  color_id: number;
+  is_main: boolean;
+  main_id: number;
+  main: FileInterface;
+}
 export interface CreateProductStepStockInterface extends CreateProductBasicsInterface {}
 export interface CreateProductStepDescriptionInterface extends CreateProductBasicsInterface {}
 export interface CreateProductStepSidebarInterface extends CreateProductBasicsInterface {}

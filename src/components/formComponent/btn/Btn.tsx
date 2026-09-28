@@ -3,11 +3,11 @@ import SpinIcon from "../../icons/SpinIcon";
 
 const Btn = ({
   title,
-  isLoading,
+  isLoading = false,
   icon,
 }: {
   title: string;
-  isLoading: boolean;
+  isLoading?: boolean;
   icon?: ReactNode;
 }) => {
   return (

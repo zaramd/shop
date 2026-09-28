@@ -158,3 +158,13 @@ export const CreateProductStepFeaturesValidationSchema = Yup.object().shape({
     .min(1, "General Attribute is required")
     .required("General Attribute is required"),
 });
+export const CreateProductStepColorsValidationSchema = Yup.object().shape({
+  items: Yup.array()
+    .of(
+      Yup.object().shape({
+        color_id: Yup.number().required("color is required"),
+        main_id: Yup.number().required("color image is required"),
+      }),
+    )
+    .min(1, "color is required"),
+});
