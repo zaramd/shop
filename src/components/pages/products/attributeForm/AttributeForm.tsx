@@ -16,11 +16,11 @@ import { useAddAttributeModal } from "../../../../services/context/product/AddAt
 const AttributeForm = () => {
   const dispatch = useDispatch();
   const productState = useSelector((state: RootState) => state.product);
-  const currrentStep = productState.currentStep;
+  const currentStep = productState.currentStep;
   const { addedAttributes } = useAddAttributeModal();
 
   const goLastStep = () => {
-    dispatch(saveCurrentStep(currrentStep - 1));
+    dispatch(saveCurrentStep(currentStep - 1));
   };
   const handleSubmit = () => {
     dispatch(
@@ -32,7 +32,7 @@ const AttributeForm = () => {
         },
       }),
     );
-    dispatch(saveCurrentStep(currrentStep + 1));
+    dispatch(saveCurrentStep(currentStep + 1));
   };
 
   return (

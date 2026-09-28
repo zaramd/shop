@@ -18,3 +18,7 @@ export const GetFeatureDataApi = async () => {
   const response = await authApi.get(`${prefix}/features`);
   return response.data.data;
 };
+export const GetColorDataApi = async () => {
+  const response = await authApi.get(`${prefix}/colors`);
+  return response.data.data;
+};

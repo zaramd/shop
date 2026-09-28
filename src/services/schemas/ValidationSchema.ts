@@ -152,3 +152,19 @@ export const CreateMultipleOptionAttributeValidationSchema = Yup.object().shape(
       .required("please select item"),
   },
 );
+export const CreateProductStepFeaturesValidationSchema = Yup.object().shape({
+  feature_ids: Yup.array()
+    .of(Yup.number().required("General Attribute is required"))
+    .min(1, "General Attribute is required")
+    .required("General Attribute is required"),
+});
+export const CreateProductStepColorsValidationSchema = Yup.object().shape({
+  items: Yup.array()
+    .of(
+      Yup.object().shape({
+        color_id: Yup.number().required("color is required"),
+        main_id: Yup.number().required("color image is required"),
+      }),
+    )
+    .min(1, "color is required"),
+});

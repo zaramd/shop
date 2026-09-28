@@ -5,6 +5,7 @@ import { useLatestComments } from "../../../services/query/dashboard/DashboardQu
 import { CommentModal } from "../../modal/CommentModal";
 import { useState } from "react";
 import type { CommentInterface } from "../../../services/interface/Interfaces";
+import Loading from "../Loading";
 
 const LastComments = () => {
   const { data, isLoading } = useLatestComments();
@@ -30,7 +31,7 @@ const LastComments = () => {
       </div>
       <div className="grid gap-4 max-h-106.5 overflow-y-scroll hide-scrollbar">
         {isLoading ? (
-          <div>Loading...</div>
+          <Loading />
         ) : (
           comments.map((comment) => (
             <LastCommentsCard

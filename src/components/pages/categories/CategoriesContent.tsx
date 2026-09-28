@@ -14,6 +14,7 @@ import CheckBox from "../../formComponent/input/CheckBox";
 import CategoriesCards from "../../../components/pages/categories/CategoriesCards";
 import { useCategoryDelete } from "../../../services/context/CategoryDeleteContext";
 import SearchInputWithBtn from "../../formComponent/input/SearchInputWithBtn";
+import Loading from "../Loading";
 
 const CategoriesContent = () => {
   const { openBlukDeleteModal } = useCategoryDelete();
@@ -131,13 +132,7 @@ const CategoriesContent = () => {
         </div>
         <div className="inner-shadow-bottom">
           <div className="flex flex-col items-start gap-2.5 h-[calc(86vh-230px)] overflow-y-scroll hide-scrollbar">
-            {isLoading && (
-              <div className="grid items-center justify-center w-full h-full">
-                <span className="font-medium text-sm leading-5.25 p-10 bg-surface-inside rounded-lg text-gray-80">
-                  Loading.....
-                </span>
-              </div>
-            )}
+            {isLoading && <Loading />}
 
             {!categories.length && !isLoading ? (
               <div className="grid items-center justify-center w-full h-full">

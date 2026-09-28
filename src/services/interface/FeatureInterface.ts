@@ -1,11 +1,17 @@
-import type { BaseResponseDataInterface, FileInterface, GetBasePropsInterface } from "./Interfaces";
-
+import type {
+  BaseResponseDataInterface,
+  FileInterface,
+  GetBasePropsInterface,
+} from "./Interfaces";
 
 export interface FeatureSummaryInterface {
   id: number;
   name: string;
+  media: {
+    icon: FileInterface;
+  };
 }
-export interface GetFeaturesPropsInterface extends GetBasePropsInterface { }
+export interface GetFeaturesPropsInterface extends GetBasePropsInterface {}
 export interface FeatureInterface {
   id: number;
   name: string;

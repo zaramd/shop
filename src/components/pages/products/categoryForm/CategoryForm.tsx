@@ -14,7 +14,7 @@ import type { RootState } from "../../../../services/store";
 const CategoryForm = () => {
   const dispatch = useDispatch();
   const productState = useSelector((state: RootState) => state.product);
-  const currrentStep = productState.currentStep;
+  const currentStep = productState.currentStep;
   const defaultCategoryIds =
     productState.productPageValues[1]?.category_ids ?? [];
 
@@ -28,7 +28,7 @@ const CategoryForm = () => {
         },
       }),
     );
-    dispatch(saveCurrentStep(currrentStep + 1));
+    dispatch(saveCurrentStep(currentStep + 1));
   };
 
   return (
