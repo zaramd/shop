@@ -5,12 +5,14 @@ import {
   GetCategoryDataApi,
   GetColorDataApi,
   GetFeatureDataApi,
+  GetGuaranteeDataApi,
 } from "../../api/data/DataApi";
 import type { DataCategoriesInterface } from "../../interface/DataInterface";
 import type { BrandSummaryInterface } from "../../interface/BrandInterface";
 import type { AttributeSummaryInterface } from "../../interface/AttributeInterface";
 import type { FeatureSummaryInterface } from "../../interface/FeatureInterface";
 import type { ColorSummaryInterface } from "../../interface/ColorInterface";
+import type { GuaranteeSummaryInterface } from "../../interface/GuaranteeInterface";
 
 export const useCategoryData = () => {
   return useQuery<DataCategoriesInterface>({
@@ -40,5 +42,11 @@ export const useColorData = () => {
   return useQuery<ColorSummaryInterface[] | []>({
     queryKey: ["dataColor"],
     queryFn: GetColorDataApi,
+  });
+};
+export const useGuaranteeData = () => {
+  return useQuery<GuaranteeSummaryInterface[] | []>({
+    queryKey: ["dataGuarantee"],
+    queryFn: GetGuaranteeDataApi,
   });
 };

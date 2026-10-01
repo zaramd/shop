@@ -22,3 +22,7 @@ export const GetColorDataApi = async () => {
   const response = await authApi.get(`${prefix}/colors`);
   return response.data.data;
 };
+export const GetGuaranteeDataApi = async () => {
+  const response = await authApi.get(`${prefix}/guarantees`);
+  return response.data.data;
+};

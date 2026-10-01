@@ -168,3 +168,18 @@ export const CreateProductStepColorsValidationSchema = Yup.object().shape({
     )
     .min(1, "color is required"),
 });
+export const CreateProductStepStockValidationSchema = Yup.object().shape({
+  items: Yup.array()
+    .of(
+      Yup.object().shape({
+        guarantee_id: Yup.number().min(1).required("guarantee is required"),
+        base_price: Yup.number().required("Final cost is required."),
+        price: Yup.number().required("price is required."),
+        discount_type: Yup.mixed<DiscountType>().oneOf(["AMOUNT", "PERCENT"]),
+        discount_amount: Yup.number(),
+        stock: Yup.number().min(1).required("stock is required"),
+        max_qty: Yup.number().min(1),
+      }),
+    )
+    .min(1, "color is required"),
+});

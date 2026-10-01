@@ -7,6 +7,7 @@ import type {
   FileInterface,
   GetBasePropsInterface,
 } from "./Interfaces";
+import type { DiscountType } from "./SaleTagInterface";
 
 export interface GetProductsPropsInterface extends GetBasePropsInterface {
   category_ids?: number[];
@@ -137,8 +138,17 @@ export interface ColorItemInterface {
   is_main: boolean;
   main_id: number;
   main: FileInterface;
+  guarantee_id: number;
+  base_price: number;
+  price:number;
+  discount_type: DiscountType;
+  discount_amount: number;
+  stock: number;
+  max_qty: number;
 }
-export interface CreateProductStepStockInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepStockInterface extends CreateProductBasicsInterface {
+  items: ColorItemInterface[];
+}
 export interface CreateProductStepDescriptionInterface extends CreateProductBasicsInterface {}
 export interface CreateProductStepSidebarInterface extends CreateProductBasicsInterface {}
 export interface CreateProductStepSettingInterface extends CreateProductBasicsInterface {}
