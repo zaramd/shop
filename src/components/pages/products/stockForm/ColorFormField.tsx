@@ -178,6 +178,7 @@ const ColorFormField = ({
               updateField("guarantee_id", e.target.value);
             }}
           >
+            <option value="">choose guarantee</option>
             {guaranteesIsLoading && <option>Loading...</option>}
             {guarantees.map((guarantee) => (
               <option key={guarantee.id} value={guarantee.id}>

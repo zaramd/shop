@@ -23,10 +23,13 @@ const StockForm = () => {
   const currentStep = productState.currentStep;
   const colorItems = productState.productPageValues[colorStep]?.items ?? [];
   const defaultValues = productState.productPageValues[stockStep];
-  const savedColorItems =
-    defaultValues?.items.filter((item) =>
-      colorItems.some((colorItem) => colorItem.color_id === item.color_id),
-    ) ?? colorItems;
+  const savedColorItems = colorItems.map((colorItem) => {
+    const savedItem = defaultValues?.items.filter(
+      (v) => v.color_id === colorItem.color_id,
+    );
+    if (savedItem?.length) return savedItem[0];
+    return colorItem;
+  });
   const [selectedColorId, setSelectedColorId] = useState<number>(
     colorItems[0]?.color_id,
   );
