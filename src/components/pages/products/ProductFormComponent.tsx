@@ -6,7 +6,7 @@ import BasicInformationForm from "./basicInformationForm/BasicInformationForm";
 import GeneralAttributeForm from "./generalAttributeForm/GeneralAttributeForm";
 import ColorForm from "./colorForm/ColorForm";
 import StockForm from "./stockForm/StockForm";
-import DescriptionForm from "./DescriptionForm";
+import DescriptionForm from "./descriptionForm/DescriptionForm";
 import SidebarForm from "./SidebarForm";
 import SettingForm from "./SettingForm";
 import CategoryForm from "./categoryForm/CategoryForm";

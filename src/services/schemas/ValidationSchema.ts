@@ -119,7 +119,6 @@ export const CreateProductStepBasicInformationValidationSchema =
       .moreThan(0, "brand is required")
       .required("brand is required"),
     summary: Yup.string().required("summary is required"),
-    review: Yup.string().required("review is required"),
   });
 export const CreateProductStepAttributesValidationSchema = Yup.object().shape({
   attributes: Yup.array()
@@ -182,4 +181,8 @@ export const CreateProductStepStockValidationSchema = Yup.object().shape({
       }),
     )
     .min(1, "color is required"),
+});
+export const CreateProductStepReviewValidationSchema = Yup.object().shape({
+    review: Yup.string().required("review is required"),
+
 });

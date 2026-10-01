@@ -86,7 +86,6 @@ export interface CreateProductStepBasicInformationInterface extends CreateProduc
   slug: string;
   brand_id: number;
   summary: string;
-  review: string;
 }
 export interface CreateProductStepAttributesInterface extends CreateProductBasicsInterface {
   attributes: AddedAttributesInterface[];
@@ -149,6 +148,8 @@ export interface ColorItemInterface {
 export interface CreateProductStepStockInterface extends CreateProductBasicsInterface {
   items: ColorItemInterface[];
 }
-export interface CreateProductStepDescriptionInterface extends CreateProductBasicsInterface {}
+export interface CreateProductStepDescriptionInterface extends CreateProductBasicsInterface {
+    review: string;
+}
 export interface CreateProductStepSidebarInterface extends CreateProductBasicsInterface {}
 export interface CreateProductStepSettingInterface extends CreateProductBasicsInterface {}
