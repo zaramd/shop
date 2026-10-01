@@ -5,7 +5,7 @@ import type { RootState } from "../../../services/store";
 import BasicInformationForm from "./basicInformationForm/BasicInformationForm";
 import GeneralAttributeForm from "./generalAttributeForm/GeneralAttributeForm";
 import ColorForm from "./colorForm/ColorForm";
-import StockForm from "./StockForm";
+import StockForm from "./stockForm/StockForm";
 import DescriptionForm from "./DescriptionForm";
 import SidebarForm from "./SidebarForm";
 import SettingForm from "./SettingForm";

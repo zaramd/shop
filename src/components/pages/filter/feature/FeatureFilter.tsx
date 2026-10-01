@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import type { FeatureSummaryInterface } from "../../../../services/interface/FeatureInterface";
 import { useFeatureData } from "../../../../services/query/data/DataQuery";
-import SearchInput from "../../../formComponent/SearchInput";
 import FeatureFilterItem from "./FeatureFilterItem";
+import SearchInput from "../../../formComponent/input/SearchInput";
 
 interface PropsInterface {
   selectedIds: number[];

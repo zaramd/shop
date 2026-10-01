@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useBrandData } from "../../../../services/query/data/DataQuery";
-import SearchInput from "../../../formComponent/SearchInput";
 import type { BrandSummaryInterface } from "../../../../services/interface/BrandInterface";
 import BrandFilterItem from "./BrandFilterItem";
+import SearchInput from "../../../formComponent/input/SearchInput";
 
 interface PropsInterface {
   selectedIds: number[];

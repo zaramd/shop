@@ -5,7 +5,6 @@ import DocumentTextIcon from "../../components/icons/DocumentTextIcon";
 import ActionBtn from "../../components/formComponent/btn/ActionBtn";
 import MainCard from "../../components/card/MainCard";
 import DeleteBtn from "../../components/formComponent/btn/DeleteBtn";
-import SearchInputWithBtn from "../../components/formComponent/SearchInputWithBtn";
 import TableLayout from "../../components/layouts/table/TableLayout";
 import TableRowLayout from "../../components/layouts/table/TableRowLayout";
 import { useQueryClient } from "@tanstack/react-query";
@@ -34,6 +33,7 @@ import DeleteConfirmModal from "../../components/modal/DeleteConfirmModal";
 import ConfirmModal from "../../components/modal/ConfirmModal";
 import DocumentForwardIcon from "../../components/icons/DocumentForwardIcon";
 import DocumentCoppyIcon from "../../components/icons/DocumentCoppyIcon";
+import SearchInputWithBtn from "../../components/formComponent/input/SearchInputWithBtn";
 
 const Products = () => {
   const queryClient = useQueryClient();

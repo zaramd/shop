@@ -108,7 +108,7 @@ const FeatureFormInput = ({ error }: PropsInterface) => {
       />
       <div className="grid grid-cols-2">
         {/* General Attribute Part*/}
-        <div className="flex flex-col gap-5 pr-5 border-r-2 border-gray-80 h-[62vh] overflow-y-scroll hide-scrollbar">
+        <div className="flex flex-col gap-5 pr-5 border-r-2 border-gray-80 h-[58vh] overflow-y-scroll hide-scrollbar">
           {isLoading && (
             <div className="text-center pt-10 font-medium text-sm leading-5.25 text-text-black">
               loading...
@@ -153,7 +153,7 @@ const FeatureFormInput = ({ error }: PropsInterface) => {
                 items={selectedFeatures.map((f) => f.id)}
                 strategy={verticalListSortingStrategy}
               >
-                <div className="flex flex-col gap-5 pl-5 h-[62vh] overflow-y-scroll hide-scrollbar">
+                <div className="flex flex-col gap-5 pl-5 h-[58vh] overflow-y-scroll hide-scrollbar">
                   {selectedFeatures.map((feature) => {
                     return (
                       <SelectedFeatureCard
