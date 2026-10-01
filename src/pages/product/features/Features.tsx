@@ -8,13 +8,13 @@ import GhostIcon from '../../../components/icons/GhostIcon';
 import AddSquareIcon from '../../../components/icons/AddSquareIcon';
 import MainCard from '../../../components/card/MainCard';
 import DeleteBtn from '../../../components/formComponent/btn/DeleteBtn';
-import SearchInputWithBtn from '../../../components/formComponent/SearchInputWithBtn';
 import TableLayout from '../../../components/layouts/table/TableLayout';
 import TableRowLayout from '../../../components/layouts/table/TableRowLayout';
 import EditIconBtn from '../../../components/formComponent/btn/EditIconBtn';
 import DeleteIconBtn from '../../../components/formComponent/btn/DeleteIconBtn';
 import Pagination from '../../../components/pages/Pagination';
 import DeleteConfirmModal from '../../../components/modal/DeleteConfirmModal';
+import SearchInputWithBtn from '../../../components/formComponent/input/SearchInputWithBtn';
 
 const Features = () => {
   const queryClient = useQueryClient();

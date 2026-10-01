@@ -55,7 +55,6 @@ const BasicInformationForm = () => {
           slug: productBasicInformation?.slug ?? "",
           brand_id: productBasicInformation?.brand_id ?? 0,
           summary: productBasicInformation?.summary ?? "",
-          review: productBasicInformation?.review ?? "",
         }}
         validationSchema={CreateProductStepBasicInformationValidationSchema}
         onSubmit={(values) => handleSubmit(values)}
@@ -93,16 +92,6 @@ const BasicInformationForm = () => {
               isRequired={true}
               error={
                 errors.summary && touched.summary ? errors.summary : undefined
-              }
-              titleCustomClass="min-w-[175px]!"
-            />
-            <LabeledTextAreaInput
-              title="review"
-              name="review"
-              placeHolder="For Example: laptop"
-              isRequired={true}
-              error={
-                errors.review && touched.review ? errors.review : undefined
               }
               titleCustomClass="min-w-[175px]!"
             />
