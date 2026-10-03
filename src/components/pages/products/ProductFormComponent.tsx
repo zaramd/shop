@@ -7,7 +7,7 @@ import GeneralAttributeForm from "./generalAttributeForm/GeneralAttributeForm";
 import ColorForm from "./colorForm/ColorForm";
 import StockForm from "./stockForm/StockForm";
 import DescriptionForm from "./descriptionForm/DescriptionForm";
-import SidebarForm from "./SidebarForm";
+import SidebarForm from "./sidebarForm/SidebarForm";
 import SettingForm from "./SettingForm";
 import CategoryForm from "./categoryForm/CategoryForm";
 import AttributeProvider from "./attributeForm/AttributeProvider";

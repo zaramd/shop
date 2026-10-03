@@ -1,4 +1,5 @@
 import type { AttributeSummaryInterface } from "./AttributeInterface";
+import type { BlogSummaryInterface } from "./BlogInterface";
 import type { BrandInterface } from "./BrandInterface";
 import type { CategoryInterface } from "./CategoryInterface";
 import type { ColorSummaryInterface } from "./ColorInterface";
@@ -139,7 +140,7 @@ export interface ColorItemInterface {
   main: FileInterface;
   guarantee_id: number;
   base_price: number;
-  price:number;
+  price: number;
   discount_type: DiscountType;
   discount_amount: number;
   stock: number;
@@ -149,7 +150,32 @@ export interface CreateProductStepStockInterface extends CreateProductBasicsInte
   items: ColorItemInterface[];
 }
 export interface CreateProductStepDescriptionInterface extends CreateProductBasicsInterface {
-    review: string;
+  review: string;
 }
-export interface CreateProductStepSidebarInterface extends CreateProductBasicsInterface {}
+export type SidebarType = "VIDEO" | "BLOG";
+export type SidebarStatus = "ACTIVE" | "INACTIVE";
+export type SidebarSource = "INSOURCE" | "OUTSOURCE";
+export interface CreateProductStepSidebarInterface extends CreateProductBasicsInterface {
+  sidebars: (
+    | Partial<InsourceSidebarInterface>
+    | Partial<OutsourceSidebarInterface>
+  )[];
+}
+export interface InsourceSidebarInterface {
+  item: Partial<BlogSummaryInterface> | Partial<FileInterface>;
+  type: SidebarType;
+  status: SidebarStatus;
+  priority: number;
+  source: SidebarSource;
+}
+export interface OutsourceSidebarInterface {
+  title: string;
+  summary: string;
+  link: string;
+  poster_id: number;
+  type: SidebarType;
+  status: SidebarStatus;
+  priority: number;
+  source: SidebarSource;
+}
 export interface CreateProductStepSettingInterface extends CreateProductBasicsInterface {}

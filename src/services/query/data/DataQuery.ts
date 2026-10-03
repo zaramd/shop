@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import {
   GetAttributeDataApi,
+  GetBlogDataApi,
   GetBrandDataApi,
   GetCategoryDataApi,
   GetColorDataApi,
@@ -13,6 +14,7 @@ import type { AttributeSummaryInterface } from "../../interface/AttributeInterfa
 import type { FeatureSummaryInterface } from "../../interface/FeatureInterface";
 import type { ColorSummaryInterface } from "../../interface/ColorInterface";
 import type { GuaranteeSummaryInterface } from "../../interface/GuaranteeInterface";
+import type { BlogSummaryInterface } from "../../interface/BlogInterface";
 
 export const useCategoryData = () => {
   return useQuery<DataCategoriesInterface>({
@@ -48,5 +50,11 @@ export const useGuaranteeData = () => {
   return useQuery<GuaranteeSummaryInterface[] | []>({
     queryKey: ["dataGuarantee"],
     queryFn: GetGuaranteeDataApi,
+  });
+};
+export const useBlogData = () => {
+  return useQuery<BlogSummaryInterface[] | []>({
+    queryKey: ["dataBlog"],
+    queryFn: GetBlogDataApi,
   });
 };

@@ -5,6 +5,11 @@ import type {
   DiscountType,
   SaleTagManageProductsStatus,
 } from "../interface/SaleTagInterface";
+import {
+  type SidebarType,
+  type SidebarStatus,
+  type SidebarSource,
+} from "../interface/ProductInterface";
 
 export const loginValidationSchema = Yup.object().shape({
   mobile: Yup.string().required("Mobile number is required"),
@@ -183,6 +188,21 @@ export const CreateProductStepStockValidationSchema = Yup.object().shape({
     .min(1, "color is required"),
 });
 export const CreateProductStepReviewValidationSchema = Yup.object().shape({
-    review: Yup.string().required("review is required"),
+  review: Yup.string().required("review is required"),
+});
 
+export const CreateProductStepSidebarValidationSchema = Yup.object().shape({
+  sidebares: Yup.array().of(
+    Yup.object().shape({
+      id: Yup.number(),
+      type: Yup.mixed<SidebarType>().oneOf(["VIDEO", "BLOG"]),
+      status: Yup.mixed<SidebarStatus>().oneOf(["ACTIVE", "INACTIVE"]),
+      source: Yup.mixed<SidebarSource>().oneOf(["INSOURCE", "OUTSOURCE"]),
+      priority: Yup.number(),
+      title: Yup.string().required("title is required"),
+      summary: Yup.string().required("summary is required"),
+      link: Yup.string().required("link is required"),
+      post_id: Yup.number().min(1).required("post is required"),
+    }),
+  ),
 });
