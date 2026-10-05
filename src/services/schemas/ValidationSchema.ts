@@ -206,3 +206,39 @@ export const CreateProductStepSidebarValidationSchema = Yup.object().shape({
     }),
   ),
 });
+export const CreateProductStepSidebarOutsourceValidationSchema =
+  Yup.object().shape({
+    type: Yup.mixed<SidebarType>().oneOf(["VIDEO", "BLOG"]),
+    title: Yup.string().required("title is required"),
+    summary: Yup.string().required("summary is required"),
+    link: Yup.string().url("Enter a valid Link").required("link is required"),
+    poster_id: Yup.number()
+      .min(1, "cover Image is required")
+      .required("post is required"),
+  });
+
+export const CreateProductStepSidebarAddVideoValidationSchema =
+  Yup.object().shape({
+    source: Yup.mixed<SidebarSource>()
+      .oneOf(["INSOURCE", "OUTSOURCE"])
+      .required(),
+    file: Yup.object()
+      .nullable()
+      .when("source", {
+        is: "INSOURCE",
+        then: (schema) => schema.required(),
+      }),
+    title: Yup.string().required("title is required"),
+    link: Yup.string()
+      .nullable()
+      .when("source", {
+        is: "OUTSOURCE",
+        then: (schema) => schema.required(),
+      }),
+    poster_id: Yup.string()
+      .nullable()
+      .when("source", {
+        is: "OUTSOURCE",
+        then: (schema) => schema.required(),
+      }),
+  });

@@ -4,27 +4,28 @@ import { useBlogData } from "../../../../services/query/data/DataQuery";
 import { type BlogSummaryInterface } from "../../../../services/interface/BlogInterface";
 import ActionBtn from "../../../formComponent/btn/ActionBtn";
 import GrayActionBtn from "../../../formComponent/btn/GrayActionBtn";
-import { useField } from "formik";
-import type {
-  InsourceSidebarInterface,
-  OutsourceSidebarInterface,
-} from "../../../../services/interface/ProductInterface";
-interface PropsInterface {
-  onCloseModal: () => void;
-}
-const AddInsourceArticle = ({ onCloseModal }: PropsInterface) => {
-  const [field, , helpers] =
-    useField<
-      (Partial<InsourceSidebarInterface> | Partial<OutsourceSidebarInterface>)[]
-    >("sidebars");
-  const sidebars = field.value;
-  const { data } = useBlogData();
+import { useAddSidebarModal } from "../../../../services/context/product/AddSidebarModalContext";
+import CloseIcon from "../../../icons/CloseIcon";
+import type { InsourceSidebarInterface } from "../../../../services/interface/ProductInterface";
+import SpinIcon from "../../../icons/SpinIcon";
+
+const AddInsourceArticle = () => {
+  const {
+    addInsourceBlog,
+    closeAddArticleModal,
+    selectedSidebar,
+    sidebarItems,
+    editSelectedSidebar,
+  } = useAddSidebarModal();
+  const { data, isLoading } = useBlogData();
   const blogs = data ?? [];
   const [filteredBlogs, setFilteredBlogs] = useState<
     BlogSummaryInterface[] | []
   >([]);
   const [selectedBlog, setSelectedBlog] =
-    useState<BlogSummaryInterface | null>();
+    useState<InsourceSidebarInterface | null>(
+      selectedSidebar as InsourceSidebarInterface | null,
+    );
 
   const handleSearch = (data: string) => {
     if (!data) setFilteredBlogs([]);
@@ -35,31 +36,29 @@ const AddInsourceArticle = ({ onCloseModal }: PropsInterface) => {
         ),
       );
   };
-
+  const handleSelectBlog = (blog: BlogSummaryInterface) => {
+    const priority = (sidebarItems.length + 1) * 100;
+    setSelectedBlog({
+      id: Date.now(),
+      title: blog.name,
+      file: blog.media.main,
+      link: blog.slug,
+      type: "BLOG",
+      status: "ACTIVE",
+      priority,
+      source: "INSOURCE",
+    });
+  };
   const addBlog = () => {
     if (!selectedBlog) return;
-    const priority = (sidebars.length + 1) * 100;
-    const updated = sidebars.filter((sidebar) => {
-      if (sidebar.type === "VIDEO" || sidebar.source === "OUTSOURCE") {
-        return true;
-      }
-      if (sidebar.type == "BLOG" && "item" in sidebar) {
-        return sidebar.item?.id !== selectedBlog.id;
-      }
-      return true;
-    });
-
-    helpers.setValue([
-      ...updated,
-      {
-        item: selectedBlog,
-        type: "BLOG",
-        status: "ACTIVE",
-        priority,
-        source: "INSOURCE",
-      },
-    ]);
-    onCloseModal();
+    if (selectedSidebar) {
+      editSelectedSidebar(selectedBlog);
+    } else {
+      addInsourceBlog(selectedBlog);
+    }
+  };
+  const removeSelectedBlog = () => {
+    setSelectedBlog(null);
   };
 
   return (
@@ -67,28 +66,44 @@ const AddInsourceArticle = ({ onCloseModal }: PropsInterface) => {
       <h3 className="font-normal text-sm leading-5.25 text-left text-primary-primary ">
         You can select only one article.
       </h3>
-      <SearchInput
-        placeholderTitle="search blogs"
-        customClass="bg-surface-inside! w-full"
-        setSearchValue={(data) => handleSearch(data)}
-      />
+      {isLoading ? (
+        <div className="text-gray-80">
+          <SpinIcon />
+        </div>
+      ) : (
+        <SearchInput
+          placeholderTitle="search blogs"
+          customClass="bg-surface-inside! w-full"
+          setSearchValue={(data) => handleSearch(data)}
+        />
+      )}
+
       <div className="h-120 flex flex-col content-start gap-2.5 overflow-y-scroll hide-scrollbar">
-        {filteredBlogs.map((blog) => {
-          const isSelected = blog.id === selectedBlog?.id;
-          return (
-            <button
-              type="button"
-              key={blog.id}
-              className={`w-full py-2.5 px-3.75 rounded-lg transition-all hover:bg-gray-80 disabled:cursor-not-allowed! 
-            ${isSelected ? "bg-primary-light text-white hover:bg-primary-primary" : "bg-gray-95 text-text-black"}`}
-              onClick={() => setSelectedBlog(blog)}
-            >
-              <span className="font-normal text-sm leading-5.25">
-                {blog.name}
-              </span>
+        {!selectedBlog &&
+          filteredBlogs.map((blog) => {
+            return (
+              <button
+                type="button"
+                key={blog.id}
+                className="w-full py-2.5 px-3.75 rounded-lg transition-all hover:bg-gray-80 disabled:cursor-not-allowed!  bg-gray-95 text-text-black"
+                onClick={() => handleSelectBlog(blog)}
+              >
+                <span className="font-normal text-sm leading-5.25">
+                  {blog.name}
+                </span>
+              </button>
+            );
+          })}
+        {selectedBlog && (
+          <div className="flex items-center justify-start gap-2.5 bg-gray-80 py-1.25 px-2.5 rounded-sm">
+            <button onClick={() => removeSelectedBlog()}>
+              <CloseIcon />
             </button>
-          );
-        })}
+            <span className="font-medium text-sm leading-[140%] text-text-black">
+              {selectedBlog.title}
+            </span>
+          </div>
+        )}
       </div>
       <div className="flex items-center justify-end gap-5">
         <ActionBtn
@@ -96,7 +111,7 @@ const AddInsourceArticle = ({ onCloseModal }: PropsInterface) => {
           disabled={!selectedBlog}
           onclick={() => addBlog()}
         />
-        <GrayActionBtn title="cancel" onclick={onCloseModal} />
+        <GrayActionBtn title="cancel" onclick={closeAddArticleModal} />
       </div>
     </div>
   );

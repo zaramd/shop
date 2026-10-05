@@ -1,5 +1,5 @@
+import type { UniqueIdentifier } from "@dnd-kit/core";
 import type { AttributeSummaryInterface } from "./AttributeInterface";
-import type { BlogSummaryInterface } from "./BlogInterface";
 import type { BrandInterface } from "./BrandInterface";
 import type { CategoryInterface } from "./CategoryInterface";
 import type { ColorSummaryInterface } from "./ColorInterface";
@@ -156,26 +156,28 @@ export type SidebarType = "VIDEO" | "BLOG";
 export type SidebarStatus = "ACTIVE" | "INACTIVE";
 export type SidebarSource = "INSOURCE" | "OUTSOURCE";
 export interface CreateProductStepSidebarInterface extends CreateProductBasicsInterface {
-  sidebars: (
-    | Partial<InsourceSidebarInterface>
-    | Partial<OutsourceSidebarInterface>
-  )[];
+  sidebars: (InsourceSidebarInterface | OutsourceSidebarInterface)[];
 }
 export interface InsourceSidebarInterface {
-  item: Partial<BlogSummaryInterface> | Partial<FileInterface>;
+  id: UniqueIdentifier;
+  title: string;
+  file: FileInterface | null;
+  link: string;
   type: SidebarType;
   status: SidebarStatus;
   priority: number;
   source: SidebarSource;
 }
 export interface OutsourceSidebarInterface {
+  id: UniqueIdentifier;
   title: string;
-  summary: string;
-  link: string;
-  poster_id: number;
+  summary: string | null;
+  link: string | null;
+  poster_id: number | null;
   type: SidebarType;
   status: SidebarStatus;
   priority: number;
   source: SidebarSource;
+  poster: FileInterface | null;
 }
 export interface CreateProductStepSettingInterface extends CreateProductBasicsInterface {}

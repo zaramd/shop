@@ -2,30 +2,59 @@ import { useState } from "react";
 import type {
   InsourceSidebarInterface,
   OutsourceSidebarInterface,
+  SidebarStatus,
 } from "../../../../services/interface/ProductInterface";
 import MenuIcon from "../../../icons/MenuIcon";
 import { ArrowDownIcon } from "../../../icons/ArrowDownIcon";
 import ActionBtn from "../../../formComponent/btn/ActionBtn";
 import { EditIcon } from "../../../icons/EditIcon";
+import OutsourceItem from "./OutsourceItem";
+import InsourceItem from "./InsourceItem";
+import { useAddSidebarModal } from "../../../../services/context/product/AddSidebarModalContext";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 
 interface PropsInterface {
-  sidebar:
-    | Partial<InsourceSidebarInterface>
-    | Partial<OutsourceSidebarInterface>;
+  sidebar: InsourceSidebarInterface | OutsourceSidebarInterface;
+  index: number;
 }
 const SidebarItem = ({ sidebar }: PropsInterface) => {
-  const [isMore, setIsMore] = useState<boolean>(false);
-  const handleIsChecked = (value: boolean) => {
-    console.log(value);
+  const { attributes, listeners, setNodeRef, transform, transition } =
+    useSortable({ id: sidebar.id });
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
   };
+  const [isMore, setIsMore] = useState<boolean>(false);
+  const { openEditModal, handleStatus } = useAddSidebarModal();
+
+  const handleIsChecked = (value: boolean) => {
+    const status: SidebarStatus = value ? "ACTIVE" : "INACTIVE";
+    handleStatus(sidebar.id, status);
+  };
+
   return (
-    <div className="grid rounded-lg overflow-hidden">
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="grid rounded-lg overflow-hidden"
+    >
       {/* Header  */}
       <div className="flex items-center justify-between p-5 bg-white">
-        <MenuIcon />
+        {/* Reorder part  */}
+        <button
+          {...attributes}
+          {...listeners}
+          className="cursor-grab text-text-black"
+          type="button"
+        >
+          <MenuIcon />
+        </button>
         {/* active and type  */}
         <div className="flex items-center justify-center gap-2.5">
-          {sidebar.type == "BLOG" ? "Blog" : "Video"}
+          <span className="font-medium text-md leading-6 text-text-black">
+            {sidebar.type == "BLOG" ? "Blog" : "Video"}
+          </span>
           <label className="flex items-center gap-2 cursor-pointer">
             <div className="relative">
               <input
@@ -39,27 +68,27 @@ const SidebarItem = ({ sidebar }: PropsInterface) => {
             </div>
           </label>
         </div>
-        <button onClick={() => setIsMore((prev) => !prev)}>
+        <button type="button" onClick={() => setIsMore((prev) => !prev)}>
           <span>
             <ArrowDownIcon rotate={`${isMore ? "180deg" : "0deg"}`} />
           </span>
         </button>
-        {/* {sidebar.type == "BLOG" && <BlogItem blog={sidebar} />} */}
       </div>
       <div
-        className={`bg-surface-1 overflow-hidden transition-all ${isMore ? "max-h-[160px]" : "max-h-0"}`}
+        className={`bg-surface-1 overflow-hidden transition-all ${isMore ? "max-h-40" : "max-h-0"}`}
       >
         <div className="flex items-center justify-between p-5">
-          <img src="" />
-          <div className="grid gap-2.5">
-            <span className="font-medium text-md leading-6 text-text-black">
-              Title:
-            </span>
-            <span className="font-medium text-md leading-6 text-text-black">
-              Link:
-            </span>
-          </div>
-          <ActionBtn title="edit" icon={<EditIcon />} />
+          {sidebar.source == "INSOURCE" && (
+            <InsourceItem sidebar={sidebar as InsourceSidebarInterface} />
+          )}
+          {sidebar.source == "OUTSOURCE" && (
+            <OutsourceItem sidebar={sidebar as OutsourceSidebarInterface} />
+          )}
+          <ActionBtn
+            title="edit"
+            icon={<EditIcon />}
+            onclick={() => openEditModal(sidebar)}
+          />
         </div>
       </div>
     </div>

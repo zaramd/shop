@@ -3,29 +3,30 @@ import RadioInput from "../../../formComponent/input/RadioInput";
 import ModalLayout from "../../../modal/ModalLayout";
 import AddInsourceArticle from "./AddInsourceArticle";
 import AddOutsourceArticle from "./AddOutsourceArticle";
+import { useAddSidebarModal } from "../../../../services/context/product/AddSidebarModalContext";
 
-interface PropsInterface {
-  modalIsOpen: boolean;
-  onCloseModal: () => void;
-}
-type ArticleType = "insource" | "outsource";
-const AddArticleModal = ({ modalIsOpen, onCloseModal }: PropsInterface) => {
+type ArticleType = "INSOURCE" | "OUTSOURCE";
+const AddArticleModal = () => {
+  const { showAddArticleModal, closeAddArticleModal, selectedSidebar } =
+    useAddSidebarModal();
   const radioData: { value: ArticleType; title: string }[] = [
     {
-      value: "insource",
+      value: "INSOURCE",
       title: "Selected articles from the site",
     },
     {
-      value: "outsource",
+      value: "OUTSOURCE",
       title: "Select from external link",
     },
   ];
-  const [articleType, setArticleType] = useState<string>("insource");
+  const [articleType, setArticleType] = useState<string>(
+    selectedSidebar?.source ?? "INSOURCE",
+  );
 
   return (
     <ModalLayout
-      isOpen={modalIsOpen}
-      onClose={onCloseModal}
+      isOpen={showAddArticleModal}
+      onClose={closeAddArticleModal}
       title="Add Article"
       bg="bg-white"
     >
@@ -36,12 +37,8 @@ const AddArticleModal = ({ modalIsOpen, onCloseModal }: PropsInterface) => {
           handleOnChange={(data) => setArticleType(data)}
           defaultValue={articleType}
         />
-        {articleType == "insource" && (
-          <AddInsourceArticle onCloseModal={onCloseModal} />
-        )}
-        {articleType == "outsource" && (
-          <AddOutsourceArticle onCloseModal={onCloseModal} />
-        )}
+        {articleType == "INSOURCE" && <AddInsourceArticle />}
+        {articleType == "OUTSOURCE" && <AddOutsourceArticle />}
       </div>
     </ModalLayout>
   );
