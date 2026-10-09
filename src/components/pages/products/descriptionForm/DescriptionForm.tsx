@@ -1,5 +1,4 @@
 import { Form, Formik } from "formik";
-import TextEditor from "../../../formComponent/textEditor/TextEditor";
 import type { CreateProductStepDescriptionInterface } from "../../../../services/interface/ProductInterface";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../../../../services/store";
@@ -11,6 +10,7 @@ import {
 import ArrowSquareLeftIcon from "../../../icons/ArrowSquareLeftIcon";
 import Btn from "../../../formComponent/btn/Btn";
 import ArrowSquareRightIcon from "../../../icons/ArrowSquareRightIcon";
+import DiscriptionFormFields from "./DiscriptionFormFields";
 
 const DescriptionForm = () => {
   const descriptionStep = 7;
@@ -51,7 +51,7 @@ const DescriptionForm = () => {
       >
         {() => (
           <Form className="flex flex-col gap-5 w-full flex-1">
-            <TextEditor name="review" />
+            <DiscriptionFormFields />
             <div className="flex justify-between mt-auto">
               <button
                 onClick={() => goLastStep()}

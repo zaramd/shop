@@ -14,7 +14,7 @@ import MultipleOptionListField from "./MultipleOptionListField";
 interface PropsInterface {
   onSubmit: (data: MultipleOptionsAttributeInterface) => void;
   attribute: AttributeSummaryInterface;
-  defaultValue?: AddedAttributesInterface;
+  defaultValue?: AddedAttributesInterface | null;
 }
 const AddMultipleOptionAttribute = ({
   onSubmit,

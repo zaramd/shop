@@ -1,6 +1,13 @@
-import { useField } from "formik";
-import type { ColorItemInterface } from "../../../../services/interface/ProductInterface";
+import { useField, useFormikContext } from "formik";
+import type {
+  ColorItemInterface,
+  CreateProductStepStockInterface,
+} from "../../../../services/interface/ProductInterface";
 import type { GuaranteeSummaryInterface } from "../../../../services/interface/GuaranteeInterface";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "../../../../services/store";
+import { useEffect } from "react";
+import { setProductPageValues } from "../../../../services/store/product/ProductSlice";
 
 interface PropsInterface {
   selectedColorId?: number;
@@ -18,7 +25,6 @@ const ColorFormField = ({
     (list) => list.color_id === selectedColorId,
   );
   const colorItem = colorLists[index] ?? {};
-
   const itemError = Array.isArray(meta.error)
     ? (meta.error[index] as
         | Partial<Record<keyof ColorItemInterface, string>>
@@ -27,6 +33,24 @@ const ColorFormField = ({
   const itemTouched = Array.isArray(meta.touched)
     ? meta.touched[index]
     : undefined;
+  const dispatch = useDispatch();
+  const productState = useSelector((state: RootState) => state.product);
+  const saveThisStep = productState.saveThisStep;
+  const { values } = useFormikContext<CreateProductStepStockInterface>();
+
+  useEffect(() => {
+    if (saveThisStep) {
+      dispatch(
+        setProductPageValues({
+          step: 6,
+          productPageValues: {
+            items: values.items ?? [],
+            isCompleted: values.isCompleted ?? false,
+          },
+        }),
+      );
+    }
+  }, [saveThisStep]);
 
   if (!selectedColorId) return null;
 

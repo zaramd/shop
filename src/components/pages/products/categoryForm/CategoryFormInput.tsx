@@ -1,17 +1,22 @@
 import { useFormikContext } from "formik";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { CategoryInterface } from "../../../../services/interface/CategoryInterface";
 import { useCategoryData } from "../../../../services/query/data/DataQuery";
 import { filterCategories } from "../../../../helper/Index";
 import CategoryItem from "./CategoryItem";
 import SearchInput from "../../../formComponent/input/SearchInput";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "../../../../services/store";
+import { setProductPageValues } from "../../../../services/store/product/ProductSlice";
+import type { CreateProductStepCategoryInterface } from "../../../../services/interface/ProductInterface";
 
 interface PropsInterface {
   error?: string;
   defaultValue: number[];
 }
 const CategoryFormInput = ({ defaultValue, error }: PropsInterface) => {
-  const { setFieldValue } = useFormikContext();
+  const { values, setFieldValue } =
+    useFormikContext<CreateProductStepCategoryInterface>();
   const { data, isLoading } = useCategoryData();
   const categories: CategoryInterface[] | [] = data?.data ?? [];
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>(
@@ -22,7 +27,23 @@ const CategoryFormInput = ({ defaultValue, error }: PropsInterface) => {
     () => filterCategories(categories, search),
     [categories, search],
   );
+  const dispatch = useDispatch();
+  const productState = useSelector((state: RootState) => state.product);
+  const saveThisStep = productState.saveThisStep;
 
+  useEffect(() => {
+    if (saveThisStep) {
+      dispatch(
+        setProductPageValues({
+          step: 1,
+          productPageValues: {
+            category_ids: values.category_ids ?? [],
+            isCompleted: values.isCompleted ?? false,
+          },
+        }),
+      );
+    }
+  }, [saveThisStep]);
   const toggleSelectCategory = (selectedCategory: CategoryInterface) => {
     let updated = selectedCategoryIds.includes(selectedCategory.id)
       ? selectedCategoryIds.filter((c) => c !== selectedCategory.id)

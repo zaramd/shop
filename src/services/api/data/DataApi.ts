@@ -30,3 +30,7 @@ export const GetBlogDataApi = async () => {
   const response = await authApi.get(`${prefix}/blogs`);
   return response.data.data;
 };
+export const GetProductDataApi = async () => {
+  const response = await authApi.get(`${prefix}/products`);
+  return response.data.data;
+};

@@ -9,6 +9,9 @@ import {
   type SidebarType,
   type SidebarStatus,
   type SidebarSource,
+  type ProductRelatedType,
+  type ProductShippingType,
+  type ProductStatuses,
 } from "../interface/ProductInterface";
 
 export const loginValidationSchema = Yup.object().shape({
@@ -145,7 +148,7 @@ export const CreateBooleanAttributeValidationSchema = Yup.object().shape({
   value: Yup.string().required("please select one item"),
 });
 export const CreateSingleOptionAttributeValidationSchema = Yup.object().shape({
-  value: Yup.string().required("please select one item"),
+  option_ids: Yup.array().min(1, "please select one item"),
   content: Yup.string().required("Text is required"),
 });
 export const CreateMultipleOptionAttributeValidationSchema = Yup.object().shape(
@@ -242,3 +245,53 @@ export const CreateProductStepSidebarAddVideoValidationSchema =
         then: (schema) => schema.required(),
       }),
   });
+
+export const CreateProductStepSettingValidationSchema = Yup.object().shape({
+  product_related_type: Yup.mixed<ProductRelatedType>().oneOf([
+    "AUTO",
+    "MANUAL",
+    "SEMI_AUTO",
+  ]),
+  relative_ids: Yup.array(Yup.number()).when("product_related_type", {
+    is: (value: string) => value == "MANUAL" || value == "SEMI_AUTO",
+    then: (schema) => schema.min(1),
+  }),
+  relatable: Yup.boolean(),
+  blog_related_type: Yup.mixed<ProductRelatedType>().oneOf([
+    "AUTO",
+    "MANUAL",
+    "SEMI_AUTO",
+  ]),
+  blog_ids: Yup.array(Yup.number()).when("blog_related_type", {
+    is: (value: string) => value == "MANUAL" || value == "SEMI_AUTO",
+    then: (schema) => schema.min(1),
+  }),
+  blog_relatable: Yup.boolean(),
+  commentable: Yup.boolean(),
+  wishlistable: Yup.boolean(),
+  in_stock_notificationable: Yup.boolean(),
+  weight: Yup.number().required("Weight is required"),
+  shipping_type: Yup.mixed<ProductShippingType>().oneOf([
+    "MOTOR_DELIVERY",
+    "TRUCK_DELIVERY",
+  ]),
+  comment_api: Yup.string(),
+  point_amount: Yup.number().required("point amount is required"),
+  meta_title: Yup.string().required("meta title is required"),
+  meta_keywords: Yup.array()
+    .of(Yup.string().required("meta keywords is required"))
+    .min(1, "meta keywords is required")
+    .required("meta keywords is required"),
+  meta_description: Yup.string().required("meta descrioption is required"),
+  canonical: Yup.string().required("canonical is required"),
+  status: Yup.mixed<ProductStatuses>().oneOf([
+    "DISABLED",
+    "DRAFT",
+    "PUBLISHED",
+    "PUBLISHING",
+  ]),
+  publish_at: Yup.string().when("status", {
+    is: "PUBLISHING",
+    then: (schema) => schema.required("publishing time is required"),
+  }),
+});

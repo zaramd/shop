@@ -8,6 +8,7 @@ interface PropsInterface {
   error?: string;
   titleCustomClass?: string;
   bg?: string;
+  type?: string;
 }
 
 export const LabeledInput = ({
@@ -18,6 +19,7 @@ export const LabeledInput = ({
   error,
   titleCustomClass,
   bg = "bg-white",
+  type = "text",
 }: PropsInterface) => {
   return (
     <div className="mb-0.5">
@@ -33,7 +35,7 @@ export const LabeledInput = ({
         <div className="w-full">
           <Field
             name={name}
-            type="text"
+            type={type}
             className={`w-full border border-surface-inside rounded-lg p-3.75 text-md font-medium leading-5.25 placeholder-gray-80
                text-text-black hide-scrollbar transition-all ${bg} ${!!error && "!border-red"}`}
             placeholder={placeHolder}

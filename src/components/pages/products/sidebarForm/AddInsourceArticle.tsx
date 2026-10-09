@@ -40,6 +40,7 @@ const AddInsourceArticle = () => {
     const priority = (sidebarItems.length + 1) * 100;
     setSelectedBlog({
       id: Date.now(),
+      item_id:blog.id,
       title: blog.name,
       file: blog.media.main,
       link: blog.slug,

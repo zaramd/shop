@@ -15,7 +15,7 @@ import FlashIcon from "../../../icons/FlashIcon";
 interface PropsInterface {
   onSubmit: (data: BooleanAttributeInterface) => void;
   attribute: AttributeSummaryInterface;
-  defaultValue?: AddedAttributesInterface;
+  defaultValue?: AddedAttributesInterface | null;
 }
 const AddBooleanAttribute = ({
   onSubmit,
@@ -24,9 +24,9 @@ const AddBooleanAttribute = ({
 }: PropsInterface) => {
   const { closeAddAttributeModal } = useAddAttributeModal();
   const RadioData = [
-    { value: "it has", title: "It has" },
-    { value: "has not", title: "has not" },
-    { value: "not specified", title: "not specified" },
+    { value: "HAS", title: "It Has" },
+    { value: "DOES_NOT_HAVE", title: "Has Not" },
+    { value: "UNKNOWN", title: "Not Specified" },
   ];
 
   return (

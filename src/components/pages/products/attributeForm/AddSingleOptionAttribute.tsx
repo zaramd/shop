@@ -22,7 +22,7 @@ import { useState } from "react";
 interface PropsInterface {
   onSubmit: (data: SingleOptionAttributeInterface) => void;
   attribute: AttributeSummaryInterface;
-  defaultValue?: AddedAttributesInterface;
+  defaultValue?: AddedAttributesInterface | null;
 }
 const AddSingleOptionAttribute = ({
   onSubmit,
@@ -46,9 +46,9 @@ const AddSingleOptionAttribute = ({
   return (
     <Formik<SingleOptionAttributeInterface>
       initialValues={{
-        value: defaultValue?.values.value ?? "",
         content: defaultValue?.values.content ?? "",
         is_default: defaultValue?.values.is_default ?? false,
+        option_ids: defaultValue?.values.option_ids ?? [],
       }}
       validationSchema={CreateSingleOptionAttributeValidationSchema}
       onSubmit={(values) => onSubmit(values)}
@@ -63,7 +63,10 @@ const AddSingleOptionAttribute = ({
                   customClass="w-full"
                   setSearchValue={(value) => handleSearch(value)}
                 />
-                <SingleOptionListField options={filteredOptions} name="value" />
+                <SingleOptionListField
+                  options={filteredOptions}
+                  name="option_ids"
+                />
               </div>
             </MainCard>
             <MainCard>

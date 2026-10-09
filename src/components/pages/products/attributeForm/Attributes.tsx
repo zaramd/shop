@@ -18,6 +18,10 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import { useFormikContext } from "formik";
+import { type CreateProductStepAttributesInterface } from "../../../../services/interface/ProductInterface";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "../../../../services/store";
+import { setProductPageValues } from "../../../../services/store/product/ProductSlice";
 
 const Attributes = () => {
   const { openAddAttributeModal, reorderAddedAttribute, addedAttributes } =
@@ -29,15 +33,35 @@ const Attributes = () => {
     (attribute) => !attribute.values.is_main,
   );
   const sensors = useSensors(useSensor(PointerSensor));
-  const { setFieldValue } = useFormikContext();
+  const { setFieldValue, values } =
+    useFormikContext<CreateProductStepAttributesInterface>();
+  const dispatch = useDispatch();
+  const productState = useSelector((state: RootState) => state.product);
+  const saveThisStep = productState.saveThisStep;
+
+  useEffect(() => {
+    if (saveThisStep) {
+      dispatch(
+        setProductPageValues({
+          step: 3,
+          productPageValues: {
+            attributes: values.attributes ?? [],
+            isCompleted: values.isCompleted ?? false,
+          },
+        }),
+      );
+    }
+  }, [saveThisStep]);
 
   useEffect(() => {
     setFieldValue("attributes", addedAttributes);
   }, [addedAttributes]);
+
   const addMainAttribute = () => {
     if (mainAttributes.length >= 7) return;
     openAddAttributeModal(true);
   };
+
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
     if (!over || active.id === over.id) return;

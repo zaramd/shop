@@ -12,17 +12,16 @@ interface PropsInterface {
   error?: string;
   titleCustomClass?: string;
   isRequired: boolean;
-  defaultValue?: number;
 }
 
 const ChooseBrandInput = ({
   error,
   titleCustomClass,
   isRequired,
-  defaultValue,
 }: PropsInterface) => {
   const { setFieldValue, getFieldProps } = useFormikContext();
   const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
+  const defaultValue = getFieldProps("brand_id").value;
   const [isConfirmed, setIsConfirmed] = useState<boolean>(!!defaultValue);
   const { data, isLoading } = useBrandData();
   const brands = data ?? [];
@@ -35,9 +34,7 @@ const ChooseBrandInput = ({
   useEffect(() => {
     if (brands) {
       setFilteredBrands(brands);
-      setSelectedBrand(
-        brands.find((b) => b.id == getFieldProps("brand_id").value),
-      );
+      setSelectedBrand(brands.find((b) => b.id == defaultValue));
     }
   }, [brands]);
 

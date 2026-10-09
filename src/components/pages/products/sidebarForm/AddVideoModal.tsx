@@ -1,7 +1,5 @@
 import ModalLayout from "../../../modal/ModalLayout";
-import {
-  useAddSidebarModal,
-} from "../../../../services/context/product/AddSidebarModalContext";
+import { useAddSidebarModal } from "../../../../services/context/product/AddSidebarModalContext";
 import { Form, Formik } from "formik";
 import { CreateProductStepSidebarAddVideoValidationSchema } from "../../../../services/schemas/ValidationSchema";
 import {
@@ -31,6 +29,7 @@ const AddVideoModal = () => {
         data.source === "INSOURCE"
           ? {
               id: data.id,
+              item_id: data.file.id,
               priority: data.priority,
               source: data.source,
               title: data.title,
@@ -68,6 +67,7 @@ const AddVideoModal = () => {
             id: selectedVideo?.id ?? Date.now(),
             source: selectedVideo?.source ?? "OUTSOURCE",
             title: selectedVideo?.title ?? "",
+            item_id:0,
             link: selectedVideo?.link ?? "",
             type: "VIDEO",
             status: "ACTIVE",

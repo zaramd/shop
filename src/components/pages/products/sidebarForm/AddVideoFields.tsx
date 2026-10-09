@@ -78,7 +78,7 @@ const AddVideoFields = () => {
           )}
         </div>
       </div>
-      <div className="flex gap-10 mb-0.5">
+      <div className="flex gap-10 mb-0.5 items-center">
         <div>
           <button
             className={`relative flex gap-1.5 items-center justify-center px-4 py-3.75 
@@ -97,16 +97,15 @@ const AddVideoFields = () => {
           </button>
           <div className="min-h-6">
             <span className="text-red">
-              {!!errors.file && !!touched.file ? errors.file : undefined}
+              {!!errors.file && !!touched.file ? errors.file.id : undefined}
             </span>
           </div>
         </div>
 
         {!!values.file && (
-          <img
-            className="w-24.25 h-24.25 border-2 border-primary-dark rounded-lg"
-            src={values.file.file}
-          />
+          <span>
+            {values.file.name}.{values.file.extension}
+          </span>
         )}
       </div>
       {modalIsOpen && (

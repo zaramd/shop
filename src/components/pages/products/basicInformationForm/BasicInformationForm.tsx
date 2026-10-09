@@ -6,13 +6,11 @@ import { CreateProductStepBasicInformationValidationSchema } from "../../../../s
 import Btn from "../../../formComponent/btn/Btn";
 import ArrowSquareRightIcon from "../../../icons/ArrowSquareRightIcon";
 import ArrowSquareLeftIcon from "../../../icons/ArrowSquareLeftIcon";
-import { LabeledInput } from "../../../formComponent/input/LabeledInput";
 import {
   saveCurrentStep,
   setProductPageValues,
 } from "../../../../services/store/product/ProductSlice";
-import LabeledTextAreaInput from "../../../formComponent/input/LabeledTextAreaInput";
-import ChooseBrandInput from "./ChooseBrandInput";
+import BasicInformationFields from "./BasicInformationFields";
 
 const BasicInformationForm = () => {
   const dispatch = useDispatch();
@@ -59,42 +57,9 @@ const BasicInformationForm = () => {
         validationSchema={CreateProductStepBasicInformationValidationSchema}
         onSubmit={(values) => handleSubmit(values)}
       >
-        {({ errors, touched }) => (
+        {() => (
           <Form className="flex flex-col justify-start w-full flex-1">
-            <LabeledInput
-              title=" Name"
-              name="name_en"
-              placeHolder="For Example: ram"
-              isRequired={true}
-              error={
-                errors.name_en && touched.name_en ? errors.name_en : undefined
-              }
-              titleCustomClass="min-w-[175px]!"
-            />
-            <LabeledInput
-              title=" slug"
-              name="slug"
-              placeHolder="For Example: laptop"
-              isRequired={true}
-              error={errors.slug && touched.slug ? errors.slug : undefined}
-              titleCustomClass="min-w-[175px]!"
-            />
-            <ChooseBrandInput
-              error={errors.slug && touched.slug ? errors.slug : undefined}
-              isRequired={true}
-              titleCustomClass="min-w-[175px]!"
-              defaultValue={productBasicInformation?.brand_id}
-            />
-            <LabeledTextAreaInput
-              title="summary"
-              name="summary"
-              placeHolder="For Example: laptop"
-              isRequired={true}
-              error={
-                errors.summary && touched.summary ? errors.summary : undefined
-              }
-              titleCustomClass="min-w-[175px]!"
-            />
+            <BasicInformationFields />
             <div className="flex justify-between mt-auto">
               <button
                 onClick={() => goLastStep()}

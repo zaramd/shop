@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useFeatureData } from "../../../../services/query/data/DataQuery";
 import type { FeatureSummaryInterface } from "../../../../services/interface/FeatureInterface";
 import SearchInput from "../../../formComponent/input/SearchInput";
-import { useField } from "formik";
+import { useField, useFormikContext } from "formik";
 import SelectedFeatureCard from "./SelectedFeatureCard";
 import {
   closestCenter,
@@ -18,6 +18,10 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { AnimatePresence, motion } from "motion/react";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState } from "../../../../services/store";
+import { setProductPageValues } from "../../../../services/store/product/ProductSlice";
+import type { CreateProductStepGeneralAttributesInterface } from "../../../../services/interface/ProductInterface";
 
 interface PropsInterface {
   error?: string;
@@ -41,6 +45,24 @@ const FeatureFormInput = ({ error }: PropsInterface) => {
       })),
   );
   const sensors = useSensors(useSensor(PointerSensor));
+  const dispatch = useDispatch();
+  const productState = useSelector((state: RootState) => state.product);
+  const saveThisStep = productState.saveThisStep;
+  const { values } =
+    useFormikContext<CreateProductStepGeneralAttributesInterface>();
+  useEffect(() => {
+    if (saveThisStep) {
+      dispatch(
+        setProductPageValues({
+          step: 4,
+          productPageValues: {
+            feature_ids: values.feature_ids ?? [],
+            isCompleted: values.isCompleted ?? false,
+          },
+        }),
+      );
+    }
+  }, [saveThisStep]);
 
   useEffect(() => {
     setFilteredFeatures(features);

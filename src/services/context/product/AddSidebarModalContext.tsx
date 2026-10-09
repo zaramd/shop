@@ -140,6 +140,7 @@ export function AddSidebarModalProvider({ children }: { children: ReactNode }) {
         ? {
             id: data.id,
             priority: basePriority,
+            item_id: data.file.id,
             source: data.source,
             title: data.title,
             type: data.type,
