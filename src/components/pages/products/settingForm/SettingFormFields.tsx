@@ -15,7 +15,6 @@ const SettingFormFields = () => {
   const dispatch = useDispatch();
   const productState = useSelector((state: RootState) => state.product);
   const saveThisStep = productState.saveThisStep;
-
   useEffect(() => {
     if (saveThisStep) {
       dispatch(
