@@ -7,6 +7,8 @@ interface PropsInterface {
   isRequired?: boolean;
   error?: string;
   titleCustomClass?: string;
+  bg?: string;
+  type?: string;
 }
 
 export const LabeledInput = ({
@@ -15,13 +17,15 @@ export const LabeledInput = ({
   placeHolder,
   isRequired = false,
   error,
-  titleCustomClass
+  titleCustomClass,
+  bg = "bg-white",
+  type = "text",
 }: PropsInterface) => {
   return (
     <div className="mb-0.5">
       <div className="flex gap-2.5">
         <div
-          className={`bg-white border-surface-inside text-primary-dark p-3.75 rounded-lg h-fit text-left ${titleCustomClass}`}
+          className={`${bg} border-surface-inside text-primary-dark p-3.75 rounded-lg h-fit text-left ${titleCustomClass}`}
         >
           <span className="whitespace-nowrap font-medium text-md leading-5.25">
             {title}
@@ -31,8 +35,9 @@ export const LabeledInput = ({
         <div className="w-full">
           <Field
             name={name}
-            type="text"
-            className={`w-full border border-surface-inside bg-white rounded-lg p-3.75 text-md font-medium leading-5.25 placeholder-gray-80 text-text-black hide-scrollbar transition-all ${!!error && "!border-red"}`}
+            type={type}
+            className={`w-full border border-surface-inside rounded-lg p-3.75 text-md font-medium leading-5.25 placeholder-gray-80
+               text-text-black hide-scrollbar transition-all ${bg} ${!!error && "!border-red"}`}
             placeholder={placeHolder}
           />
           <div className="min-h-6 text-left">

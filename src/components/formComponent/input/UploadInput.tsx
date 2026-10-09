@@ -10,6 +10,7 @@ interface PropsInterface {
   btnIcon: ReactNode;
   error?: string;
   defaultFile?: FileInterface;
+  fileInputName?: string;
 }
 
 export const UploadInput = ({
@@ -19,6 +20,7 @@ export const UploadInput = ({
   btnIcon,
   error,
   defaultFile,
+  fileInputName,
 }: PropsInterface) => {
   const [media, setMedia] = useState<FileInterface | null>(defaultFile ?? null);
   const { setFieldValue } = useFormikContext();
@@ -27,13 +29,12 @@ export const UploadInput = ({
   const handleFileChange = async (file: FileInterface) => {
     setMedia(file);
     setFieldValue(name, file?.id);
+    if (fileInputName) setFieldValue(fileInputName, file);
     setModalIsOpen(false);
   };
 
   return (
     <div className="flex gap-10 mb-0.5">
-      <Field name={name} type="text" className="hidden" />
-
       <div>
         <button
           className={`relative flex flex-col gap-3 items-center justify-center px-4 py-5 border border-primary-primary bg-primary-primary text-white rounded-lg transition-all hover:bg-primary-dark disabled:cursor-not-allowed ${!!error && "border-red"}`}

@@ -10,7 +10,7 @@ import { Fragment } from "react";
 type ModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  title: string | null;
+  title?: string | null;
   children: React.ReactNode;
   bg?: string;
 };

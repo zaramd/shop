@@ -123,3 +123,5 @@ export interface GetBasePropsInterface {
 export interface BaseResponseDataInterface {
   meta: PaginationResponseInterface;
 }
+
+export type BackBooleanType = 0 | 1;

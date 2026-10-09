@@ -1,4 +1,7 @@
-import type { GetProductsPropsInterface } from "../../interface/ProductInterface";
+import type {
+  GetProductsPropsInterface,
+  ProductValueForBackInterface,
+} from "../../interface/ProductInterface";
 import { authApi } from "../config";
 
 const prefix = "products";
@@ -24,6 +27,11 @@ export const GetProductsApi = async ({
     },
   });
   return response.data;
+};
+
+export const CreateProductApi = async (data: ProductValueForBackInterface) => {
+  const response = await authApi.post(`${prefix}`, data);
+  return response;
 };
 
 export const DeleteProductApi = async (productId: number) => {

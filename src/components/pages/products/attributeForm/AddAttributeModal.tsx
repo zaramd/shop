@@ -21,7 +21,7 @@ interface PropsInterface {
   modalIsOpen: boolean;
   title: string;
   isMain: boolean;
-  defaultAttribute?: AddedAttributesInterface;
+  defaultAttribute?: AddedAttributesInterface | null;
 }
 
 const AddAttributeModal = ({

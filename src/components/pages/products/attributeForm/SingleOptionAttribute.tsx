@@ -16,7 +16,9 @@ const SingleOptionAttribute = ({ attribute }: PropsInterface) => {
         </span>
         <MainCard>
           <span className="font-normal text-sm leading-[98%] text-text-black">
-            {attribute.values.value}
+            {attribute.options
+              .filter((option) => option.id === attribute.values.option_ids[0])
+              .map((option) => option.name_en)}
           </span>
         </MainCard>
       </div>

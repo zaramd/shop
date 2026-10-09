@@ -1,5 +1,11 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { DeleteProductApi, GetProductsApi, moveDraftProductApi, moveDuplicateProductApi } from "../../api/products/ProductsApi";
+import {
+  CreateProductApi,
+  DeleteProductApi,
+  GetProductsApi,
+  moveDraftProductApi,
+  moveDuplicateProductApi,
+} from "../../api/products/ProductsApi";
 import type {
   GetProductsPropsInterface,
   ResponseProductsDataInterface,
@@ -39,6 +45,12 @@ export const useGetProducts = ({
   });
 };
 
+export const useCreateProduct = () => {
+  return useMutation({
+    mutationFn: CreateProductApi,
+  });
+};
+
 export const useDeleteProduct = () => {
   return useMutation({
     mutationFn: DeleteProductApi,
@@ -54,4 +66,3 @@ export const useDuplicateProduct = () => {
     mutationFn: moveDuplicateProductApi,
   });
 };
-

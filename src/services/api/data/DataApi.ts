@@ -26,3 +26,11 @@ export const GetGuaranteeDataApi = async () => {
   const response = await authApi.get(`${prefix}/guarantees`);
   return response.data.data;
 };
+export const GetBlogDataApi = async () => {
+  const response = await authApi.get(`${prefix}/blogs`);
+  return response.data.data;
+};
+export const GetProductDataApi = async () => {
+  const response = await authApi.get(`${prefix}/products`);
+  return response.data.data;
+};

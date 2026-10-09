@@ -34,7 +34,7 @@ export function AddAttributeModalProvider({
     AddedAttributesInterface[]
   >(defaultAttributes ?? []);
   const [selectedAttribute, setSelectedAttribute] =
-    useState<AddedAttributesInterface>();
+    useState<AddedAttributesInterface | null>();
 
   const openAddAttributeModal = (isMainAttribute: boolean) => {
     setIsMain(isMainAttribute);
@@ -42,6 +42,7 @@ export function AddAttributeModalProvider({
   };
   const closeAddAttributeModal = () => {
     setAddModal(false);
+    setSelectedAttribute(null);
   };
   const addAttributeToTable = (attribute: AddedAttributesInterface) => {
     const updated = addedAttributes.filter((att) => att.id !== attribute.id);

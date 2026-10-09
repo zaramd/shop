@@ -1,4 +1,5 @@
 import type { CategoryInterface } from "../services/interface/CategoryInterface";
+import type { BackBooleanType } from "../services/interface/Interfaces";
 
 export const CommentStatusPretiffier = (status: string) => {
   switch (status) {
@@ -40,3 +41,6 @@ export function filterCategories(
     return result;
   }, []);
 }
+
+export const boolToNumber = (value: boolean): BackBooleanType =>
+  value ? 1 : 0;

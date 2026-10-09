@@ -36,6 +36,7 @@ export const SelectMediaModal = ({
   const uploadInputRef = useRef<HTMLInputElement>(null);
   const folders = data?.folders ? data.folders : [];
   const files = data?.files ? data.files : [];
+  const VIDEO_EXTENSIONS = ["mp4", "webm", "ogg", "mov", "m4v"];
 
   const getFolder = (newFolderPath: string) => {
     setOldPathes((prevState) => [...prevState, path]);
@@ -130,15 +131,33 @@ export const SelectMediaModal = ({
                 </button>
               ))}
             {!isLoading &&
-              files.map((file, index) => (
-                <button
-                  key={index}
-                  className="flex items-center justify-center bg-white rounded-md p-5"
-                  onDoubleClick={() => handelSelectMedia(file)}
-                >
-                  <img className="w-41 h-30" src={file.file} />
-                </button>
-              ))}
+              files.map((file, index) => {
+                const isVideo = VIDEO_EXTENSIONS.includes(file.extension);
+                return (
+                  <button
+                    key={index}
+                    className="relative flex items-center justify-center bg-white rounded-md p-5"
+                    onDoubleClick={() => handelSelectMedia(file)}
+                  >
+                    {isVideo ? (
+                      <>
+                        <video
+                          src={`${file.file}#t=0.1`}
+                          preload="metadata"
+                          muted
+                          playsInline
+                          className="w-41 h-30 object-contain"
+                        />
+                        <span className="pointer-events-none absolute top-[50%] left-[50%] translate-y-[-50%] translate-x-[-50%] flex h-7 w-7 items-center justify-center rounded-full bg-gray-60/60 text-xs text-white">
+                          ▶
+                        </span>
+                      </>
+                    ) : (
+                      <img className="w-41 h-30" src={file.file} />
+                    )}
+                  </button>
+                );
+              })}
           </MainCard>
         </div>
       </div>

@@ -1,8 +1,10 @@
+import type { UniqueIdentifier } from "@dnd-kit/core";
 import type { AttributeSummaryInterface } from "./AttributeInterface";
 import type { BrandInterface } from "./BrandInterface";
 import type { CategoryInterface } from "./CategoryInterface";
 import type { ColorSummaryInterface } from "./ColorInterface";
 import type {
+  BackBooleanType,
   BaseResponseDataInterface,
   FileInterface,
   GetBasePropsInterface,
@@ -19,9 +21,10 @@ interface ProductStatusInfo {
   name: string;
   color: string;
 }
-export type ProductStatuses = "DRAFT" | "DISABLED";
-export type ProductShippingType = "MOTOR_DELIVERY";
-export type ProductDiscountType = "PERCENT";
+export type ProductStatuses = "DRAFT" | "DISABLED" | "PUBLISHING" | "PUBLISHED";
+export type ProductShippingType = "MOTOR_DELIVERY" | "TRUCK_DELIVERY";
+export type ProductRelatedType = "MANUAL" | "AUTO" | "SEMI_AUTO";
+export type ProductDiscountType = "PERCENT" | "AMOUNT";
 export interface ProductInterface {
   id: number;
   name_fa: string;
@@ -63,6 +66,10 @@ export interface ProductInterface {
   items: ProductItemInterface[];
 }
 
+export interface ProductSummaryInterface {
+  id: number;
+  name_en: string;
+}
 export interface ResponseProductsDataInterface extends BaseResponseDataInterface {
   data: ProductInterface[];
 }
@@ -113,9 +120,9 @@ export interface BooleanAttributeInterface {
   value: string;
 }
 export interface SingleOptionAttributeInterface {
-  value: string;
   content: string;
   is_default: boolean;
+  option_ids: number[] | [];
 }
 export interface MultipleOptionsAttributeInterface {
   option_ids: number[] | [];
@@ -129,7 +136,7 @@ export interface CreateProductStepGeneralAttributesInterface extends CreateProdu
 }
 export interface CreateProductStepColorInterface extends CreateProductBasicsInterface {
   items: ColorItemInterface[];
-  gallery_ids: number[];
+  gallery_ids: FileInterface[];
 }
 export interface ColorItemInterface {
   color: ColorSummaryInterface;
@@ -139,7 +146,7 @@ export interface ColorItemInterface {
   main: FileInterface;
   guarantee_id: number;
   base_price: number;
-  price:number;
+  price: number;
   discount_type: DiscountType;
   discount_amount: number;
   stock: number;
@@ -149,7 +156,129 @@ export interface CreateProductStepStockInterface extends CreateProductBasicsInte
   items: ColorItemInterface[];
 }
 export interface CreateProductStepDescriptionInterface extends CreateProductBasicsInterface {
-    review: string;
+  review: string;
 }
-export interface CreateProductStepSidebarInterface extends CreateProductBasicsInterface {}
-export interface CreateProductStepSettingInterface extends CreateProductBasicsInterface {}
+export type SidebarType = "VIDEO" | "BLOG";
+export type SidebarStatus = "ACTIVE" | "INACTIVE";
+export type SidebarSource = "INSOURCE" | "OUTSOURCE";
+export interface CreateProductStepSidebarInterface extends CreateProductBasicsInterface {
+  sidebars: (InsourceSidebarInterface | OutsourceSidebarInterface)[];
+}
+export interface InsourceSidebarInterface {
+  id: UniqueIdentifier;
+  title: string;
+  item_id: number;
+  file: FileInterface;
+  link: string;
+  type: SidebarType;
+  status: SidebarStatus;
+  priority: number;
+  source: SidebarSource;
+}
+export interface OutsourceSidebarInterface {
+  id: UniqueIdentifier;
+  title: string;
+  summary: string;
+  link: string;
+  poster_id: number;
+  type: SidebarType;
+  status: SidebarStatus;
+  priority: number;
+  source: SidebarSource;
+  poster: FileInterface;
+}
+export interface CreateProductStepSettingInterface extends CreateProductBasicsInterface {
+  product_related_type: ProductRelatedType;
+  relative_ids: number[];
+  relatable: boolean;
+  blog_related_type: ProductRelatedType;
+  blog_ids: number[];
+  blog_relatable: boolean;
+  commentable: boolean;
+  wishlistable: boolean;
+  in_stock_notificationable: boolean;
+  weight: string | number;
+  shipping_type: ProductShippingType;
+  comment_api: string;
+  point_amount: string | number;
+  meta_title: string;
+  meta_keywords: string[];
+  meta_description: string;
+  canonical: string;
+  status: ProductStatuses;
+  publish_at: string | null;
+}
+
+export interface ProductValueForBackInterface {
+  category_ids: number[];
+  name_fa: string;
+  name_en: string;
+  slug: string;
+  brand_id: number;
+  summary: string;
+  attributes:
+    | {
+        id: number;
+        priority: number;
+        is_default: BackBooleanType;
+        is_main: BackBooleanType;
+        value: string;
+        summary_fa: string;
+        summary_en: string;
+        content: string;
+        option_ids: number[] | [];
+      }[]
+    | [];
+  feature_ids: number[] | [];
+  items: {
+    color_id: number;
+    is_main: BackBooleanType;
+    main_id: number;
+    main: FileInterface;
+    guarantee_id: number;
+    base_price: number;
+    price: number;
+    discount_type: DiscountType;
+    discount_amount: number;
+    stock: number;
+    max_qty: number;
+  }[];
+  gallery_ids: number[] | [];
+  review: string;
+  sidebars: {
+    insource: {
+      id: number;
+      type: SidebarType;
+      status: SidebarStatus;
+      priority: number;
+    }[];
+    outsource: {
+      title: string;
+      summary: string;
+      link: string;
+      poster_id: number;
+      type: SidebarType;
+      status: SidebarStatus;
+      priority: number;
+    }[];
+  };
+  product_related_type: ProductRelatedType;
+  relative_ids: number[];
+  relatable: BackBooleanType;
+  blog_related_type: ProductRelatedType;
+  blog_ids: number[];
+  blog_relatable: BackBooleanType;
+  commentable: BackBooleanType;
+  wishlistable: BackBooleanType;
+  in_stock_notificationable: BackBooleanType;
+  weight: string | number;
+  shipping_type: ProductShippingType;
+  comment_api: string;
+  point_amount: string | number;
+  meta_title: string;
+  meta_keywords: string[];
+  meta_description: string;
+  canonical: string;
+  status: ProductStatuses;
+  publish_at: string;
+}

@@ -7,10 +7,10 @@ import GeneralAttributeForm from "./generalAttributeForm/GeneralAttributeForm";
 import ColorForm from "./colorForm/ColorForm";
 import StockForm from "./stockForm/StockForm";
 import DescriptionForm from "./descriptionForm/DescriptionForm";
-import SidebarForm from "./SidebarForm";
-import SettingForm from "./SettingForm";
+import SettingForm from "./settingForm/SettingForm";
 import CategoryForm from "./categoryForm/CategoryForm";
 import AttributeProvider from "./attributeForm/AttributeProvider";
+import SidebarFormProvider from "./sidebarForm/SidebarFormProvider";
 
 const ProductFormComponent = () => {
   const savedStep = useSelector(
@@ -29,7 +29,7 @@ const ProductFormComponent = () => {
           {savedStep == 5 && <ColorForm />}
           {savedStep == 6 && <StockForm />}
           {savedStep == 7 && <DescriptionForm />}
-          {savedStep == 8 && <SidebarForm />}
+          {savedStep == 8 && <SidebarFormProvider />}
           {savedStep == 9 && <SettingForm />}
         </div>
       </div>

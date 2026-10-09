@@ -15,7 +15,7 @@ import IsDefaultInput from "./IsDefaultInput";
 
 interface PropsInterface {
   onSubmit: (data: TextAttributeInterface) => void;
-  defaultValue?: AddedAttributesInterface;
+  defaultValue?: AddedAttributesInterface | null;
 }
 const AddTextAttribute = ({ onSubmit, defaultValue }: PropsInterface) => {
   const { closeAddAttributeModal } = useAddAttributeModal();

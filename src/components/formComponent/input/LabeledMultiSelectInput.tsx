@@ -1,6 +1,6 @@
 import { useState } from "react";
 import CloseIcon from "../../icons/CloseIcon";
-import { useFormikContext } from "formik";
+import { useField, useFormikContext } from "formik";
 
 interface PropsInterface {
   name: string;
@@ -9,7 +9,6 @@ interface PropsInterface {
   isRequired?: boolean;
   error?: string;
   titleCustomClass?: string;
-  defaultValue?: string[];
 }
 const LabeledMultiSelectInput = ({
   name,
@@ -18,11 +17,11 @@ const LabeledMultiSelectInput = ({
   isRequired = false,
   error,
   titleCustomClass,
-  defaultValue = [],
 }: PropsInterface) => {
   const { setFieldValue } = useFormikContext();
+  const [field] = useField(name);
   const [item, setItem] = useState<string>("");
-  const [items, setItems] = useState<string[]>(defaultValue);
+  const [items, setItems] = useState<string[]>(field.value);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (!item) return;
