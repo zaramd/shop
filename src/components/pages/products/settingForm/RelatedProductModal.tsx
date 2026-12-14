@@ -1,7 +1,5 @@
-import { useState } from "react";
-import {
-  useProductData,
-} from "../../../../services/query/data/DataQuery";
+import { useEffect, useState } from "react";
+import { useProductData } from "../../../../services/query/data/DataQuery";
 import MainCard from "../../../card/MainCard";
 import SearchInput from "../../../formComponent/input/SearchInput";
 import ToggleSwitchInput from "../../../formComponent/input/ToggleSwitchInput";
@@ -35,8 +33,15 @@ const RelatedProductModal = ({ showModal, onClose }: PropsInterface) => {
   );
   const isProductRelatedTypeChecked =
     productRelatedTypeField.value == "SEMI_AUTO";
-  const [, , relativeIdsHelpers] = useField("relative_ids");
-
+  const [relativeIdsField, , relativeIdsHelpers] = useField("relative_ids");
+  const productDefaultValue = relativeIdsField.value;
+  useEffect(() => {
+    if (products && productDefaultValue.length > 0) {
+      setSelectedProducts(
+        products.filter((p) => productDefaultValue.includes(p.id)),
+      );
+    }
+  }, [products]);
   const handleProductRelatedType = (data: boolean) => {
     helpers.setValue(data ? "SEMI_AUTO" : "MANUAL");
   };
@@ -72,12 +77,12 @@ const RelatedProductModal = ({ showModal, onClose }: PropsInterface) => {
       bg="bg-white"
     >
       <div className="w-200 grid gap-5">
-        <div className="flex items-center gap-2.5">
+        <label className="flex items-center gap-2.5 cursor-pointer">
           <ToggleSwitchInput name="relatable" />
           <span className="font-medium text-md leading-6 text-text-black">
             Display related products for this product
           </span>
-        </div>
+        </label>
         {/* related Products title  */}
         <div className="w-fit p-4.25 bg-surface-inside rounded-lg">
           <span className="font-medium text-md leading-5.25 text-primary-dark">
@@ -133,7 +138,7 @@ const RelatedProductModal = ({ showModal, onClose }: PropsInterface) => {
           </div>
         </MainCard>
         <div className="grid gap-2.5">
-          <div className="flex items-center gap-2.5">
+          <label className="flex items-center gap-2.5 cursor-pointer">
             <label className="flex items-center gap-2 cursor-pointer">
               <div className="relative">
                 <input
@@ -149,7 +154,7 @@ const RelatedProductModal = ({ showModal, onClose }: PropsInterface) => {
             <span className="font-medium text-md leading-6 text-text-black">
               Display related products for this product
             </span>
-          </div>
+          </label>
           <span className="text-left font-normal text-sm leading-5.25 text-primary-primary">
             If this option is disabled, only products that have been manually
             entered will be displayed.

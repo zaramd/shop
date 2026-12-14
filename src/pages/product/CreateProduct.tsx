@@ -6,7 +6,7 @@ import PageTitle from "../../components/pages/PageTitle";
 import ProductFormComponent from "../../components/pages/products/ProductFormComponent";
 import { useBlocker, useNavigate } from "react-router";
 import ConfirmModal from "../../components/modal/ConfirmModal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   getAllValueForPublish,
   hasCompletedValue,
@@ -26,6 +26,7 @@ import { useCreateProduct } from "../../services/query/products/ProductsQuery";
 import { useQueryClient } from "@tanstack/react-query";
 import type { ProductValueForBackInterface } from "../../services/interface/ProductInterface";
 import GrayActionBtn from "../../components/formComponent/btn/GrayActionBtn";
+import PublishTimeModal from "./PublishTimeModal";
 
 const CreateProduct = () => {
   const dispatch = useDispatch();
@@ -45,9 +46,11 @@ const CreateProduct = () => {
   const [leavePageModal, setLeavePageModal] = useState<boolean>(false);
   const [ShowDraftModalWarning, setShowDraftModalWarning] =
     useState<boolean>(false);
+  const [showPublishTimeModal, setShowPublishTimeModal] =
+    useState<boolean>(false);
   const queryClient = useQueryClient();
-  const allVAlue = useSelector(getAllValueForPublish);
   const { mutate, isPending } = useCreateProduct();
+  const allVAlue = useSelector(getAllValueForPublish);
 
   const handleLeaveModal = () => {
     if (blocker.state == "blocked") {
@@ -73,8 +76,7 @@ const CreateProduct = () => {
       };
       mutate(updated, {
         onSuccess: () => {
-          dispatch(setIsSubmitted());
-          dispatch(resetProductForm());
+          dispatch(setIsSubmitted(true));
           setShowDraftModalWarning(false);
           queryClient.invalidateQueries({
             queryKey: ["products"],
@@ -84,6 +86,13 @@ const CreateProduct = () => {
       });
     }
   };
+
+  useEffect(() => {
+    return () => {
+      dispatch(setIsSubmitted(false));
+      dispatch(resetProductForm());
+    };
+  }, [dispatch]);
 
   return (
     <section className="grid gap-5">
@@ -105,7 +114,11 @@ const CreateProduct = () => {
               onclick={() => openShowDraftWarning()}
               icon={<DocumentTextIcon />}
             />
-            <ActionBtn title="Set Publish Time" icon={<CalendarTwoIcon />} />
+            <ActionBtn
+              title="Set Publish Time"
+              icon={<CalendarTwoIcon />}
+              onclick={() => setShowPublishTimeModal(true)}
+            />
           </div>
         </MainCard>
       </div>
@@ -153,6 +166,12 @@ const CreateProduct = () => {
             </div>
           </div>
         </ModalLayout>
+      )}
+      {showPublishTimeModal && (
+        <PublishTimeModal
+          showPublishTimeModal={showPublishTimeModal}
+          onClose={() => setShowPublishTimeModal(false)}
+        />
       )}
     </section>
   );

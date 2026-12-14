@@ -1,4 +1,8 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import {
+  createSelector,
+  createSlice,
+  type PayloadAction,
+} from "@reduxjs/toolkit";
 import type {
   CreateProductStepAttributesInterface,
   CreateProductStepBasicInformationInterface,
@@ -65,8 +69,8 @@ const productSlice = createSlice({
       state.currentStep = 1;
       state.productPageValues = {};
     },
-    setIsSubmitted: (state) => {
-      state.isSubmitted = true;
+    setIsSubmitted: (state, action: PayloadAction<boolean>) => {
+      state.isSubmitted = action.payload;
     },
     setSaveThisStep: (state, action: PayloadAction<boolean>) => {
       state.saveThisStep = action.payload;
@@ -84,115 +88,111 @@ const productSlice = createSlice({
         ([, value]) => value?.isCompleted,
       );
     },
-    getAllValueForPublish: (state): ProductValueForBackInterface | null => {
-      const colorItems = state.productPageValues[6]?.items.map((colorItem) => ({
-        color_id: colorItem.color_id,
-        is_main: boolToNumber(colorItem.is_main),
-        main_id: colorItem.main_id,
-        main: colorItem.main,
-        guarantee_id: colorItem.guarantee_id,
-        base_price: colorItem.base_price,
-        price: colorItem.price,
-        discount_type: colorItem.discount_type,
-        discount_amount: colorItem.discount_amount,
-        stock: colorItem.stock,
-        max_qty: colorItem.max_qty,
-      }));
-      const addedSidebars: (
-        | InsourceSidebarInterface
-        | OutsourceSidebarInterface
-      )[] = state.productPageValues[8]?.sidebars ?? [];
+    getAllValueForPublish: createSelector(
+      [(state: ProductState) => state.productPageValues],
+      (productPageValues): ProductValueForBackInterface => {
+        const colorItems = productPageValues[6]?.items.map((colorItem) => ({
+          color_id: colorItem.color_id,
+          is_main: boolToNumber(colorItem.is_main),
+          main_id: colorItem.main_id,
+          main: colorItem.main,
+          guarantee_id: colorItem.guarantee_id,
+          base_price: colorItem.base_price,
+          price: colorItem.price,
+          discount_type: colorItem.discount_type,
+          discount_amount: colorItem.discount_amount,
+          stock: colorItem.stock,
+          max_qty: colorItem.max_qty,
+        }));
 
-      const sidebars = {
-        insource: addedSidebars
-          .filter(
-            (sidebar): sidebar is InsourceSidebarInterface =>
-              sidebar.source === "INSOURCE",
-          )
-          .map((sidebar) => ({
-            id: sidebar.item_id,
-            type: sidebar.type,
-            status: sidebar.status,
-            priority: sidebar.priority,
-          })),
-        outsource: addedSidebars
-          .filter(
-            (sidebar): sidebar is OutsourceSidebarInterface =>
-              sidebar.source === "OUTSOURCE",
-          )
-          .map((sidebar) => ({
-            title: sidebar.title,
-            summary: sidebar.summary,
-            link: sidebar.link,
-            poster_id: sidebar.poster_id,
-            type: sidebar.type,
-            status: sidebar.status,
-            priority: sidebar.priority,
-          })),
-      };
-      const attributes = state.productPageValues[3]?.attributes.map((att) => ({
-        id: att.values.id,
-        priority: att.values.priority,
-        is_default: boolToNumber(att.values.is_default),
-        is_main: boolToNumber(att.values.is_main),
-        value: att.values.value,
-        summary_fa: att.values.summary_fa,
-        summary_en: att.values.summary_en,
-        content: att.values.content,
-        option_ids: att.values.option_ids,
-      }));
-      const gallery_ids = state.productPageValues[5]?.gallery_ids.map(
-        (gallery) => gallery.id,
-      );
-      const allVAlues: ProductValueForBackInterface = {
-        category_ids: state.productPageValues[1]?.category_ids ?? [],
-        name_fa: state.productPageValues[2]?.name_fa ?? "",
-        name_en: state.productPageValues[2]?.name_en ?? "",
-        slug: state.productPageValues[2]?.slug ?? "",
-        brand_id: state.productPageValues[2]?.brand_id ?? 0,
-        summary: state.productPageValues[2]?.summary ?? "",
-        attributes: attributes ?? [],
-        feature_ids: state.productPageValues[4]?.feature_ids ?? [],
-        gallery_ids: gallery_ids ?? [],
-        items: colorItems ?? [],
-        review: state.productPageValues[7]?.review ?? "",
-        sidebars,
-        product_related_type:
-          state.productPageValues[9]?.product_related_type ?? "AUTO",
-        relative_ids: state.productPageValues[9]?.relative_ids ?? [],
-        relatable: state.productPageValues[9]?.relatable
-          ? boolToNumber(state.productPageValues[9]?.relatable)
-          : 0,
-        blog_related_type:
-          state.productPageValues[9]?.blog_related_type ?? "AUTO",
-        blog_ids: state.productPageValues[9]?.blog_ids ?? [],
-        blog_relatable: state.productPageValues[9]?.blog_relatable
-          ? boolToNumber(state.productPageValues[9]?.blog_relatable)
-          : 0,
-        commentable: state.productPageValues[9]?.commentable
-          ? boolToNumber(state.productPageValues[9]?.commentable)
-          : 0,
-        wishlistable: state.productPageValues[9]?.wishlistable
-          ? boolToNumber(state.productPageValues[9]?.wishlistable)
-          : 0,
-        in_stock_notificationable: state.productPageValues[9]
-          ?.in_stock_notificationable
-          ? boolToNumber(state.productPageValues[9]?.in_stock_notificationable)
-          : 0,
-        weight: state.productPageValues[9]?.weight ?? "",
-        shipping_type:
-          state.productPageValues[9]?.shipping_type ?? "MOTOR_DELIVERY",
-        comment_api: state.productPageValues[9]?.comment_api ?? "",
-        point_amount: state.productPageValues[9]?.point_amount ?? "",
-        meta_title: state.productPageValues[9]?.meta_title ?? "",
-        meta_keywords: state.productPageValues[9]?.meta_keywords ?? [],
-        meta_description: state.productPageValues[9]?.meta_description ?? "",
-        canonical: state.productPageValues[9]?.canonical ?? "",
-        status: state.productPageValues[9]?.status ?? "DRAFT",
-        publish_at: state.productPageValues[9]?.publish_at ?? "",
-      };
-      return allVAlues;
-    },
+        const addedSidebars: (
+          | InsourceSidebarInterface
+          | OutsourceSidebarInterface
+        )[] = productPageValues[8]?.sidebars ?? [];
+
+        const sidebars = {
+          insource: addedSidebars
+            .filter(
+              (sidebar): sidebar is InsourceSidebarInterface =>
+                sidebar.source === "INSOURCE",
+            )
+            .map((sidebar) => ({
+              id: sidebar.item_id,
+              type: sidebar.type,
+              status: sidebar.status,
+              priority: sidebar.priority,
+            })),
+          outsource: addedSidebars
+            .filter(
+              (sidebar): sidebar is OutsourceSidebarInterface =>
+                sidebar.source === "OUTSOURCE",
+            )
+            .map((sidebar) => ({
+              title: sidebar.title,
+              summary: sidebar.summary,
+              link: sidebar.link,
+              poster_id: sidebar.poster_id,
+              type: sidebar.type,
+              status: sidebar.status,
+              priority: sidebar.priority,
+            })),
+        };
+
+        const attributes = productPageValues[3]?.attributes.map((att) => ({
+          id: att.values.id,
+          priority: att.values.priority,
+          is_default: boolToNumber(att.values.is_default),
+          is_main: boolToNumber(att.values.is_main),
+          value: att.values.value,
+          summary_fa: att.values.summary_fa,
+          summary_en: att.values.summary_en,
+          content: att.values.content,
+          option_ids: att.values.option_ids,
+        }));
+
+        const gallery_ids = productPageValues[5]?.gallery_ids.map(
+          (gallery) => gallery.id,
+        );
+
+        const settings = productPageValues[9];
+
+        return {
+          category_ids: productPageValues[1]?.category_ids ?? [],
+          name_fa: productPageValues[2]?.name_fa ?? "",
+          name_en: productPageValues[2]?.name_en ?? "",
+          slug: productPageValues[2]?.slug ?? "",
+          brand_id: productPageValues[2]?.brand_id ?? 0,
+          summary: productPageValues[2]?.summary ?? "",
+          attributes: attributes ?? [],
+          feature_ids: productPageValues[4]?.feature_ids ?? [],
+          gallery_ids: gallery_ids ?? [],
+          items: colorItems ?? [],
+          review: productPageValues[7]?.review ?? "",
+          sidebars,
+          product_related_type: settings?.product_related_type ?? "AUTO",
+          relative_ids: settings?.relative_ids ?? [],
+          relatable: boolToNumber(settings?.relatable ?? false),
+          blog_related_type: settings?.blog_related_type ?? "AUTO",
+          blog_ids: settings?.blog_ids ?? [],
+          blog_relatable: boolToNumber(settings?.blog_relatable ?? false),
+          commentable: boolToNumber(settings?.commentable ?? false),
+          wishlistable: boolToNumber(settings?.wishlistable ?? false),
+          in_stock_notificationable: boolToNumber(
+            settings?.in_stock_notificationable ?? false,
+          ),
+          weight: settings?.weight ?? "",
+          shipping_type: settings?.shipping_type ?? "MOTOR_DELIVERY",
+          comment_api: settings?.comment_api ?? "",
+          point_amount: settings?.point_amount ?? "",
+          meta_title: settings?.meta_title ?? "",
+          meta_keywords: settings?.meta_keywords ?? [],
+          meta_description: settings?.meta_description ?? "",
+          canonical: settings?.canonical ?? "",
+          status: settings?.status ?? "DRAFT",
+          publish_at: settings?.publish_at ?? "",
+        };
+      },
+    ),
   },
 });
 

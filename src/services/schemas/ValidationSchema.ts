@@ -295,3 +295,14 @@ export const CreateProductStepSettingValidationSchema = Yup.object().shape({
     then: (schema) => schema.required("publishing time is required"),
   }),
 });
+
+export const CreatePublishAtValidationSchema = Yup.object().shape({
+  publish_time: Yup.string().required("Time is required"),
+  publish_date: Yup.string()
+    .required("Date is required")
+    .test("is-future", "Publish time must be in the future", function (value) {
+      const { publish_time } = this.parent;
+      if (!publish_time || !value) return true;
+      return new Date(`${value}T${publish_time}`) > new Date();
+    }),
+});

@@ -37,7 +37,7 @@ const SettingForm = () => {
   const [showRelatedProductModal, setShowRelatedProductModal] =
     useState<boolean>(false);
   const queryClient = useQueryClient();
-  const allVAlue = useSelector(getAllValueForPublish);
+  const allValue = useSelector(getAllValueForPublish);
   const { mutate, isPending } = useCreateProduct();
   const [showPublishWarningModal, setShowPublishWarningModal] =
     useState<boolean>(false);
@@ -58,11 +58,10 @@ const SettingForm = () => {
     );
   };
   const publishProduct = () => {
-    if (allVAlue)
-      mutate(allVAlue, {
+    if (allValue)
+      mutate(allValue, {
         onSuccess: () => {
-          dispatch(setIsSubmitted());
-          dispatch(resetProductForm());
+          dispatch(setIsSubmitted(true));
           setShowPublishWarningModal(false);
           queryClient.invalidateQueries({
             queryKey: ["products"],
@@ -178,7 +177,7 @@ const SettingForm = () => {
               <ActionBtn
                 title="Yes, let it be published"
                 icon={<TickCircleIcon />}
-                onclick={() => publishProduct}
+                onclick={() => publishProduct()}
                 isLoading={isPending}
                 disabled={isPending}
               />
